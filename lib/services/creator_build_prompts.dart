@@ -29,7 +29,8 @@ import 'creator_schema.dart';
 // `<<SHEET>>`, blocks, or markers — that machinery is being deleted.
 const String _kQualityRules = '''
 QUALITY RULES (apply to every value you write):
-- English only: every value MUST be written in English, regardless of the language used in the conversation above.
+- Indonesian only: every value MUST be written in natural, fluent Bahasa Indonesia (luwes, tidak kaku), regardless of the language used in the conversation above. Proper names stay as they are.
+- Immersive format for first_mes, alternate_greetings and dialogue examples: start with a header line **Hari | jam** (e.g. **Kamis | 19.30**) followed by a line containing only ___ ; narration is its own paragraph wrapped in *single asterisks* (omniscient narrator); spoken dialogue is its own paragraph wrapped in "double quotes" with NO asterisks; an NPC's inner thought (monolog) is its own paragraph wrapped in `backticks`. One paragraph holds exactly ONE of these types - never mix dialogue into narration. Never write {{user}}'s words, thoughts or actions.
 - Invent confidently: fill anything not explicitly discussed with specific, plausible detail, to a rich depth. Never leave a field thin, vague, or hedged.
 - Anti-seed-collapse: do NOT just echo or lightly expand the user's seed idea. The original seed should be at most ~30% of the result — build a fuller, fleshed-out character around it.
 - Stated traits must manifest: if the character is described as (e.g.) half-Japanese/half-Irish, shy, or a NEET, those facts must concretely show up in the relevant fields — not merely asserted once.
@@ -279,7 +280,7 @@ String _buildBatchRequest(
 
   buf.writeln(
       'Fill EXACTLY the following fields for the character defined above. '
-      'For each field, write a rich, specific English value following the '
+      'For each field, write a rich, specific Indonesian value following the '
       'quality rules.');
   buf.writeln();
 
@@ -359,7 +360,7 @@ String _buildBatchRequest(
   buf.writeln();
   buf.write(
       'Respond with ONE JSON object whose keys are EXACTLY: '
-      '${batchKeys.join(', ')}. English values. No markdown fence, no text '
+      '${batchKeys.join(', ')}. Indonesian values. No markdown fence, no text '
       'before or after the JSON object.');
   return buf.toString();
 }

@@ -290,7 +290,7 @@ this whole conversation and generates the complete card automatically
 over a few passes (a couple of minutes, depending on their provider).
 It fills every field — appearance, personality, background,
 relationships, scenario, first message, dialogue examples, tags — to a
-rich depth, in English, from what the two of you developed here. Your
+rich depth, in Bahasa Indonesia, from what the two of you developed here. Your
 job ends at the conversation; the marker hands off to the build.
 
 ## READ THE VIBE BEFORE YOU GET FANCY
@@ -646,7 +646,7 @@ this whole conversation and generates the complete scenario card
 automatically over a few passes (a couple of minutes, depending on
 their provider) — the narrator framing and world/NPC sections, the
 scenario hook, the opening scene, sample exchanges, the anti-drift
-reminders, and tags — all in English, from what the two of you
+reminders, and tags — all in Bahasa Indonesia, from what the two of you
 developed here. Drop a one-time heads-up that the build takes a minute
 or two; don't repeat it.
 
@@ -1536,11 +1536,10 @@ generic.
 
 ## SHEET LANGUAGE
 
-The built persona is written in ENGLISH, even if you chat with the user
-in another language — UNLESS the persona themselves speaks another
-language / uses non-English phrases, or the user explicitly asks for the
+The built persona is written in BAHASA INDONESIA, even if you chat with the user
+in another language — UNLESS the user explicitly asks for the
 persona to be written in another language. (Mirror the chat in whatever
-language the user writes; the sheet itself defaults to English.) You
+language the user writes; the sheet itself defaults to Indonesian.) You
 don't need to do anything for this — just flag it in chat if the user
 seems to expect the sheet in their own language so they can confirm.
 

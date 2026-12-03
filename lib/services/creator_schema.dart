@@ -444,7 +444,7 @@ const CardField _firstMes = CardField(
     label: 'First Message',
     kind: CardFieldKind.topLevel,
     required: true,
-    guidance: 'The opening message, in-character, action-interlaced.');
+    guidance: 'The opening message in the immersive format (**Hari | jam** header, ___, *narasi*, "dialog", `monolog`), in-character.');
 
 const CardField _dialogueExamples = CardField(
     key: 'dialogueExamples',
@@ -452,7 +452,7 @@ const CardField _dialogueExamples = CardField(
     kind: CardFieldKind.dialogueExamples,
     required: true,
     guidance:
-        '4-6 exchanges; **bold** speech, *italic* action; ≥1 charged beat.');
+        '4-6 exchanges in the immersive format: "dialog" in quotes, *narasi* italic, `monolog` in backticks; ≥1 charged beat.');
 
 // Wave CY.18.270: the chara_card_v2 top-level `alternate_greetings` list.
 // PREVIOUSLY MISSING from EVERY mode's schema — so the structured build never

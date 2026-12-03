@@ -326,8 +326,9 @@ class ChatText extends StatelessWidget {
             TextSpan(
               text: src.substring(i + 1, closeIdx),
               style: base.copyWith(
-                color: const Color(0xFF9AA0A6),
-                fontStyle: FontStyle.normal,
+                fontFamily: 'monospace',
+                backgroundColor: EmberColors.bgElevated,
+                fontSize: (base.fontSize ?? 15) - 1,
               ),
             ),
           );
