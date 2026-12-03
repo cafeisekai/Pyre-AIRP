@@ -48,7 +48,7 @@ android {
         // The TLD doesn't have to resolve to a real website. Just pick
         // something unique enough that it won't collide with another
         // publisher's app on the Play Store.
-        applicationId = "app.pyre.client"
+        applicationId = "app.pyre.airp"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -60,7 +60,7 @@ android {
         // this is inert — applicationId stays `app.pyre.client` and the label
         // stays "Pyre", byte-identical to before. Paired with the
         // `--dart-define=PYRE_DEV=true` that flips the Dart-side data dir.
-        manifestPlaceholders["appLabel"] = "Pyre"
+        manifestPlaceholders["appLabel"] = "Pyre AIRP"
         if (System.getenv("PYRE_DEV") == "true") {
             applicationIdSuffix = ".dev"
             manifestPlaceholders["appLabel"] = "Pyre Dev"
