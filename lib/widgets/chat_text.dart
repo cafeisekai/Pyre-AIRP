@@ -282,7 +282,14 @@ class ChatText extends StatelessWidget {
           spans.add(
             TextSpan(
               text: src.substring(i + 2, closeIdx),
-              style: base.copyWith(fontWeight: FontWeight.w700),
+              style: base.copyWith(
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFFFFFFFF),
+                fontSize: (base.fontSize ?? 15) + 2,
+                shadows: const [
+                  Shadow(color: Color(0xAAFFFFFF), blurRadius: 8),
+                ],
+              ),
             ),
           );
           i = closeIdx + 2;
@@ -319,9 +326,8 @@ class ChatText extends StatelessWidget {
             TextSpan(
               text: src.substring(i + 1, closeIdx),
               style: base.copyWith(
-                fontFamily: 'monospace',
-                backgroundColor: EmberColors.bgElevated,
-                fontSize: (base.fontSize ?? 15) - 1,
+                color: const Color(0xFF9AA0A6),
+                fontStyle: FontStyle.normal,
               ),
             ),
           );

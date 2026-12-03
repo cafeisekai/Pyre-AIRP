@@ -254,9 +254,7 @@ flutter:
   # images/ subdir are listed separately (Flutter does NOT recurse).
   assets:
     - assets/examples/
-    - assets/examples/avatars/
     - assets/scene_bg/manifest.json
-    - assets/scene_bg/images/
     # Wave CY.18.208: bundled .ico for the Windows system tray. tray_manager
     # on Windows needs a real .ico (PNG renders blank). This is the same
     # Pyre-brand icon the taskbar/.exe use (windows/runner/resources/app_icon.ico).
