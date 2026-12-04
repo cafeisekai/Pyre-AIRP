@@ -6062,18 +6062,39 @@ class _MessageBubbleState extends State<_MessageBubble> {
                 : 0,
           ),
           child: showsStaticPlaceholder
-              ? Text(
-                  isUser
-                      ? 'Type your alternative reply…'
-                      : (isUserSide
-                          ? 'Type your note…'
-                          : 'Generating…'),
-                  style: TextStyle(
-                    color: EmberColors.textDim,
-                    fontStyle: FontStyle.italic,
-                    fontSize: 13,
-                  ),
-                )
+              ? (!isUser && !isUserSide
+                  // Slot AI kosong yang TIDAK sedang di-stream: generasi
+                  // terhenti/gagal. Jangan berbohong dengan "Generating…".
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Belum ada balasan — generasi terhenti atau gagal.',
+                          style: TextStyle(
+                            color: EmberColors.textDim,
+                            fontStyle: FontStyle.italic,
+                            fontSize: 13,
+                          ),
+                        ),
+                        if (widget.onRegenerate != null)
+                          TextButton.icon(
+                            onPressed: widget.onRegenerate,
+                            icon: const Icon(Icons.refresh, size: 18),
+                            label: const Text('Coba lagi'),
+                          ),
+                      ],
+                    )
+                  : Text(
+                      isUser
+                          ? 'Type your alternative reply…'
+                          : 'Type your note…',
+                      style: TextStyle(
+                        color: EmberColors.textDim,
+                        fontStyle: FontStyle.italic,
+                        fontSize: 13,
+                      ),
+                    ))
               : widget.isEditing
                   ? _InlineMessageEditor(
                       initialText: m.text,
@@ -6170,14 +6191,24 @@ class _MessageBubbleState extends State<_MessageBubble> {
                                   // has to happen HERE, driven by the live
                                   // notifier value instead.
                                   if (liveText.isEmpty) {
-                                    return Text(
-                                      'Generating…',
-                                      style: TextStyle(
-                                        color: EmberColors.textDim,
-                                        fontStyle: FontStyle.italic,
-                                        fontSize: 13,
-                                      ),
-                                    );
+                                    return const _GenerationStatus();
+                                  }
+                                  // Model penalar: seluruh teks masih berupa
+                                  // <think>…</think> yang disembunyikan →
+                                  // tampilkan progres, bukan bubble kosong.
+                                  final bool onlyThinking =
+                                      (_reasoningOverride ??
+                                              chatSettings.hideReasoning) &&
+                                          liveText
+                                              .replaceAll(
+                                                  RegExp(
+                                                      r'<think>[\s\S]*?(?:</think>|$)'),
+                                                  '')
+                                              .trim()
+                                              .isEmpty;
+                                  if (onlyThinking) {
+                                    return _GenerationStatus(
+                                        reasoningChars: liveText.length);
                                   }
                                   return ChatText(
                                     // Same display-stage pipeline as the
@@ -7389,6 +7420,78 @@ class _CheckpointDivider extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Indikator "sedang bekerja" untuk balasan AI: spinner kecil, penghitung
+/// detik, dan progres penalaran (± token) bila model sedang berpikir.
+class _GenerationStatus extends StatefulWidget {
+  final int reasoningChars;
+  const _GenerationStatus({this.reasoningChars = 0});
+
+  @override
+  State<_GenerationStatus> createState() => _GenerationStatusState();
+}
+
+class _GenerationStatusState extends State<_GenerationStatus> {
+  final Stopwatch _sw = Stopwatch()..start();
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _tick = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final secs = _sw.elapsed.inSeconds;
+    final thinking = widget.reasoningChars > 0;
+    final label = thinking
+        ? 'Berpikir… $secs dtk · ±${widget.reasoningChars ~/ 4} token penalaran'
+        : 'Menunggu balasan… $secs dtk';
+    final style = TextStyle(
+      color: EmberColors.textDim,
+      fontStyle: FontStyle.italic,
+      fontSize: 13,
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: 12,
+              height: 12,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: EmberColors.primary,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Flexible(child: Text(label, style: style)),
+          ],
+        ),
+        if (secs >= 60)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              'Lebih lama dari biasanya. Ketuk ■ untuk batal, lalu coba lagi.',
+              style: style.copyWith(fontSize: 12),
+            ),
+          ),
+      ],
     );
   }
 }
