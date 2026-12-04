@@ -140,7 +140,7 @@ EmberPalette paletteById(String id) {
   for (final p in kCuratedPalettes) {
     if (p.id == id) return p;
   }
-  return _kEmber;
+  return _kMoonlit;
 }
 
 // ============================================================================
@@ -169,7 +169,7 @@ class EmberColors {
 
   /// The currently active palette. Starts as [_kEmber] so the app looks
   /// identical to the previous hard-coded constants on first run.
-  static EmberPalette active = _kEmber;
+  static EmberPalette active = _kMoonlit;
 
   // ── Getters ──────────────────────────────────────────────────────────────
 

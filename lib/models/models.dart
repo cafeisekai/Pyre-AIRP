@@ -3090,7 +3090,7 @@ class UiPrefs {
     this.syncProviderKeys = false,
     this.syncConflictMode = SyncConflictMode.newestWins,
     this.uiScale = 1.0,
-    this.activeThemeId = 'ember',
+    this.activeThemeId = 'moonlit',
     this.accentArgb,
     List<String>? chatSwapProviderIds,
   })  : desktopShortcuts = desktopShortcuts ?? <String, dynamic>{},
@@ -3138,7 +3138,7 @@ class UiPrefs {
         // an unknown state.
         activeThemeId: j['activeThemeId'] is String
             ? j['activeThemeId'] as String
-            : 'ember',
+            : 'moonlit',
         // Wave CY.18.1.3: null → no accent override (use palette default).
         // A non-int value also maps to null — fail-safe.
         accentArgb: j['accentArgb'] is int ? j['accentArgb'] as int : null,
@@ -3211,7 +3211,7 @@ class UiPrefs {
         if (uiScale != 1.0) 'uiScale': uiScale,
         // Wave CY.18.1.3: persist only non-default values to keep backups
         // clean for users who never touched the theme (the common case).
-        if (activeThemeId != 'ember') 'activeThemeId': activeThemeId,
+        if (activeThemeId != 'moonlit') 'activeThemeId': activeThemeId,
         if (accentArgb != null) 'accentArgb': accentArgb,
         // 1.2.1: persist only when the user actually pinned something —
         // keeps backups clean for the common (no pins yet) case.

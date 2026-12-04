@@ -123,6 +123,32 @@ class ChatText extends StatelessWidget {
     if (visible.isEmpty) {
       return Text('…', style: TextStyle(color: EmberColors.textDim));
     }
+    // Baris yang hanya berisi --- atau ___ dirender sebagai garis pemisah.
+    if (_kRuleLine.hasMatch(visible)) {
+      final parts = visible.split(_kRuleLine);
+      final children = <Widget>[];
+      for (var p = 0; p < parts.length; p++) {
+        final seg = parts[p].trim();
+        if (seg.isNotEmpty) {
+          final segSpans = isStreaming ? _parse(seg, base) : _parseMemo(seg, base);
+          children.add(Text.rich(TextSpan(children: segSpans), softWrap: true));
+        }
+        if (p < parts.length - 1) {
+          children.add(Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Divider(
+              height: 1,
+              thickness: 1,
+              color: EmberColors.stroke,
+            ),
+          ));
+        }
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      );
+    }
     final spans = isStreaming
         ? _streamParseMemo(visible, base)
         : _parseMemo(visible, base);
@@ -131,6 +157,9 @@ class ChatText extends StatelessWidget {
       softWrap: true,
     );
   }
+
+  static final RegExp _kRuleLine =
+      RegExp(r'^[ \t]*(?:-{3,}|_{3,})[ \t]*$\n?', multiLine: true);
 
   // ── Parse memo ─────────────────────────────────────────────────────────
   //
@@ -164,6 +193,7 @@ class ChatText extends StatelessWidget {
       EmberColors.textHigh,
       EmberColors.textMid,
       EmberColors.bgElevated,
+      EmberColors.primary,
     );
     final hit = _parseCache[key];
     if (hit != null) return hit;
@@ -194,6 +224,7 @@ class ChatText extends StatelessWidget {
       EmberColors.textHigh,
       EmberColors.textMid,
       EmberColors.bgElevated,
+      EmberColors.primary,
     );
     if (_streamParseKey == key && _streamParseSpans != null) {
       return _streamParseSpans!;
@@ -326,9 +357,9 @@ class ChatText extends StatelessWidget {
             TextSpan(
               text: src.substring(i + 1, closeIdx),
               style: base.copyWith(
-                fontFamily: 'monospace',
-                backgroundColor: EmberColors.bgElevated,
-                fontSize: (base.fontSize ?? 15) - 1,
+                color: EmberColors.primary,
+                fontStyle: FontStyle.normal,
+                fontSize: (base.fontSize ?? 15) - 2,
               ),
             ),
           );
@@ -385,12 +416,14 @@ class _ParseKey {
   final Color textHigh;
   final Color textMid;
   final Color bgElevated;
+  final Color primary;
   const _ParseKey(
     this.src,
     this.base,
     this.textHigh,
     this.textMid,
     this.bgElevated,
+    this.primary,
   );
 
   @override
@@ -400,10 +433,11 @@ class _ParseKey {
       other.base == base &&
       other.textHigh == textHigh &&
       other.textMid == textMid &&
-      other.bgElevated == bgElevated;
+      other.bgElevated == bgElevated &&
+      other.primary == primary;
 
   @override
-  int get hashCode => Object.hash(src, base, textHigh, textMid, bgElevated);
+  int get hashCode => Object.hash(src, base, textHigh, textMid, bgElevated, primary);
 }
 
 /// Inline image for [ChatText]'s markdown `![](url)` support — common in

@@ -5996,7 +5996,11 @@ class _MessageBubbleState extends State<_MessageBubble> {
         : (widget.character?.bubbleColor ?? chatSettings.aiBubbleColor);
     final Color bubbleBase =
         roleColorArgb != null ? Color(roleColorArgb) : EmberColors.bgPanel;
-    final Color bubbleColor = showsStaticPlaceholder
+    // Pesan AI tanpa bubble (gaya app Claude); hanya sisi user yang ber-bubble.
+    final bool flatAi = !isUserSide && !showsStaticPlaceholder;
+    final Color bubbleColor = flatAi
+        ? Colors.transparent
+        : showsStaticPlaceholder
         ? bubbleBase.withValues(alpha: chatSettings.bubbleAlpha * 0.35)
         : bubbleBase.withValues(alpha: chatSettings.bubbleAlpha);
     final BorderRadius bubbleRadius =
@@ -6004,7 +6008,9 @@ class _MessageBubbleState extends State<_MessageBubble> {
     // A user-set border (width > 0) wins. Otherwise keep the legacy logic:
     // the empty-variant "ghost slot" gets its faint outline, filled bubbles
     // get none.
-    final Border? bubbleBorder = chatSettings.bubbleBorderWidth > 0
+    final Border? bubbleBorder = flatAi
+        ? null
+        : chatSettings.bubbleBorderWidth > 0
         ? Border.all(
             color: chatSettings.bubbleBorderColor != null
                 ? Color(chatSettings.bubbleBorderColor!)
@@ -6017,7 +6023,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                 width: 1,
               )
             : null);
-    final double bubbleBlur = chatSettings.bubbleBlurSigma;
+    final double bubbleBlur = flatAi ? 0 : chatSettings.bubbleBlurSigma;
     final double bubbleTextScale = chatSettings.bubbleTextScale;
 
     final bubble = GestureDetector(
