@@ -210,6 +210,70 @@ const int _kRecapAlwaysWholeNewest = 2;
 /// terminates quickly and never spams the provider.
 const int _kRecapMaxContinuations = 2;
 
+// ── "Siapa Tahu Apa" — buku pengetahuan tokoh ───────────────────────────────
+// Setiap checkpoint LTM kini diakhiri bagian kumulatif bertajuk
+// `## Siapa Tahu Apa` (siapa tahu apa, rahasia narator, salah paham). Hanya
+// ledger milik checkpoint TERBARU yang valid yang disuntik ke prompt; bagian
+// cerita tiap checkpoint tetap diperlakukan seperti sebelumnya.
+const String kKnowledgeMarker = '## Siapa Tahu Apa';
+
+final RegExp _kKnowledgeHeading = RegExp(
+  r'^[ \t]*##[ \t]*Siapa Tahu Apa[ \t]*$',
+  multiLine: true,
+  caseSensitive: false,
+);
+
+/// Hasil pemisahan ringkasan menjadi bagian cerita dan ledger pengetahuan.
+class KnowledgeSplit {
+  final String story;
+  final String ledger;
+  const KnowledgeSplit(this.story, this.ledger);
+}
+
+/// PURE. Memisahkan [summary] pada heading `## Siapa Tahu Apa`. Tanpa heading
+/// → seluruh teks adalah cerita dan ledger kosong.
+KnowledgeSplit splitKnowledge(String summary) {
+  final m = _kKnowledgeHeading.firstMatch(summary);
+  if (m == null) return KnowledgeSplit(summary.trim(), '');
+  return KnowledgeSplit(
+    summary.substring(0, m.start).trim(),
+    summary.substring(m.end).trim(),
+  );
+}
+
+/// PURE. Ledger terbaru yang tidak kosong dari [chronological] (terlama →
+/// terbaru); kosong bila tak ada satu pun checkpoint yang memuatnya.
+String newestKnowledgeLedger(Iterable<MemoryCheckpoint> chronological) {
+  final list = chronological.toList();
+  for (var i = list.length - 1; i >= 0; i--) {
+    final l = splitKnowledge(list[i].summary).ledger;
+    if (l.isNotEmpty) return l;
+  }
+  return '';
+}
+
+const String _kKnowledgeInstruction =
+    '\n\nADDITIONAL REQUIRED SECTION — KNOWLEDGE LEDGER. After the chapter '
+    'text, add a final section that starts with the exact heading line '
+    '`## Siapa Tahu Apa` (blank line before it). It is a CUMULATIVE ledger '
+    'of the WHOLE story so far, written in Bahasa Indonesia, tracking who '
+    'knows what. The narrator is omniscient, but each character only knows '
+    'what they personally saw, heard, were told, or could reasonably infer. '
+    'Format: first a `### Rahasia narator` block listing facts that are true '
+    'in the story but NOT known to some or all in-story characters (say who '
+    'does not know). Then one `### <Nama tokoh>` block for each recurring '
+    'character other than the user\'s own character, with bullet lines '
+    '`- Tahu: ...`, `- Tidak tahu / salah paham: ...` and `- Curiga: ...` '
+    '(omit a bullet when it would be empty; include what they know about the '
+    'user\'s character). If a "Previous knowledge ledger" is provided, START '
+    'from it: keep entries that are still true, update changed ones, remove '
+    'obsolete ones, and apply what the new events changed (for example a '
+    'secret that was just revealed to someone). Output the FULL updated '
+    'ledger, not only the changes. Each bullet is one short factual '
+    'sentence ending with a period. Never invent knowledge that the messages '
+    'do not support. Keep the ledger under about 350 words. Do not mention '
+    'this section inside the chapter text.';
+
 /// Prompt appended as a user turn to continue a truncated recap.
 /// Explicit "recap, not roleplay" framing mirrors the system prompt's
 /// anti-continuation block so a model that re-reads the turn history
@@ -400,7 +464,15 @@ String _buildSummariserBody({
         '## Earlier chapters (context only — do NOT retell or rephrase any '
         'of this):');
     for (final c in priorContext) {
-      body.writeln(c.summary.trim());
+      body.writeln(splitKnowledge(c.summary).story);
+      body.writeln();
+    }
+    final priorLedger = newestKnowledgeLedger(priorContext);
+    if (priorLedger.isNotEmpty) {
+      body.writeln(
+          '## Previous knowledge ledger (start from this; output the FULL '
+          'updated ledger under `$kKnowledgeMarker`):');
+      body.writeln(priorLedger);
       body.writeln();
     }
     body.writeln(
@@ -510,7 +582,8 @@ String resolveSystemPrompt({
   // Wave CY.18.209: ALWAYS prepend the anti-continuation framing — the
   // recap-not-continuation discipline is non-negotiable regardless of the
   // editable summary text.
-  return '$antiContinuationBlock${body.replaceAll('{{words}}', words)}';
+  return '$antiContinuationBlock${body.replaceAll('{{words}}', words)}'
+      '$_kKnowledgeInstruction';
 }
 
 /// Returns true when [text] appears to end on a complete sentence, i.e.
@@ -1027,11 +1100,19 @@ String buildRecapBlock(Chat chat) {
   final capped = valid.length > kMaxCheckpointsInPrompt
       ? valid.sublist(valid.length - kMaxCheckpointsInPrompt)
       : valid;
-  return recencyBoundedRecap(
-    [for (final c in capped) c.summary],
+  final story = recencyBoundedRecap(
+    [
+      for (final c in capped)
+        if (splitKnowledge(c.summary).story.isNotEmpty)
+          splitKnowledge(c.summary).story,
+    ],
     charBudget: kRecapCharBudget,
     alwaysWholeNewest: _kRecapAlwaysWholeNewest,
   );
+  final ledger = newestKnowledgeLedger(valid);
+  if (ledger.isEmpty) return story;
+  return '$story\n\n--- Siapa Tahu Apa (pengetahuan tiap tokoh; patuhi) ---\n'
+      '$ledger';
 }
 
 /// PURE. Joins checkpoint [summaries] (oldest-first, chronological) into the
