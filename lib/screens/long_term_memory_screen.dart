@@ -47,6 +47,7 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
       memoryLimit: src.memoryLimit,
       summaryPrompt: src.summaryPrompt,
       newChatsEnabled: src.newChatsEnabled,
+      providerId: src.providerId,
     );
     _promptCtl = TextEditingController(text: src.summaryPrompt);
   }
@@ -177,6 +178,57 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
                     'truncating, that\'s the provider, not the feature.'),
               ]),
             ],
+          ),
+          Card(
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Model untuk memori'),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Ringkasan dan "Siapa Tahu Apa" memakai model ini, '
+                    'terpisah dari model chat. Pilih model murah tanpa '
+                    'penalaran. Tambahkan entri API baru bila perlu.',
+                    style: TextStyle(
+                      color: EmberColors.textMid,
+                      fontSize: 12,
+                    ),
+                  ),
+                  Builder(builder: (ctx) {
+                    final provs = ctx.read<AppStore>().providers;
+                    final cur = provs.any((p) => p.id == _draft.providerId)
+                        ? _draft.providerId!
+                        : '';
+                    return DropdownButton<String>(
+                      isExpanded: true,
+                      value: cur,
+                      items: [
+                        const DropdownMenuItem(
+                          value: '',
+                          child: Text('Sama dengan model chat'),
+                        ),
+                        for (final p in provs)
+                          DropdownMenuItem(
+                            value: p.id,
+                            child: Text(
+                              '${p.name} · ${p.model}',
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                      ],
+                      onChanged: (v) {
+                        setState(() => _draft.providerId =
+                            (v == null || v.isEmpty) ? null : v);
+                        _commit();
+                      },
+                    );
+                  }),
+                ],
+              ),
+            ),
           ),
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),

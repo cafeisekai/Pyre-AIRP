@@ -2280,12 +2280,17 @@ class MemorySettings {
   /// BUMP THIS the next time you change [_defaultPrompt].
   static const int kSummaryPromptVersion = 3;
 
+  /// Patch 7: id [ApiProvider] khusus untuk ringkasan/ledger memori. Null =
+  /// pakai provider chat.
+  String? providerId;
+
   MemorySettings({
     this.autoEvery = 10,
     this.memoryLimit = 1000,
     this.summaryPrompt = _defaultPrompt,
     this.summaryPromptVersion = kSummaryPromptVersion,
     this.newChatsEnabled = true,
+    this.providerId,
   });
 
   factory MemorySettings.fromJson(Map<String, dynamic> j) {
@@ -2315,6 +2320,7 @@ class MemorySettings {
       // Stamp the current version so the reset happens exactly once.
       summaryPromptVersion: kSummaryPromptVersion,
       newChatsEnabled: (j['newChatsEnabled'] as bool?) ?? true,
+      providerId: j['providerId'] as String?,
     );
   }
 
@@ -2324,6 +2330,8 @@ class MemorySettings {
         'summaryPrompt': summaryPrompt,
         'summaryPromptVersion': summaryPromptVersion,
         'newChatsEnabled': newChatsEnabled,
+        if (providerId != null && providerId!.isNotEmpty)
+          'providerId': providerId,
       };
 }
 

@@ -697,8 +697,75 @@ String stripRecapReasoningPreamble(String raw) {
 /// under 1024), and this floors the cap so a too-low USER setting can't
 /// truncate a compliant recap either. Never LOWERS a higher user value.
 ModelSettings _recapSettings(ModelSettings base) {
-  if (base.maxTokens >= 1024) return base;
-  return ModelSettings.fromJson(base.toJson())..maxTokens = 1024;
+  // Patch 7: lantai dinaikkan ke 2048 — model penalar yang lolos mematikan
+  // penalaran tetap butuh ruang; 1024 membuat bab terpotong lalu memicu
+  // lanjutan yang berujung pikiran model tersimpan sebagai ringkasan.
+  if (base.maxTokens >= 2048) return base;
+  return ModelSettings.fromJson(base.toJson())..maxTokens = 2048;
+}
+
+/// Patch 7: provider khusus panggilan memori. Untuk OpenRouter, matikan
+/// penalaran (`reasoning.enabled=false`) kecuali pengguna sudah menyetel
+/// kunci `reasoning` sendiri. Provider lain dikembalikan apa adanya.
+ApiProvider _recapProvider(ApiProvider p) {
+  if (!p.baseUrl.toLowerCase().contains('openrouter.ai')) return p;
+  if (p.extraParams.containsKey('reasoning')) return p;
+  final copy = ApiProvider.fromJson(p.toJson(includeApiKey: true));
+  copy.extraParams = {
+    ...p.extraParams,
+    'reasoning': {'enabled': false},
+  };
+  return copy;
+}
+
+/// Patch 7: pilih provider untuk memori. Bila [MemorySettings.providerId]
+/// diisi dan masih ada di daftar, pakai itu; selain itu pakai provider chat.
+ApiProvider resolveMemoryProvider({
+  required ApiProvider chatProvider,
+  required List<ApiProvider> providers,
+  MemorySettings? memorySettings,
+}) {
+  final id = memorySettings?.providerId;
+  if (id == null || id.isEmpty) return chatProvider;
+  for (final p in providers) {
+    if (p.id == id && p.baseUrl.isNotEmpty) return p;
+  }
+  return chatProvider;
+}
+
+/// Patch 7: true bila [text] tampak seperti pikiran/perencanaan model yang
+/// bocor (bukan prosa cerita). Butuh >=2 penanda berbeda agar aman.
+bool recapLooksLikeLeakedThoughts(String text) {
+  final t = text.toLowerCase();
+  const markers = <String>[
+    'the user',
+    "let's ",
+    'we need to',
+    'wait,',
+    'the assistant',
+    'i should',
+    'this is contradictory',
+    'the instruction',
+    'continue the recap',
+    'knowledge ledger',
+    'do not repeat',
+    'so we are',
+  ];
+  var hits = 0;
+  for (final m in markers) {
+    if (t.contains(m)) hits++;
+  }
+  return hits >= 2;
+}
+
+/// Patch 7: alasan penolakan ringkasan, atau null bila layak disimpan.
+String? recapInvalidReason(String summary) {
+  final story = splitKnowledge(summary).story;
+  if (story.length < 80) return 'terlalu pendek atau terpotong';
+  if (recapLooksLikeLeakedThoughts(summary)) {
+    return 'berisi pikiran model, bukan cerita';
+  }
+  return null;
 }
 
 /// Runs one recap LLM call via [completeChatStreamed] with the reasoning
@@ -720,7 +787,7 @@ Future<String> _completeRecapSanitized({
 }) async {
   final rawSink = StringBuffer();
   final result = await completeChatStreamed(
-    provider: provider,
+    provider: _recapProvider(provider),
     settings: settings,
     messages: messages,
     debugTag: 'ltm', // Wave CY.18.214 diagnostics tag
@@ -728,7 +795,9 @@ Future<String> _completeRecapSanitized({
     // its whole recap in the `<think>` channel; stripping it left '' → "empty
     // reply" → no checkpoint. The recap is internal context (never shown
     // verbatim), so a cleaned-up "thinky" recap beats none.
-    allowReasoningFallback: true,
+    // Patch 7: DIMATIKAN — pada model penalar (DeepSeek V4) fallback ini
+    // menyimpan pikiran model sebagai ringkasan. Lebih baik gagal bersih.
+    allowReasoningFallback: false,
     rawSink: rawSink,
   );
   // Visible content present ⇒ the result is the visible content; leave it alone.
@@ -893,10 +962,18 @@ Future<MemoryCheckpoint?> _generateCheckpointBody({
       );
       final trimmedChunk = chunk.trim();
       if (trimmedChunk.isEmpty) break; // provider returned nothing — stop
+      // Patch 7: buang lanjutan yang berisi pikiran model.
+      if (recapLooksLikeLeakedThoughts(trimmedChunk)) break;
       accumulated = '$accumulated $trimmedChunk';
     }
 
     final summary = accumulated.trim();
+    // Patch 7: tolak ringkasan terpotong / berisi pikiran model.
+    final badReason = recapInvalidReason(summary);
+    if (badReason != null) {
+      MemoryErrors.record('generateCheckpoint', 'ringkasan ditolak: $badReason');
+      return null;
+    }
     // C2: use the pre-await snapshot so the pathHash always matches the branch
     // that was actually summarised, not whatever the live list looks like now.
     return MemoryCheckpoint(
@@ -1002,6 +1079,13 @@ Future<MemoryCheckpoint?> _regenerateCheckpointBody({
         'regenerateCheckpoint',
         'LLM returned empty summary',
       );
+      return null;
+    }
+    // Patch 7: tolak ringkasan terpotong / berisi pikiran model.
+    final badReason = recapInvalidReason(summary);
+    if (badReason != null) {
+      MemoryErrors.record(
+          'regenerateCheckpoint', 'ringkasan ditolak: $badReason');
       return null;
     }
     // C5: use the pre-await snapshotPathHash rather than target.pathHash so

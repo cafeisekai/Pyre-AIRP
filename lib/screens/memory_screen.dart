@@ -69,7 +69,11 @@ class _MemoryScreenState extends State<MemoryScreen> {
     setState(() => _summarising = true);
     final ckpt = await ltm.generateCheckpoint(
       chat: chat,
-      provider: provider,
+      provider: ltm.resolveMemoryProvider(
+          chatProvider: provider,
+          providers: store.providers,
+          memorySettings: store.memorySettings,
+        ),
       settings: store.modelSettings,
       memorySettings: store.memorySettings,
     );
@@ -133,7 +137,11 @@ class _MemoryScreenState extends State<MemoryScreen> {
     final replacement = await ltm.regenerateCheckpoint(
       chat: chat,
       target: target,
-      provider: provider,
+      provider: ltm.resolveMemoryProvider(
+          chatProvider: provider,
+          providers: store.providers,
+          memorySettings: store.memorySettings,
+        ),
       settings: store.modelSettings,
       memorySettings: store.memorySettings,
     );

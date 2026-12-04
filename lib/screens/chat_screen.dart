@@ -1992,7 +1992,11 @@ class _ChatScreenState extends State<ChatScreen> {
     try {
       final ckpt = await ltm.generateCheckpoint(
         chat: chat,
-        provider: provider,
+        provider: ltm.resolveMemoryProvider(
+          chatProvider: provider,
+          providers: store.providers,
+          memorySettings: store.memorySettings,
+        ),
         settings: store.modelSettings,
         memorySettings: store.memorySettings,
       );

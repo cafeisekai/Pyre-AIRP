@@ -1097,7 +1097,9 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
             'assistant',
             applyRegexRules(cleaned, inputs.regexRules,
                 stream: RegexStream.aiOutput, stage: RegexStage.prompt));
-        historyTurns.add(t);
+        // Patch 7: slot AI kosong (generasi gagal) tidak dikirim sebagai
+        // riwayat — model meniru pola "asisten membalas kosong".
+        if (t.content.trim().isNotEmpty) historyTurns.add(t);
         break;
       case MessageKind.ooc:
         // Wave CY.14: send as a user-role turn (not system).
