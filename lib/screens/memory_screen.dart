@@ -50,8 +50,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
 
   Future<void> _runManualSummarise() async {
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before starting another.');
+      _toast('Operasi memori lain sedang berjalan — tunggu sampai selesai sebelum memulai yang lain.');
       return;
     }
     final store = context.read<AppStore>();
@@ -63,7 +62,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // to a different backend.
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
-      _toast('No active API provider — set one up in More → API.');
+      _toast('Tidak ada penyedia API aktif — atur satu di Lainnya → API.');
       return;
     }
     setState(() => _summarising = true);
@@ -84,10 +83,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
       // genuine LLM error.  isCheckpointInFlight is still true when the auto
       // path is the lock holder and our call returned immediately.
       if (ltm.isCheckpointInFlight(chat.id)) {
-        _toast('A checkpoint is already being generated — wait for it to '
-            'finish, then try again.');
+        _toast('Checkpoint sedang dibuat — tunggu sampai selesai, lalu coba lagi.');
       } else {
-        _toast('Couldn\'t summarise — provider error or chat too short.');
+        _toast('Tidak bisa meringkas — error penyedia atau chat terlalu pendek.');
       }
       return;
     }
@@ -96,8 +94,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // running; persisting an unwanted checkpoint anyway is wasted
     // work that the user explicitly opted out of.
     if (!chat.memoryEnabled) {
-      _toast('Memory was disabled while summarising — checkpoint '
-          'discarded.');
+      _toast('Memori dinonaktifkan saat meringkas — checkpoint dibuang.');
       return;
     }
     ltm.applyCheckpoint(chat, ckpt);
@@ -107,8 +104,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
 
   Future<bool> _retryCheckpoint(MemoryCheckpoint target) async {
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before starting another.');
+      _toast('Operasi memori lain sedang berjalan — tunggu sampai selesai sebelum memulai yang lain.');
       return false;
     }
     final store = context.read<AppStore>();
@@ -117,7 +113,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // Codex review 2026-07-15: per-chat provider (same as _runManualSummarise).
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
-      _toast('No active API provider — set one up in More → API.');
+      _toast('Tidak ada penyedia API aktif — atur satu di Lainnya → API.');
       return false;
     }
     // Wave CY.18.24: clarify the failure mode when the checkpoint is
@@ -128,9 +124,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
         .findValidCheckpoints(chat)
         .any((c) => c.id == target.id);
     if (!stillValid) {
-      _toast('This checkpoint isn\'t on the current branch — go back '
-          'to the branch it belongs to via the chat tree, or delete '
-          'it from here.');
+      _toast('Checkpoint ini tidak ada di cabang saat ini — kembali ke cabang tempat ia berasal lewat pohon chat, atau hapus dari sini.');
       return false;
     }
     setState(() => _retrying.add(target.id));
@@ -151,10 +145,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
       // C1: distinguish "lock held by auto-summarise from chat screen" from
       // a genuine LLM error (same pattern as _runManualSummarise).
       if (ltm.isCheckpointInFlight(chat.id)) {
-        _toast('A checkpoint is already being generated — wait for it to '
-            'finish, then retry.');
+        _toast('Checkpoint sedang dibuat — tunggu sampai selesai, lalu coba lagi.');
       } else {
-        _toast('Couldn\'t regenerate — provider error.');
+        _toast('Tidak bisa membuat ulang — error penyedia.');
       }
       return false;
     }
@@ -173,8 +166,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // A retry in flight + an edit on the same checkpoint → replaceCheckpoint
     // would later overwrite the user's manual edit with the LLM result.
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before editing.');
+      _toast('Operasi memori lain sedang berjalan — tunggu sampai selesai sebelum mengubah.');
       return false;
     }
     final store = context.read<AppStore>();
@@ -205,7 +197,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           size: 18, color: EmberColors.primary),
                       SizedBox(width: 8),
                       Text(
-                        'Edit checkpoint',
+                        'Ubah checkpoint',
                         style: TextStyle(
                             fontSize: 16, fontWeight: FontWeight.w600),
                       ),
@@ -213,8 +205,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Fix typos or small mistakes without regenerating. '
-                    'Anchor and branch validity stay the same.',
+                    'Perbaiki salah ketik atau kekeliruan kecil tanpa membuat ulang. Jangkar dan validitas cabang tetap sama.',
                     style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 12,
@@ -242,7 +233,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       const Spacer(),
                       TextButton(
                         onPressed: () => Navigator.pop(d),
-                        child: const Text('Cancel'),
+                        child: const Text('Batal'),
                       ),
                       const SizedBox(width: 8),
                       ElevatedButton(
@@ -251,7 +242,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           backgroundColor: EmberColors.primary,
                           foregroundColor: Colors.white,
                         ),
-                        child: const Text('Save'),
+                        child: const Text('Simpan'),
                       ),
                     ],
                   ),
@@ -266,7 +257,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     if (!mounted || result == null) return false;
     final trimmed = result.trim();
     if (trimmed.isEmpty) {
-      _toast('Checkpoint can\'t be empty — use Delete if you want to drop it.');
+      _toast('Checkpoint tidak boleh kosong — pakai Hapus jika ingin membuangnya.');
       return false;
     }
     if (trimmed == target.summary.trim()) return false; // no-op
@@ -296,15 +287,14 @@ class _MemoryScreenState extends State<MemoryScreen> {
   /// (buildManualCheckpoint), so branch/edit validity works identically.
   Future<void> _writeManualCheckpoint() async {
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish first.');
+      _toast('Operasi memori lain sedang berjalan — tunggu sampai selesai dulu.');
       return;
     }
     final store = context.read<AppStore>();
     final chat = _liveChat(store);
     if (chat == null) return;
     if (chat.messages.isEmpty) {
-      _toast('No messages yet — a checkpoint needs a message to anchor to.');
+      _toast('Belum ada pesan — checkpoint butuh pesan untuk dijadikan jangkar.');
       return;
     }
     final ctl = TextEditingController();
@@ -339,7 +329,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                               size: 20, color: EmberColors.primary),
                           const SizedBox(width: 8),
                           const Text(
-                            'Write a checkpoint',
+                            'Tulis checkpoint',
                             style: TextStyle(
                                 fontSize: 16, fontWeight: FontWeight.w600),
                           ),
@@ -347,8 +337,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Your own summary, no AI involved. It covers the '
-                        'story up to the message you pick below.',
+                        'Ringkasanmu sendiri, tanpa AI. Mencakup cerita sampai pesan yang kamu pilih di bawah.',
                         style: TextStyle(
                             color: EmberColors.textMid,
                             fontSize: 12,
@@ -367,15 +356,14 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           decoration: const InputDecoration(
                             border: OutlineInputBorder(),
                             hintText:
-                                'What has happened so far, in your words…',
+                                'Apa yang terjadi sejauh ini, dengan kata-katamu…',
                             alignLabelWithHint: true,
                           ),
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Covers up to message ${anchor + 1} of '
-                        '${chat.messages.length}',
+                        'Mencakup sampai pesan ${anchor + 1} dari ${chat.messages.length}',
                         style: const TextStyle(
                             fontSize: 12, fontWeight: FontWeight.w600),
                       ),
@@ -405,7 +393,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           const Spacer(),
                           TextButton(
                             onPressed: () => Navigator.pop(d),
-                            child: const Text('Cancel'),
+                            child: const Text('Batal'),
                           ),
                           const SizedBox(width: 8),
                           ElevatedButton(
@@ -414,7 +402,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                               backgroundColor: EmberColors.primary,
                               foregroundColor: Colors.white,
                             ),
-                            child: const Text('Save'),
+                            child: const Text('Simpan'),
                           ),
                         ],
                       ),
@@ -430,7 +418,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     ctl.dispose();
     if (!mounted || result == null) return;
     if (result.trim().isEmpty) {
-      _toast('Checkpoint can\'t be empty.');
+      _toast('Checkpoint tidak boleh kosong.');
       return;
     }
     // One checkpoint per anchor — a second one would ALSO feed the recap and
@@ -439,8 +427,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
         .findValidCheckpoints(chat)
         .any((c) => c.anchorMessageIdx == anchor);
     if (clash) {
-      _toast('There\'s already a checkpoint at that message — edit or '
-          'delete it instead.');
+      _toast('Sudah ada checkpoint di pesan itu — ubah atau hapus saja.');
       return;
     }
     final ckpt = ltm.buildManualCheckpoint(
@@ -459,8 +446,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // of its target → the retry's replaceCheckpoint lands after deletion, silently
     // re-inserting a checkpoint the user just deleted.
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before deleting.');
+      _toast('Operasi memori lain sedang berjalan — tunggu sampai selesai sebelum menghapus.');
       return false;
     }
     final store = context.read<AppStore>();
@@ -470,23 +456,21 @@ class _MemoryScreenState extends State<MemoryScreen> {
           context: context,
           builder: (d) => AlertDialog(
             backgroundColor: EmberColors.bgPanel,
-            title: const Text('Delete checkpoint?'),
+            title: const Text('Hapus checkpoint?'),
             content: Text(
-              'This summary will be removed from the chain. The next '
-              'auto-summarisation will re-summarise the same range from '
-              'scratch.',
+              'Ringkasan ini akan dihapus dari rantai. Peringkasan otomatis berikutnya akan meringkas ulang rentang yang sama dari awal.',
               style: TextStyle(color: EmberColors.textMid),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(d, false),
-                child: const Text('Cancel'),
+                child: const Text('Batal'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(d, true),
                 style:
                     TextButton.styleFrom(foregroundColor: EmberColors.danger),
-                child: const Text('Delete'),
+                child: const Text('Hapus'),
               ),
             ],
           ),
@@ -504,8 +488,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // is in flight means the in-flight checkpoint would be appended to an empty
     // chain after the wipe, defeating the user's intent.
     if (_anyMemoryWorkInFlight) {
-      _toast('Another memory operation is already running — wait for it '
-          'to finish before wiping.');
+      _toast('Operasi memori lain sedang berjalan — tunggu sampai selesai sebelum membersihkan.');
       return;
     }
     final store = context.read<AppStore>();
@@ -515,23 +498,21 @@ class _MemoryScreenState extends State<MemoryScreen> {
           context: context,
           builder: (d) => AlertDialog(
             backgroundColor: EmberColors.bgPanel,
-            title: const Text('Wipe all checkpoints?'),
+            title: const Text('Bersihkan semua checkpoint?'),
             content: Text(
-              'Every checkpoint on every branch of this chat will be '
-              'erased. The model will lose its recap until you '
-              're-summarise.',
+              'Setiap checkpoint di setiap cabang chat ini akan dihapus. Model akan kehilangan rekapnya sampai kamu meringkas ulang.',
               style: TextStyle(color: EmberColors.textMid),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(d, false),
-                child: const Text('Cancel'),
+                child: const Text('Batal'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(d, true),
                 style:
                     TextButton.styleFrom(foregroundColor: EmberColors.danger),
-                child: const Text('Wipe'),
+                child: const Text('Bersihkan'),
               ),
             ],
           ),
@@ -565,7 +546,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
     final chat = _liveChat(store);
     if (chat == null) {
       return const Scaffold(
-        body: Center(child: Text('Chat not found.')),
+        body: Center(child: Text('Chat tidak ditemukan.')),
       );
     }
     final valid = ltm.findValidCheckpoints(chat);
@@ -573,11 +554,11 @@ class _MemoryScreenState extends State<MemoryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Checkpoints'),
+        title: const Text('Checkpoint'),
         actions: [
           if (chat.memoryCheckpoints.isNotEmpty)
             IconButton(
-              tooltip: 'Wipe all',
+              tooltip: 'Bersihkan semua',
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: _wipeAll,
             ),
@@ -588,11 +569,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
-              'Branch-aware checkpoints — each one summarises a chunk '
-              'of the conversation and gets fed back into the model so '
-              'it remembers past the rolling window. Re-rolling old '
-              'messages branches the chat, and checkpoints stay tied to '
-              'the branch where they were taken.',
+              'Checkpoint sadar-cabang — masing-masing meringkas sepotong percakapan dan dimasukkan kembali ke model agar ia ingat melampaui jendela bergulir. Mengulang pesan lama membuat cabang baru, dan checkpoint tetap terikat ke cabang tempat ia dibuat.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -601,10 +578,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
             ),
           ),
           SwitchListTile(
-            title: const Text('Auto-summariser'),
+            title: const Text('Peringkas otomatis'),
             subtitle: Text(
-              'Off = no auto-checkpoints fire and existing ones are not '
-              'fed to the model. "Summarise now" still works.',
+              'Nonaktif = tidak ada checkpoint otomatis dan yang sudah ada tidak dikirim ke model. "Ringkas sekarang" tetap berfungsi.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 11, height: 1.4),
             ),
@@ -630,13 +606,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   const EdgeInsets.fromLTRB(16, 8, 16, 8),
               color: EmberColors.primary.withValues(alpha: 0.10),
               child: Text(
-                'Only the ${ltm.kMaxCheckpointsInPrompt} most recent '
-                'checkpoints are fed to the model on each turn — the '
-                '${valid.length - ltm.kMaxCheckpointsInPrompt} older '
-                'one${valid.length - ltm.kMaxCheckpointsInPrompt == 1 ? "" : "s"} '
-                'still appear here but no longer shape the recap. '
-                'Consider editing or deleting old ones if the story has '
-                'moved past them.',
+                'Hanya ${ltm.kMaxCheckpointsInPrompt} checkpoint terbaru yang dikirim ke model tiap giliran — ${valid.length - ltm.kMaxCheckpointsInPrompt} yang lebih lama masih tampil di sini tapi tidak lagi membentuk rekap. Pertimbangkan mengubah atau menghapus yang lama bila cerita sudah melewatinya.',
                 style: TextStyle(
                     color: EmberColors.primary,
                     fontSize: 11,
@@ -662,10 +632,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '$orphanedCount checkpoint${orphanedCount == 1 ? "" : "s"} '
-                      'live on other branches of this chat and aren\'t shown '
-                      'here. They\'re safe on disk — re-open the branch where '
-                      'they were taken (via the chat tree) to see them again.',
+                      '$orphanedCount checkpoint ada di cabang lain chat ini dan tidak ditampilkan di sini. Aman di penyimpanan — buka kembali cabang tempat ia dibuat (lewat pohon chat) untuk melihatnya lagi.',
                       style: TextStyle(
                           color: EmberColors.textMid,
                           fontSize: 11,
@@ -685,11 +652,9 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       // above; keep the empty state to the "how it works"
                       // teaching message so the two never duplicate.
                       title: orphanedCount > 0
-                          ? 'No checkpoints on this branch'
-                          : 'No checkpoints yet',
-                      subtitle: 'The auto-summariser writes a new checkpoint '
-                          'every 20 or so messages. You can also tap '
-                          '"Summarise now" below to force one.',
+                          ? 'Tidak ada checkpoint di cabang ini'
+                          : 'Belum ada checkpoint',
+                      subtitle: 'Peringkas otomatis menulis checkpoint baru setiap 20-an pesan. Kamu juga bisa mengetuk "Ringkas sekarang" di bawah untuk memaksanya.',
                     ),
                   )
                 : ListView.separated(
@@ -746,8 +711,8 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           : const Icon(Icons.add, size: 18),
                       label: Text(
                         _anyMemoryWorkInFlight
-                            ? 'Summarising…'
-                            : 'Summarise now',
+                            ? 'Meringkas…'
+                            : 'Ringkas sekarang',
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: EmberColors.primary,
@@ -763,7 +728,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                     icon: Icon(Icons.edit_note,
                         size: 18, color: EmberColors.textMid),
                     label: Text(
-                      'Write one yourself',
+                      'Tulis sendiri',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 13),
                     ),
@@ -826,7 +791,7 @@ class _CheckpointCard extends StatelessWidget {
                       size: 16, color: EmberColors.primary),
                   const SizedBox(width: 6),
                   Text(
-                    'Checkpoint $index of $total',
+                    'Checkpoint $index dari $total',
                     style: const TextStyle(
                         fontSize: 13, fontWeight: FontWeight.w600),
                   ),
@@ -860,7 +825,7 @@ class _CheckpointCard extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  'Tap to read · edit · retry',
+                  'Ketuk untuk membaca · ubah · coba lagi',
                   style: TextStyle(
                       color: EmberColors.textDim, fontSize: 10),
                 ),
@@ -929,12 +894,12 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
     if (ckpt == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Checkpoint')),
-        body: const Center(child: Text('Checkpoint no longer exists.')),
+        body: const Center(child: Text('Checkpoint sudah tidak ada.')),
       );
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text('Checkpoint ${widget.index} of ${widget.total}'),
+        title: Text('Checkpoint ${widget.index} dari ${widget.total}'),
       ),
       body: Column(
         children: [
@@ -991,7 +956,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                                   strokeWidth: 2, color: Colors.white),
                             )
                           : const Icon(Icons.refresh, size: 16),
-                      label: Text(_retrying ? 'Retrying…' : 'Retry'),
+                      label: Text(_retrying ? 'Mencoba lagi…' : 'Coba lagi'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: EmberColors.primary,
                         foregroundColor: Colors.white,
@@ -1003,7 +968,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => widget.onEdit(ckpt),
                       icon: const Icon(Icons.edit_outlined, size: 16),
-                      label: const Text('Edit'),
+                      label: const Text('Ubah'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: EmberColors.primary,
                       ),
@@ -1020,7 +985,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                           Navigator.of(btnCtx).pop();
                         },
                         icon: const Icon(Icons.delete_outline, size: 16),
-                        label: const Text('Delete'),
+                        label: const Text('Hapus'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: EmberColors.danger,
                         ),

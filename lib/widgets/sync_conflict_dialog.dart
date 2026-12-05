@@ -49,7 +49,7 @@ Future<bool?> showSyncConflictDialog(
     barrierDismissible: true,
     builder: (ctx) {
       return AlertDialog(
-        title: const Text('Sync conflict'),
+        title: const Text('Konflik sinkron'),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxHeight: 360, maxWidth: 420),
           child: Column(
@@ -58,8 +58,7 @@ Future<bool?> showSyncConflictDialog(
             children: [
               Text(
                 conflicts.length == 1
-                    ? '1 item was changed on both this device and the other '
-                        'device since the last sync. Choose which copy to keep.'
+                    ? '1 item diubah di perangkat ini dan perangkat lain sejak sinkron terakhir. Pilih salinan mana yang dipertahankan.'
                     : '${conflicts.length} items were changed on both this '
                         'device and the other device since the last sync. '
                         'Choose which copy to keep (applies to all).',
@@ -82,8 +81,7 @@ Future<bool?> showSyncConflictDialog(
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 3),
                       child: Text(
-                        '• ${_kindLabel(c.kind)}: $name  '
-                        '(newer: $newer$deletedNote)',
+                        '• ${_kindLabel(c.kind)}: $name  (lebih baru: $newer$deletedNote)',
                         style: TextStyle(
                           fontSize: 12,
                           color: EmberColors.textMid,
@@ -99,15 +97,15 @@ Future<bool?> showSyncConflictDialog(
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(null),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Keep this device'),
+            child: const Text('Pertahankan perangkat ini'),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Take other device'),
+            child: const Text('Ambil perangkat lain'),
           ),
         ],
       );

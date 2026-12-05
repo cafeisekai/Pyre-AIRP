@@ -33,7 +33,7 @@ class ChatsScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       child: ElevatedButton.icon(
         icon: const Icon(Icons.add, size: 16),
-        label: const Text('New chat'),
+        label: const Text('Chat baru'),
         onPressed: () => startNewChatFlow(context),
       ),
     );
@@ -49,10 +49,9 @@ class ChatsScreen extends StatelessWidget {
         ),
         body: EmptyState(
           icon: Icons.chat_bubble_outline,
-          title: 'No chats yet',
-          subtitle: 'Start one here — solo or a whole group — or tap a '
-              'character in the Library tab.',
-          ctaLabel: 'New chat',
+          title: 'Belum ada chat',
+          subtitle: 'Mulai satu di sini — solo atau satu grup — atau ketuk karakter di tab Pustaka.',
+          ctaLabel: 'Chat baru',
           ctaIcon: Icons.add,
           onCta: () => startNewChatFlow(context),
         ),
@@ -90,7 +89,7 @@ class ChatsScreen extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'All Chats',
+                  'Semua Chat',
                   style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -258,7 +257,7 @@ class _CharacterChatsRow extends StatelessWidget {
             ),
             IconButton(
               icon: Icon(Icons.more_vert, color: EmberColors.textDim),
-              tooltip: 'Actions',
+              tooltip: 'Aksi',
               onPressed: () => _showGroupKebab(context),
             ),
           ],
@@ -278,7 +277,7 @@ class _CharacterChatsRow extends StatelessWidget {
             if (chats.length > 1 && characterId != null)
               ListTile(
                 leading: const Icon(Icons.list_alt_outlined),
-                title: const Text('Open chat list'),
+                title: const Text('Buka daftar chat'),
                 onTap: () {
                   Navigator.pop(sheet);
                   Navigator.of(context).push(MaterialPageRoute(
@@ -290,7 +289,7 @@ class _CharacterChatsRow extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.add_comment_outlined,
                   color: EmberColors.primary),
-              title: const Text('New chat'),
+              title: const Text('Chat baru'),
               onTap: () {
                 Navigator.pop(sheet);
                 if (character == null) return;
@@ -304,7 +303,7 @@ class _CharacterChatsRow extends StatelessWidget {
             if (chats.length == 1)
               ListTile(
                 leading: const Icon(Icons.drive_file_rename_outline),
-                title: const Text('Rename chat'),
+                title: const Text('Ganti nama chat'),
                 onTap: () {
                   Navigator.pop(sheet);
                   renameChatPrompt(context, store, chats.first);
@@ -315,8 +314,8 @@ class _CharacterChatsRow extends StatelessWidget {
                   color: EmberColors.danger),
               title: Text(
                 chats.length == 1
-                    ? 'Delete chat'
-                    : 'Delete all ${chats.length} chats',
+                    ? 'Hapus chat'
+                    : 'Hapus semua ${chats.length} chat',
                 style: TextStyle(color: EmberColors.danger),
               ),
               onTap: () async {
@@ -324,11 +323,11 @@ class _CharacterChatsRow extends StatelessWidget {
                 final ok = await confirmDelete(
                   context,
                   title: chats.length == 1
-                      ? 'Delete chat?'
-                      : 'Delete all ${chats.length} chats?',
+                      ? 'Hapus chat?'
+                      : 'Hapus semua ${chats.length} chat?',
                   message: chats.length == 1
-                      ? 'This conversation and all its messages will be lost forever.'
-                      : 'All ${chats.length} conversations with this character will be lost forever.',
+                      ? 'Percakapan ini dan semua pesannya akan hilang selamanya.'
+                      : 'Semua ${chats.length} percakapan dengan karakter ini akan hilang selamanya.',
                 );
                 if (!ok) return;
                 for (final c in chats) {

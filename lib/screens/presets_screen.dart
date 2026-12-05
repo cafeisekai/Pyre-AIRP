@@ -30,16 +30,16 @@ class PresetsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Presets'),
+        title: const Text('Preset'),
         actions: [
           IconButton(
             icon: const Icon(Icons.file_upload_outlined),
-            tooltip: 'Import SillyTavern preset',
+            tooltip: 'Impor preset SillyTavern',
             onPressed: () => _importSillyTavern(context),
           ),
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New preset',
+            tooltip: 'Preset baru',
             onPressed: () => _editPreset(context, null),
           ),
         ],
@@ -67,8 +67,8 @@ class PresetsScreen extends StatelessWidget {
       // Shared explainer card (collapsed by default), matching the
       // Long-term Memory / Live Sheet / Script screens.
       const HowItWorksCard(
-        title: 'How presets work',
-        subtitle: 'What a preset is, and how to switch.',
+        title: 'Cara kerja preset',
+        subtitle: 'Apa itu preset, dan cara berpindah.',
         sections: [
           HowItWorksSection('What it is', [
             HowItWorksBlock.paragraph(
@@ -172,7 +172,7 @@ class _PresetCard extends StatelessWidget {
             ),
             if (active) ...[
               const SizedBox(width: 6),
-              _Pill(label: 'ACTIVE'),
+              _Pill(label: 'AKTIF'),
             ],
             if (p.locked) ...[
               const SizedBox(width: 6),
@@ -182,7 +182,7 @@ class _PresetCard extends StatelessWidget {
         ),
         subtitle: Text(
           p.locked
-              ? 'Built-in preset · tuned for creative roleplay'
+              ? 'Preset bawaan · disetel untuk roleplay kreatif'
               : _previewLine(p),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
@@ -190,7 +190,7 @@ class _PresetCard extends StatelessWidget {
         ),
         trailing: IconButton(
           icon: Icon(Icons.more_vert, color: EmberColors.textMid),
-          tooltip: 'Preset actions',
+          tooltip: 'Aksi preset',
           onPressed: () => _openPresetKebab(context, p),
         ),
         onTap: () => store.setActivePreset(p.id),
@@ -272,8 +272,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
         Padding(
           padding: EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Text(
-            'Defaults used when a preset leaves a field blank. '
-            'Edit a preset to override per-preset.',
+            'Default yang dipakai saat preset membiarkan sebuah kolom kosong. Ubah preset untuk menimpa per preset.',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -300,7 +299,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Preset "${preset.name}" overrides some of these values when active. Overridden sliders show the preset value as the effective one.',
+                      'Preset "${preset.name}" menimpa sebagian nilai ini saat aktif. Slider yang ditimpa menampilkan nilai preset sebagai nilai efektif.',
                       style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 12,
@@ -312,9 +311,9 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
             ),
           ),
         SliderCard(
-          label: 'Max Response Tokens',
+          label: 'Token Respons Maks',
           subtitle:
-              'Maximum tokens in a response; too small may cause truncation.',
+              'Jumlah token maksimum dalam satu respons; terlalu kecil bisa menyebabkan terpotong.',
           value: dispMaxTokens,
           min: 64,
           max: 4096,
@@ -335,8 +334,8 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
               : null,
         ),
         SliderCard(
-          label: 'Temperature',
-          subtitle: 'Script-adherent  ~  Wildly imaginative',
+          label: 'Suhu',
+          subtitle: 'Patuh naskah  ~  Sangat imajinatif',
           value: dispTemp,
           min: 0,
           max: 2,
@@ -356,7 +355,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
         ),
         SliderCard(
           label: 'Top-P',
-          subtitle: 'Personality Single-faceted  ~  Multi-faceted',
+          subtitle: 'Kepribadian Satu sisi  ~  Banyak sisi',
           value: dispTopP,
           min: 0,
           max: 1,
@@ -376,7 +375,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
         ),
         SliderCard(
           label: 'Top-K',
-          subtitle: 'Dialogue Style Fixed  ~  Variable  (0 = disabled)',
+          subtitle: 'Gaya Dialog Tetap  ~  Bervariasi  (0 = nonaktif)',
           value: dispTopK,
           min: 0,
           max: 100,
@@ -467,18 +466,18 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           ListTile(
             leading: Icon(Icons.check_circle_outline,
                 color: EmberColors.primary),
-            title: const Text('Select (activate now)'),
+            title: const Text('Pilih (aktifkan sekarang)'),
             onTap: () {
               Navigator.pop(sheet);
               store.setActivePreset(p.id);
               messenger.showSnackBar(
-                SnackBar(content: Text('"${p.name}" is now active.')),
+                SnackBar(content: Text('"${p.name}" sekarang aktif.')),
               );
             },
           ),
           ListTile(
             leading: const Icon(Icons.vertical_align_top),
-            title: const Text('Move to top'),
+            title: const Text('Pindahkan ke atas'),
             onTap: () {
               Navigator.pop(sheet);
               final all = [...store.presets]..removeWhere((x) => x.id == p.id);
@@ -497,7 +496,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           // so the original default stays intact as a reference point.
           ListTile(
             leading: const Icon(Icons.visibility_outlined),
-            title: const Text('View details'),
+            title: const Text('Lihat detail'),
             onTap: () {
               Navigator.pop(sheet);
               _showPresetDetails(context, p);
@@ -505,7 +504,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           ),
           ListTile(
             leading: const Icon(Icons.copy),
-            title: const Text('Copy (editable)'),
+            title: const Text('Salin (bisa diubah)'),
             onTap: () {
               Navigator.pop(sheet);
               final clone = Preset(
@@ -547,7 +546,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
               );
               store.addPreset(clone);
               messenger.showSnackBar(
-                const SnackBar(content: Text('Copied as editable preset.')),
+                const SnackBar(content: Text('Disalin sebagai preset yang bisa diubah.')),
               );
             },
           ),
@@ -557,7 +556,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           if (!p.locked)
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit'),
+              title: const Text('Ubah'),
               onTap: () {
                 Navigator.pop(sheet);
                 _editPreset(context, p);
@@ -566,14 +565,14 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           _menuSectionLabel('Export'),
           ListTile(
             leading: const Icon(Icons.file_download_outlined),
-            title: const Text('Export JSON'),
+            title: const Text('Ekspor JSON'),
             onTap: () async {
               Navigator.pop(sheet);
               final json = const JsonEncoder.withIndent('  ')
                   .convert(p.toJson());
               await Clipboard.setData(ClipboardData(text: json));
               messenger.showSnackBar(
-                const SnackBar(content: Text('Preset JSON copied.')),
+                const SnackBar(content: Text('JSON preset disalin.')),
               );
             },
           ),
@@ -582,15 +581,15 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
             ListTile(
               leading: Icon(Icons.delete_outline,
                   color: EmberColors.danger),
-              title: Text('Delete',
+              title: Text('Hapus',
                   style: TextStyle(color: EmberColors.danger)),
               onTap: () async {
                 Navigator.pop(sheet);
                 final ok = await confirmDelete(
                   context,
-                  title: 'Delete "${p.name}"?',
+                  title: 'Hapus "${p.name}"?',
                   message:
-                      'The preset will be removed. Chats using it will fall back to the default preset.',
+                      'Preset akan dihapus. Chat yang memakainya akan kembali ke preset default.',
                 );
                 if (!ok) return;
                 store.removePreset(p.id);
@@ -701,7 +700,7 @@ class _PresetDetailsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'PROMPT BLOCKS',
+            'BLOK PROMPT',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -736,7 +735,7 @@ class _PresetDetailsScreen extends StatelessWidget {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          b.name.trim().isEmpty ? '(unnamed block)' : b.name,
+                          b.name.trim().isEmpty ? '(blok tanpa nama)' : b.name,
                           style: TextStyle(
                             color: b.enabled
                                 ? EmberColors.textHigh
@@ -775,7 +774,7 @@ class _PresetDetailsScreen extends StatelessWidget {
     final live = _live(store);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Preset details'),
+        title: const Text('Detail preset'),
         actions: [
           if (live.locked)
             Padding(
@@ -788,7 +787,7 @@ class _PresetDetailsScreen extends StatelessWidget {
                         size: 14, color: EmberColors.primary),
                     SizedBox(width: 4),
                     Text(
-                      'READ-ONLY',
+                      'HANYA-BACA',
                       style: TextStyle(
                         color: EmberColors.primary,
                         fontSize: 10,
@@ -837,10 +836,7 @@ class _PresetDetailsScreen extends StatelessWidget {
           if (live.locked) ...[
             const SizedBox(height: 6),
             Text(
-              'The built-in default — sealed against edits and deletion '
-              'so it stays as a known-good fallback. Use "Copy '
-              '(editable)" from the kebab to fork it into a custom '
-              'preset you can modify freely.',
+              'Default bawaan — dikunci dari suntingan dan penghapusan agar tetap jadi cadangan yang pasti berfungsi. Pakai "Salin (bisa diubah)" dari menu titik tiga untuk mem-fork-nya jadi preset kustom yang bebas kamu ubah.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -879,7 +875,7 @@ Future<void> _importSillyTavern(BuildContext context) async {
     final bytes = result.files.single.bytes;
     if (bytes == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not read file bytes.')),
+        const SnackBar(content: Text('Tidak bisa membaca byte file.')),
       );
       return;
     }
@@ -903,18 +899,18 @@ Future<void> _importSillyTavern(BuildContext context) async {
     messenger.showSnackBar(SnackBar(
       duration: const Duration(seconds: 6),
       content: Text(
-        'Imported "${imported.preset.name}" — ${parts.join(" · ")}',
+        '"${imported.preset.name}" diimpor — ${parts.join(" · ")}',
       ),
     ));
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Import failed: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('Impor gagal: $e')));
   }
 }
 
 Future<void> _editPreset(BuildContext context, Preset? existing) async {
   final store = context.read<AppStore>();
   // Identity + prompts
-  final nameCtl = TextEditingController(text: existing?.name ?? 'New preset');
+  final nameCtl = TextEditingController(text: existing?.name ?? 'Preset baru');
   final mainCtl = TextEditingController(text: existing?.mainPrompt ?? '');
   final postCtl =
       TextEditingController(text: existing?.postHistoryInstructions ?? '');
@@ -1012,7 +1008,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: Text(existing == null ? 'New preset' : 'Edit preset'),
+      title: Text(existing == null ? 'Preset baru' : 'Ubah preset'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -1029,7 +1025,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               sectionHeader('Identity'),
               TextField(
                 controller: nameCtl,
-                decoration: const InputDecoration(labelText: 'Name'),
+                decoration: const InputDecoration(labelText: 'Nama'),
               ),
               // MODULAR preset → show the toggleable "Prompt blocks" list in
               // place of the flat Main/Post text fields. FLAT preset → keep the
@@ -1045,7 +1041,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                   minLines: 4,
                   decoration: const InputDecoration(
                     hintText:
-                        'Supports {{char}}, {{user}}, {{description}}, {{personality}}, {{scenario}}, {{persona}}, {{mesExample}}, {{wiBefore}}.',
+                        'Mendukung {{char}}, {{user}}, {{description}}, {{personality}}, {{scenario}}, {{persona}}, {{mesExample}}, {{wiBefore}}.',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1056,7 +1052,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                   maxLines: 5,
                   minLines: 2,
                   decoration: const InputDecoration(
-                    hintText: 'Optional. Same template tokens as Main.',
+                    hintText: 'Opsional. Token templat sama seperti Utama.',
                   ),
                 ),
               ],
@@ -1069,7 +1065,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 minLines: 2,
                 decoration: const InputDecoration(
                   hintText:
-                      'Optional. Supports {{user}}, {{char}}. Default: write next message as the persona.',
+                      'Opsional. Mendukung {{user}}, {{char}}. Default: tulis pesan berikutnya sebagai persona.',
                 ),
               ),
               const SizedBox(height: 12),
@@ -1081,7 +1077,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 minLines: 2,
                 decoration: const InputDecoration(
                   hintText:
-                      'Optional. Supports {{char}}, {{lastChatMessage}}.',
+                      'Opsional. Mendukung {{char}}, {{lastChatMessage}}.',
                 ),
               ),
               const SizedBox(height: 12),
@@ -1094,8 +1090,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 maxLines: 2,
                 minLines: 1,
                 decoration: const InputDecoration(
-                  hintText: 'Optional. Supports {{char}}, {{user}} — e.g. '
-                      '"{{char}}:"',
+                  hintText: 'Opsional. Mendukung {{char}}, {{user}} — mis. "{{char}}:"',
                 ),
               ),
               sectionHeader('Sampling overrides'),
@@ -1104,7 +1099,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               Row(children: [
                 Expanded(
                     child: numField(tempCtl,
-                        label: 'Temperature', hint: '0.0 – 2.0')),
+                        label: 'Suhu', hint: '0.0 – 2.0')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(topPCtl,
@@ -1114,21 +1109,21 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               Row(children: [
                 Expanded(
                     child: numField(topKCtl,
-                        label: 'Top-K', hint: 'int, 0 = off')),
+                        label: 'Top-K', hint: 'int, 0 = mati')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(tokensCtl,
-                        label: 'Max tokens', hint: 'int')),
+                        label: 'Token maks', hint: 'int')),
               ]),
               const SizedBox(height: 12),
               Row(children: [
                 Expanded(
                     child: numField(freqCtl,
-                        label: 'Frequency penalty', hint: '−2.0 – 2.0')),
+                        label: 'Penalti frekuensi', hint: '−2.0 – 2.0')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(presCtl,
-                        label: 'Presence penalty', hint: '−2.0 – 2.0')),
+                        label: 'Penalti kehadiran', hint: '−2.0 – 2.0')),
               ]),
               const SizedBox(height: 12),
               Row(children: [
@@ -1142,7 +1137,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ]),
               const SizedBox(height: 12),
               numField(repCtl,
-                  label: 'Repetition penalty', hint: '1.0 – 1.5 typical'),
+                  label: 'Penalti pengulangan', hint: 'umumnya 1.0 – 1.5'),
               sectionHeader('Anti-repetition (DRY) & banned words'),
               hint(
                   'For local/self-hosted backends (llama.cpp, KoboldCpp, '
@@ -1153,15 +1148,15 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               Row(children: [
                 Expanded(
                     child: numField(dryMultCtl,
-                        label: 'DRY multiplier', hint: '0.8 typical, 0 = off')),
+                        label: 'Pengali DRY', hint: 'umumnya 0.8, 0 = mati')),
                 const SizedBox(width: 12),
                 Expanded(
                     child: numField(dryBaseCtl,
-                        label: 'DRY base', hint: '1.75 typical')),
+                        label: 'Basis DRY', hint: 'umumnya 1.75')),
               ]),
               const SizedBox(height: 12),
               numField(dryLenCtl,
-                  label: 'DRY allowed length', hint: 'int, 2 typical'),
+                  label: 'Panjang yang diizinkan DRY', hint: 'int, umumnya 2'),
               const SizedBox(height: 12),
               hint(
                   'Banned words — the model is blocked from producing these '
@@ -1172,7 +1167,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 minLines: 1,
                 decoration: const InputDecoration(
                   hintText:
-                      'Comma-separated, e.g. ministrations, shivers down her spine',
+                      'Dipisah koma, mis. ministrations, shivers down her spine',
                 ),
               ),
             ],
@@ -1183,7 +1178,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Batal'),
         ),
         ElevatedButton(
           onPressed: () {
@@ -1268,7 +1263,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
             }
             Navigator.pop(ctx);
           },
-          child: Text(existing == null ? 'Create' : 'Save'),
+          child: Text(existing == null ? 'Buat' : 'Simpan'),
         ),
       ],
     ),
@@ -1308,7 +1303,7 @@ class _PromptBlocksSection extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: 18, bottom: 6),
           child: Text(
-            'PROMPT BLOCKS',
+            'BLOK PROMPT',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -1320,8 +1315,7 @@ class _PromptBlocksSection extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: 2, bottom: 8),
           child: Text(
-            'Toggle which modules are active. Drag to reorder; tap a block to '
-            'edit its text. Enabled blocks are assembled in this order.',
+            'Aktifkan modul mana yang berlaku. Seret untuk mengurutkan; ketuk blok untuk mengubah teksnya. Blok yang aktif disusun dengan urutan ini.',
             style: TextStyle(color: EmberColors.textMid, fontSize: 12),
           ),
         ),
@@ -1329,7 +1323,7 @@ class _PromptBlocksSection extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
             child: Text(
-              'No blocks yet. Add one below.',
+              'Belum ada blok. Tambahkan satu di bawah.',
               style: TextStyle(color: EmberColors.textDim, fontSize: 12),
             ),
           )
@@ -1380,7 +1374,7 @@ class _PromptBlocksSection extends StatelessWidget {
               ));
             }),
             icon: const Icon(Icons.add, size: 18),
-            label: const Text('Add block'),
+            label: const Text('Tambah blok'),
           ),
         ),
       ],
@@ -1456,14 +1450,14 @@ class _BlockRow extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.edit_outlined, size: 18),
             color: EmberColors.textMid,
-            tooltip: 'Edit block',
+            tooltip: 'Ubah blok',
             visualDensity: VisualDensity.compact,
             onPressed: onEdit,
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline, size: 18),
             color: EmberColors.danger,
-            tooltip: 'Delete block',
+            tooltip: 'Hapus blok',
             visualDensity: VisualDensity.compact,
             onPressed: onDelete,
           ),
@@ -1548,7 +1542,7 @@ Future<void> _showBlockEditor(
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: const Text('Edit block'),
+      title: const Text('Ubah blok'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -1559,7 +1553,7 @@ Future<void> _showBlockEditor(
               children: [
                 TextField(
                   controller: nameCtl,
-                  decoration: const InputDecoration(labelText: 'Block name'),
+                  decoration: const InputDecoration(labelText: 'Nama blok'),
                 ),
                 const SizedBox(height: 14),
                 TextField(
@@ -1567,16 +1561,15 @@ Future<void> _showBlockEditor(
                   maxLines: 10,
                   minLines: 5,
                   decoration: const InputDecoration(
-                    labelText: 'Content',
+                    labelText: 'Isi',
                     hintText:
-                        'The text this module contributes. Same template '
-                        'tokens as a main prompt.',
+                        'Teks yang disumbangkan modul ini. Token templat sama seperti prompt utama.',
                     alignLabelWithHint: true,
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'ROLE',
+                  'PERAN',
                   style: TextStyle(
                     color: EmberColors.primary,
                     fontWeight: FontWeight.w700,
@@ -1587,9 +1580,9 @@ Future<void> _showBlockEditor(
                 const SizedBox(height: 8),
                 SegmentedButton<String>(
                   segments: const [
-                    ButtonSegment(value: 'system', label: Text('System')),
-                    ButtonSegment(value: 'user', label: Text('User')),
-                    ButtonSegment(value: 'assistant', label: Text('Assistant')),
+                    ButtonSegment(value: 'system', label: Text('Sistem')),
+                    ButtonSegment(value: 'user', label: Text('Pengguna')),
+                    ButtonSegment(value: 'assistant', label: Text('Asisten')),
                   ],
                   selected: {role},
                   onSelectionChanged: (s) => setDialog(() => role = s.first),
@@ -1598,14 +1591,14 @@ Future<void> _showBlockEditor(
                 const SizedBox(height: 6),
                 Text(
                   role == 'system'
-                      ? 'Joins the system prompt as plain instructions.'
-                      : 'Sent as a real "$role" chat turn (SillyTavern-style).',
+                      ? 'Bergabung ke prompt sistem sebagai instruksi biasa.'
+                      : 'Dikirim sebagai giliran chat "$role" sungguhan (gaya SillyTavern).',
                   style: TextStyle(
                       color: EmberColors.textDim, fontSize: 11),
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'PLACEMENT',
+                  'PENEMPATAN',
                   style: TextStyle(
                     color: EmberColors.primary,
                     fontWeight: FontWeight.w700,
@@ -1617,9 +1610,9 @@ Future<void> _showBlockEditor(
                 SegmentedButton<String>(
                   segments: const [
                     ButtonSegment(
-                        value: 'before', label: Text('Before history')),
-                    ButtonSegment(value: 'after', label: Text('After history')),
-                    ButtonSegment(value: 'depth', label: Text('At depth')),
+                        value: 'before', label: Text('Sebelum riwayat')),
+                    ButtonSegment(value: 'after', label: Text('Setelah riwayat')),
+                    ButtonSegment(value: 'depth', label: Text('Pada kedalaman')),
                   ],
                   selected: {placement},
                   onSelectionChanged: (s) =>
@@ -1630,7 +1623,7 @@ Future<void> _showBlockEditor(
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      Text('Depth from end:',
+                      Text('Kedalaman dari akhir:',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12)),
                       const SizedBox(width: 10),
@@ -1650,8 +1643,7 @@ Future<void> _showBlockEditor(
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '0 = after the last message · 1 = before the last · higher '
-                    '= further back in the chat.',
+                    '0 = setelah pesan terakhir · 1 = sebelum yang terakhir · lebih tinggi = lebih jauh ke belakang di chat.',
                     style:
                         TextStyle(color: EmberColors.textDim, fontSize: 11),
                   ),
@@ -1664,7 +1656,7 @@ Future<void> _showBlockEditor(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Batal'),
         ),
         ElevatedButton(
           onPressed: () {
@@ -1687,7 +1679,7 @@ Future<void> _showBlockEditor(
             });
             Navigator.pop(ctx);
           },
-          child: const Text('Save'),
+          child: const Text('Simpan'),
         ),
       ],
     ),

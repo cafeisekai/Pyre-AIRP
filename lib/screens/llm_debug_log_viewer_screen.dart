@@ -57,8 +57,8 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(bytes == 0
-            ? 'Nothing logged yet.'
-            : 'Copied $bytes B of diagnostics to clipboard.'),
+            ? 'Belum ada yang dicatat.'
+            : '$bytes B diagnostik disalin ke papan klip.'),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -70,18 +70,17 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Clear diagnostics log?'),
+        title: const Text('Hapus log diagnostik?'),
         content: const Text(
-            'Deletes every captured request/response on this device. This '
-            "can't be undone."),
+            'Menghapus setiap permintaan/respons yang tercatat di perangkat ini. Tidak bisa dibatalkan.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Clear'),
+            child: const Text('Hapus'),
           ),
         ],
       ),
@@ -90,7 +89,7 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
     await LlmDebugLog.instance.clear();
     if (!mounted) return;
     messenger.showSnackBar(
-      const SnackBar(content: Text('Diagnostics log cleared.')),
+      const SnackBar(content: Text('Log diagnostik dihapus.')),
     );
     await _load();
   }
@@ -99,21 +98,21 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('LLM diagnostics'),
+        title: const Text('Diagnostik LLM'),
         actions: [
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: 'Muat ulang',
             icon: const Icon(Icons.refresh),
             onPressed: _loading ? null : _load,
           ),
           if (_entries.isNotEmpty) ...[
             IconButton(
-              tooltip: 'Copy all',
+              tooltip: 'Salin semua',
               icon: const Icon(Icons.copy_all_outlined),
               onPressed: _copyAll,
             ),
             IconButton(
-              tooltip: 'Clear',
+              tooltip: 'Hapus',
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: _clear,
             ),
@@ -127,11 +126,9 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
                   padding: const EdgeInsets.all(24),
                   child: EmptyState(
                     icon: Icons.bug_report_outlined,
-                    title: 'No diagnostics yet',
+                    title: 'Belum ada diagnostik',
                     subtitle:
-                        'Turn on "Log raw LLM calls" in Storage → Developer, '
-                        'reproduce the issue, then come back here to see '
-                        'exactly what Pyre sent and got back.',
+                        'Aktifkan "Catat panggilan LLM mentah" di Penyimpanan → Developer, ulangi masalahnya, lalu kembali ke sini untuk melihat persis apa yang dikirim dan diterima Pyre.',
                   ),
                 )
               : ListView.separated(
@@ -286,7 +283,7 @@ class _CallTile extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                snippet.isEmpty ? '(empty response)' : snippet,
+                snippet.isEmpty ? '(respons kosong)' : snippet,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -374,16 +371,16 @@ class _CallDetailScreen extends StatelessWidget {
     final color = _featureColor(record.feature);
     return Scaffold(
       appBar: AppBar(
-        title: Text(record.feature.isEmpty ? 'Call' : record.feature),
+        title: Text(record.feature.isEmpty ? 'Panggilan' : record.feature),
         actions: [
           IconButton(
-            tooltip: 'Copy all',
+            tooltip: 'Salin semua',
             icon: const Icon(Icons.copy_all_outlined),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: _fullText));
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Copied this call to clipboard.'),
+                  content: Text('Panggilan ini disalin ke papan klip.'),
                   duration: Duration(seconds: 2),
                 ),
               );
@@ -410,7 +407,7 @@ class _CallDetailScreen extends StatelessWidget {
               if (record.finishReason != null &&
                   record.finishReason!.isNotEmpty)
                 _MetaChip(
-                    label: 'finish: ${record.finishReason}',
+                    label: 'selesai: ${record.finishReason}',
                     color: record.finishReason == 'length'
                         ? const Color(0xFFE0A54B)
                         : EmberColors.textMid),
@@ -426,18 +423,18 @@ class _CallDetailScreen extends StatelessWidget {
           if (record.parseOutcome != null && record.parseOutcome!.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('parse: ${record.parseOutcome}',
+              child: Text('urai: ${record.parseOutcome}',
                   style:
                       TextStyle(color: EmberColors.textMid, fontSize: 12)),
             ),
           const SizedBox(height: 16),
-          _Section(title: 'Request messages', body: _safe(record.messages)),
+          _Section(title: 'Pesan permintaan', body: _safe(record.messages)),
           const SizedBox(height: 12),
           _Section(title: 'Sampling', body: _safe(record.sampling)),
           const SizedBox(height: 12),
           _Section(
-            title: 'Response',
-            body: record.response.isEmpty ? '(empty)' : record.response,
+            title: 'Respons',
+            body: record.response.isEmpty ? '(kosong)' : record.response,
           ),
         ],
       ),
@@ -489,7 +486,7 @@ class _Section extends StatelessWidget {
             ),
             const Spacer(),
             IconButton(
-              tooltip: 'Copy',
+              tooltip: 'Salin',
               visualDensity: VisualDensity.compact,
               icon: Icon(Icons.copy_outlined,
                   size: 16, color: EmberColors.textMid),
@@ -497,7 +494,7 @@ class _Section extends StatelessWidget {
                 Clipboard.setData(ClipboardData(text: body));
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Copied $title.'),
+                    content: Text('$title disalin.'),
                     duration: const Duration(seconds: 2),
                   ),
                 );

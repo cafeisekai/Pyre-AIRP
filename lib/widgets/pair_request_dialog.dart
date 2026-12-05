@@ -17,26 +17,24 @@ Future<void> showPairRequestDialog(
     barrierDismissible: false,
     builder: (ctx) {
       return AlertDialog(
-        title: const Text('Allow this device to pair?'),
+        title: const Text('Izinkan perangkat ini dipasangkan?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-                'A device wants to pair with this PC and read/write your '
-                'library over the local network.'),
+                'Sebuah perangkat ingin dipasangkan dengan PC ini dan membaca/menulis pustakamu lewat jaringan lokal.'),
             const SizedBox(height: 14),
-            Text('From:  ${req.requesterLabel}',
+            Text('Dari:  ${req.requesterLabel}',
                 style: const TextStyle(fontWeight: FontWeight.w600)),
             if (req.deviceName.trim().isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text('Name:  ${req.deviceName.trim()}'),
+                child: Text('Nama:  ${req.deviceName.trim()}'),
               ),
             const SizedBox(height: 14),
             Text(
-              'Only allow this if you just opened Pyre in a browser yourself. '
-              'If you weren’t expecting it, tap Deny.',
+              'Izinkan hanya jika kamu baru saja membuka Pyre di browser sendiri. Jika kamu tidak mengharapkannya, ketuk Tolak.',
               style: TextStyle(
                   fontSize: 12.5,
                   color: Theme.of(ctx).colorScheme.onSurfaceVariant),
@@ -49,7 +47,7 @@ Future<void> showPairRequestDialog(
               PyreServer.instance.denyPairRequest(req.requestId);
               Navigator.of(ctx).pop();
             },
-            child: const Text('Deny'),
+            child: const Text('Tolak'),
           ),
           TextButton(
             onPressed: () async {
@@ -59,7 +57,7 @@ Future<void> showPairRequestDialog(
             },
             style: TextButton.styleFrom(
                 foregroundColor: Theme.of(ctx).colorScheme.primary),
-            child: const Text('Allow'),
+            child: const Text('Izinkan'),
           ),
         ],
       );

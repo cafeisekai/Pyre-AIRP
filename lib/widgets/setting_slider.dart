@@ -71,14 +71,14 @@ class SliderCard extends StatelessWidget {
                   const TextInputType.numberWithOptions(decimal: true),
               autofocus: true,
               decoration: const InputDecoration(
-                hintText: 'Enter a number',
+                hintText: 'Masukkan angka',
                 isDense: true,
               ),
               onSubmitted: (s) => Navigator.pop(ctx, s),
             ),
             const SizedBox(height: 8),
             Text(
-              'Range: ${_fmtBound(min)} – ${_fmtBound(max)}',
+              'Rentang: ${_fmtBound(min)} – ${_fmtBound(max)}',
               style: TextStyle(
                 color: EmberColors.textDim,
                 fontSize: 11,
@@ -89,11 +89,11 @@ class SliderCard extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, controller.text),
-            child: const Text('Set'),
+            child: const Text('Atur'),
           ),
         ],
       ),
@@ -151,7 +151,7 @@ class SliderCard extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
-                                'PRESET OVERRIDE',
+                                'TIMPA PRESET',
                                 style: TextStyle(
                                   color: EmberColors.primary,
                                   fontSize: 9,
@@ -197,7 +197,7 @@ class SliderCard extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                'was $display',
+                                'sebelumnya $display',
                                 style: TextStyle(
                                   color: EmberColors.textDim,
                                   fontSize: 10,

@@ -190,7 +190,7 @@ Future<void> startNewChatWithPersonaPrompt(
   final picks = await navigator.push<List<String>>(
     MaterialPageRoute(
       builder: (_) => PersonaPartyPickerScreen(
-        title: 'Personas for the chat with ${primary.name}',
+        title: 'Persona untuk chat dengan ${primary.name}',
       ),
     ),
   );
@@ -224,16 +224,16 @@ Future<void> startNewChatFlow(BuildContext context) async {
             leading: Icon(Icons.person_outline, color: EmberColors.primary),
             title: const Text('Chat'),
             subtitle: Text(
-              'Pick one character to talk to.',
+              'Pilih satu karakter untuk diajak bicara.',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12),
             ),
             onTap: () => Navigator.pop(sheet, 'solo'),
           ),
           ListTile(
             leading: Icon(Icons.groups_outlined, color: EmberColors.primary),
-            title: const Text('Group chat'),
+            title: const Text('Chat grup'),
             subtitle: Text(
-              'Pick the whole cast up front — everyone joins the scene.',
+              'Pilih seluruh pemeran sejak awal — semua bergabung ke adegan.',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12),
             ),
             onTap: () => Navigator.pop(sheet, 'group'),
@@ -250,8 +250,8 @@ Future<void> startNewChatFlow(BuildContext context) async {
   final picked = await navigator.push<String>(
     MaterialPageRoute(
       builder: (_) => const CharacterPickerScreen(
-        title: 'New chat',
-        subtitle: 'Pick who to chat with.',
+        title: 'Chat baru',
+        subtitle: 'Pilih siapa yang diajak chat.',
       ),
     ),
   );
@@ -302,7 +302,7 @@ Future<void> startNewGroupChat(
     personaPicks = await navigator.push<List<String>>(
       MaterialPageRoute(
         builder: (_) => const PersonaPartyPickerScreen(
-          title: 'Personas for the new group chat',
+          title: 'Persona untuk chat grup baru',
         ),
       ),
     );
@@ -416,7 +416,7 @@ class _OrganizedCharacterPickerBodyState
                   Icon(Icons.folder_outlined, color: EmberColors.textMid),
               title: Text(f.name),
               subtitle: Text(
-                '$count character${count == 1 ? '' : 's'}',
+                '$count karakter',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               trailing: const Icon(Icons.chevron_right, size: 18),
@@ -442,8 +442,7 @@ class _OrganizedCharacterPickerBodyState
       rows.add(() => Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: Text(
-              'Everyone else lives inside a folder — open one above, or '
-              'search to look across all of them.',
+              'Yang lain ada di dalam folder — buka satu di atas, atau cari untuk melihat semuanya.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 12, height: 1.4),
             ),
@@ -458,15 +457,15 @@ class _OrganizedCharacterPickerBodyState
         child: EmptyState(
           icon: liveCount == 0 ? Icons.person_outline : Icons.search_off,
           title: liveCount == 0
-              ? 'No characters yet'
+              ? 'Belum ada karakter'
               : q.isNotEmpty
-                  ? 'No matches'
-                  : 'Every character is already in this chat',
+                  ? 'Tidak ada yang cocok'
+                  : 'Setiap karakter sudah ada di chat ini',
           subtitle: liveCount == 0
-              ? 'Import or create one from the Library tab.'
+              ? 'Impor atau buat satu dari tab Pustaka.'
               : q.isNotEmpty
-                  ? 'Try a different search term.'
-                  : 'They\'re all members already.',
+                  ? 'Coba kata pencarian lain.'
+                  : 'Semuanya sudah jadi anggota.',
         ),
       );
     } else {
@@ -494,7 +493,7 @@ class _OrganizedCharacterPickerBodyState
           child: TextField(
             decoration: const InputDecoration(
               prefixIcon: Icon(Icons.search, size: 18),
-              hintText: 'Search characters…',
+              hintText: 'Cari karakter…',
               isDense: true,
             ),
             onChanged: (v) => setState(() => _query = v),
@@ -508,7 +507,7 @@ class _OrganizedCharacterPickerBodyState
                 TextButton.icon(
                   onPressed: () => setState(() => _folderId = null),
                   icon: const Icon(Icons.arrow_back, size: 16),
-                  label: const Text('All characters'),
+                  label: const Text('Semua karakter'),
                 ),
                 const SizedBox(width: 4),
                 Icon(Icons.folder_outlined,
@@ -568,15 +567,13 @@ class _GroupCharacterPickerScreenState
     final primaryId =
         widget.primary?.id ?? (_selected.isEmpty ? null : _selected.first);
     return Scaffold(
-      appBar: AppBar(title: const Text('New group chat')),
+      appBar: AppBar(title: const Text('Chat grup baru')),
       body: Column(
         children: [
           Expanded(
             child: _OrganizedCharacterPickerBody(
               subtitle: widget.primary != null
-                  ? 'Pick the members. ${widget.primary!.name} opens the '
-                      'chat (their greeting starts it); everyone joins the '
-                      'scene.'
+                  ? 'Pilih anggotanya. ${widget.primary!.name} membuka chat (salamnya memulai); semua bergabung ke adegan.'
                   : 'Pick the members. The first one you pick opens the '
                       'chat (their greeting starts it); everyone joins the '
                       'scene.',
@@ -594,7 +591,7 @@ class _GroupCharacterPickerScreenState
                   ),
                   title: Text(c.name),
                   subtitle: isPrimary
-                      ? Text('Opens the chat',
+                      ? Text('Membuka chat',
                           style: TextStyle(
                               color: EmberColors.primary, fontSize: 12))
                       : (c.tagline != null && c.tagline!.isNotEmpty
@@ -638,10 +635,10 @@ class _GroupCharacterPickerScreenState
                     contentPadding:
                         const EdgeInsets.symmetric(horizontal: 16),
                     activeThumbColor: EmberColors.primary,
-                    title: const Text('Party mode',
+                    title: const Text('Mode pesta',
                         style: TextStyle(fontSize: 14)),
                     subtitle: Text(
-                      'Everyone replies together in one scene.',
+                      'Semua membalas bersama dalam satu adegan.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -655,9 +652,9 @@ class _GroupCharacterPickerScreenState
                       Expanded(
                         child: Text(
                           n == 0
-                              ? 'Pick at least one member'
+                              ? 'Pilih setidaknya satu anggota'
                               : n == 1
-                                  ? 'Just 1 member — a regular 1:1 chat'
+                                  ? 'Hanya 1 anggota — chat 1:1 biasa'
                                   : '$n members',
                           style: TextStyle(
                             color: n > 1
@@ -680,7 +677,7 @@ class _GroupCharacterPickerScreenState
                                   memberIds: List<String>.from(_selected),
                                   partyMode: _partyMode && n > 1,
                                 )),
-                        child: const Text('Create chat'),
+                        child: const Text('Buat chat'),
                       ),
                     ],
                   ),
@@ -758,7 +755,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
             child: TextField(
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search, size: 18),
-                hintText: 'Search personas…',
+                hintText: 'Cari persona…',
                 isDense: true,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -776,9 +773,9 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                 final noPersonaTile = ListTile(
                   leading: Icon(Icons.person_off_outlined,
                       color: EmberColors.textDim),
-                  title: const Text('No persona'),
+                  title: const Text('Tanpa persona'),
                   subtitle: Text(
-                    'Send messages without a {{user}} identity.',
+                    'Kirim pesan tanpa identitas {{user}}.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -798,9 +795,9 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
                       icon: Icons.face_outlined,
-                      title: 'No personas yet',
+                      title: 'Belum ada persona',
                       subtitle:
-                          'Create one from the Personas tab to play as a specific identity.',
+                          'Buat satu dari tab Persona untuk bermain sebagai identitas tertentu.',
                     ),
                   );
                 } else if (filtered.isEmpty) {
@@ -808,8 +805,8 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
                       icon: Icons.search_off,
-                      title: 'No matches',
-                      subtitle: 'Nothing matches your search.',
+                      title: 'Tidak ada yang cocok',
+                      subtitle: 'Tidak ada yang cocok dengan pencarianmu.',
                     ),
                   );
                 }
@@ -973,7 +970,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
       rows.add(() => Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
             child: Text(
-              'FAVORITES',
+              'FAVORIT',
               style: TextStyle(
                 color: EmberColors.textDim,
                 fontSize: 11,
@@ -998,8 +995,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
-              'Pick one to play solo, or several for a persona party. '
-              'Uncheck everything for no persona. Only affects this chat.',
+              'Pilih satu untuk bermain solo, atau beberapa untuk pesta persona. Hapus semua centang untuk tanpa persona. Hanya memengaruhi chat ini.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -1012,7 +1008,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
             child: TextField(
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search, size: 18),
-                hintText: 'Search personas…',
+                hintText: 'Cari persona…',
                 isDense: true,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -1027,12 +1023,12 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                           ? Icons.face_outlined
                           : Icons.search_off,
                       title: store.personas.where((p) => !p.deleted).isEmpty
-                          ? 'No personas yet'
-                          : 'No matches',
+                          ? 'Belum ada persona'
+                          : 'Tidak ada yang cocok',
                       subtitle: store.personas
                               .where((p) => !p.deleted)
                               .isEmpty
-                          ? 'Create one from the Personas tab to play as a specific identity.'
+                          ? 'Buat satu dari tab Persona untuk bermain sebagai identitas tertentu.'
                           : 'Nothing matches your search.',
                     ),
                   )
@@ -1067,7 +1063,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                     ),
                     onPressed: () =>
                         Navigator.pop(context, List<String>.from(_selected)),
-                    child: const Text('Done'),
+                    child: const Text('Selesai'),
                   ),
                 ],
               ),
@@ -1126,15 +1122,13 @@ class _LorebookAttachPickerScreenState
       return l.name.toLowerCase().contains(q);
     }).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('Attach lorebooks to this chat')),
+      appBar: AppBar(title: const Text('Lampirkan lorebook ke chat ini')),
       body: Column(
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Text(
-              'Books toggled here are injected ONLY in this chat. '
-              'Books bound to a character or persona aren\'t listed '
-              'here — manage those from the previous screen.',
+              'Buku yang diaktifkan di sini disuntikkan HANYA di chat ini. Buku yang terikat ke karakter atau persona tidak tercantum di sini — kelola dari layar sebelumnya.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -1147,7 +1141,7 @@ class _LorebookAttachPickerScreenState
             child: TextField(
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search, size: 18),
-                hintText: 'Search lorebooks…',
+                hintText: 'Cari lorebook…',
                 isDense: true,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -1159,10 +1153,9 @@ class _LorebookAttachPickerScreenState
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
                       icon: Icons.menu_book_outlined,
-                      title: 'No lorebooks available',
+                      title: 'Tidak ada lorebook',
                       subtitle:
-                          'Create or import lorebooks from the Lorebooks '
-                          'section of the Library tab.',
+                          'Buat atau impor lorebook dari bagian Lorebook di tab Pustaka.',
                     ),
                   )
                 : ListView.separated(
@@ -1177,7 +1170,7 @@ class _LorebookAttachPickerScreenState
                         activeColor: EmberColors.primary,
                         title: Text(l.name),
                         subtitle: Text(
-                          '${l.entries.length} entries',
+                          '${l.entries.length} entri',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12),
                         ),

@@ -497,7 +497,7 @@ class _InlineImage extends StatelessWidget {
         const SizedBox(width: 8),
         Flexible(
           child: Text(
-            alt.trim().isNotEmpty ? alt.trim() : 'image unavailable',
+            alt.trim().isNotEmpty ? alt.trim() : 'gambar tidak tersedia',
             style: TextStyle(color: EmberColors.textDim, fontSize: 13),
           ),
         ),

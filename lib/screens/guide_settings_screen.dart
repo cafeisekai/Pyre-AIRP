@@ -45,14 +45,14 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Guide')),
+      appBar: AppBar(title: const Text('Panduan')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How Guide works',
-            subtitle: 'Steer one reply, or draft your own message.',
+            title: 'Cara kerja Panduan',
+            subtitle: 'Arahkan satu balasan, atau susun pesanmu sendiri.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -121,12 +121,10 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
-              title: const Text('Enable Guide',
+              title: const Text('Aktifkan Panduan',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'Show the in-chat Guide actions (steer the next reply, '
-                'regenerate with a guide, guide my message). Guides are '
-                'never saved to history.',
+                'Tampilkan aksi Panduan di chat (arahkan balasan berikutnya, buat ulang dengan panduan, pandu pesanku). Panduan tidak pernah disimpan ke riwayat.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               value: _draft.enabled,
@@ -145,11 +143,11 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Where the guide goes',
+                  const Text('Posisi panduan',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'Where the one-shot guidance note is placed in the prompt.',
+                    'Di mana catatan arahan sekali pakai ditempatkan dalam prompt.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -158,11 +156,11 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
                     segments: const [
                       ButtonSegment(
                         value: GuideInjectionPosition.systemNoteAtEnd,
-                        label: Text('System note at end'),
+                        label: Text('Catatan sistem di akhir'),
                       ),
                       ButtonSegment(
                         value: GuideInjectionPosition.beforeLastUserTurn,
-                        label: Text('Before my last message'),
+                        label: Text('Sebelum pesan terakhirku'),
                       ),
                     ],
                     selected: {_draft.injectionPosition},
@@ -185,12 +183,11 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Default perspective',
+                  const Text('Sudut pandang default',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'The point of view "Guide my message" writes in. '
-                    'Overridable per message.',
+                    'Sudut pandang yang dipakai "Pandu pesanku". Bisa diubah per pesan.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -199,15 +196,15 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
                     segments: const [
                       ButtonSegment(
                         value: GuidePerspective.first,
-                        label: Text('First'),
+                        label: Text('Pertama'),
                       ),
                       ButtonSegment(
                         value: GuidePerspective.second,
-                        label: Text('Second'),
+                        label: Text('Kedua'),
                       ),
                       ButtonSegment(
                         value: GuidePerspective.third,
-                        label: Text('Third'),
+                        label: Text('Ketiga'),
                       ),
                     ],
                     selected: {_draft.defaultPerspective},

@@ -24,14 +24,14 @@ class SystemNoteSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final enabled = context.watch<AppStore>().chatSettings.systemNoteEnabled;
     return Scaffold(
-      appBar: AppBar(title: const Text('System note')),
+      appBar: AppBar(title: const Text('Catatan sistem')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How the system note works',
-            subtitle: 'A one-off instruction to the model, mid-chat.',
+            title: 'Cara kerja catatan sistem',
+            subtitle: 'Instruksi sekali pakai ke model, di tengah chat.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -60,11 +60,10 @@ class SystemNoteSettingsScreen extends StatelessWidget {
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
-              title: const Text('Show "Add system note"',
+              title: const Text('Tampilkan "Tambah catatan sistem"',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'Adds a "system note" action to the chat input\'s ⋮ menu, next '
-                'to Impersonate and Add OOC. The /sys command works regardless.',
+                'Menambahkan aksi "catatan sistem" ke menu ⋮ input chat, di samping Menyamar dan Tambah OOC. Perintah /sys tetap berfungsi.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               value: enabled,

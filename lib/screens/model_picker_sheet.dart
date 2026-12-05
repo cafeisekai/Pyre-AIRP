@@ -122,7 +122,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Row(
                 children: [
-                  const Text('Browse models',
+                  const Text('Jelajahi model',
                       style: TextStyle(
                           fontSize: 17, fontWeight: FontWeight.w600)),
                   const Spacer(),
@@ -144,7 +144,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: TextField(
                 decoration: const InputDecoration(
-                  hintText: 'Search…',
+                  hintText: 'Cari…',
                   prefixIcon: Icon(Icons.search, size: 18),
                   isDense: true,
                 ),

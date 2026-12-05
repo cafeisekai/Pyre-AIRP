@@ -302,8 +302,7 @@ Future<void> _scheduleUpdateCheck(AppStore store) async {
   final controller = messenger.showSnackBar(
     SnackBar(
       content: Text(
-        'Pyre ${info.latestVersion} is out'
-        '${info.notes.isNotEmpty ? " — ${info.notes}" : ""}',
+        'Pyre ${info.latestVersion} telah rilis${info.notes.isNotEmpty ? " — ${info.notes}" : ""}',
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -314,7 +313,7 @@ Future<void> _scheduleUpdateCheck(AppStore store) async {
       action: info.url.isEmpty
           ? null
           : SnackBarAction(
-              label: 'View',
+              label: 'Lihat',
               onPressed: () async {
                 store.dismissUpdate(info.latestVersion);
                 final uri = Uri.tryParse(info.url);
@@ -927,7 +926,7 @@ class _RootShellState extends State<RootShell> {
       ActiveTabGate(
           active: index == 3, childBuilder: (_) => MoreScreen()),
     ];
-    const labels = ['Chats', 'Library', 'Discover', 'More'];
+    const labels = ['Chat', 'Pustaka', 'Jelajah', 'Lainnya'];
     const icons = [
       Icons.chat_bubble_outline,
       Icons.people_outline,
@@ -1080,9 +1079,7 @@ class _RootShellState extends State<RootShell> {
           const SnackBar(
             duration: Duration(seconds: 8),
             content: Text(
-                "Couldn't save your changes — check that the device isn't "
-                'out of storage. Your work is still here for now, but it '
-                'may not survive a restart until a save succeeds.'),
+                "Perubahanmu tidak bisa disimpan — periksa apakah penyimpanan perangkat penuh. Pekerjaanmu masih ada untuk sementara, tapi bisa hilang saat aplikasi dimulai ulang sampai penyimpanan berhasil."),
           ),
         );
       });
@@ -1170,9 +1167,9 @@ class _SystemTray extends WindowListener with tray.TrayListener {
       await tray.trayManager.setIcon(iconAsset, isTemplate: false);
       await tray.trayManager.setToolTip('Pyre');
       await tray.trayManager.setContextMenu(tray.Menu(items: [
-        tray.MenuItem(key: 'show', label: 'Show Pyre'),
+        tray.MenuItem(key: 'show', label: 'Tampilkan Pyre'),
         tray.MenuItem.separator(),
-        tray.MenuItem(key: 'quit', label: 'Quit'),
+        tray.MenuItem(key: 'quit', label: 'Keluar'),
       ]));
       tray.trayManager.addListener(instance);
       return true;

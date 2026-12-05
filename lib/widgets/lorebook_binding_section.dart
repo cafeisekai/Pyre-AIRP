@@ -37,21 +37,18 @@ Future<bool?> askEmbeddedChoice(BuildContext context) {
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
-      title: const Text('Keep this lorebook…'),
+      title: const Text('Simpan lorebook ini sebagai…'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: const [
           Text(
-            'Embedded (card-only): lives with this card, hidden from the '
-            'Lorebooks list. Travels inside the card on export.',
+            'Tertanam (hanya kartu): hidup bersama kartu ini, disembunyikan dari daftar Lorebook. Ikut di dalam kartu saat diekspor.',
             style: TextStyle(fontSize: 13),
           ),
           SizedBox(height: 12),
           Text(
-            'Shared: visible in the library\'s Lorebooks section and '
-            'reusable across multiple cards. Also travels on export when '
-            'bound.',
+            'Bersama: terlihat di bagian Lorebook pustaka dan bisa dipakai ulang di banyak kartu. Ikut diekspor juga saat terikat.',
             style: TextStyle(fontSize: 13),
           ),
         ],
@@ -59,15 +56,15 @@ Future<bool?> askEmbeddedChoice(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Batal'),
         ),
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Shared'),
+          child: const Text('Bersama'),
         ),
         ElevatedButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Embedded'),
+          child: const Text('Tertanam'),
         ),
       ],
     ),
@@ -98,7 +95,7 @@ class LorebookBindingSection extends StatelessWidget {
     super.key,
     required this.selectedIds,
     this.onChanged,
-    this.label = 'Linked lorebooks',
+    this.label = 'Lorebook tertaut',
     this.sublabel,
   });
 
@@ -147,7 +144,7 @@ class LorebookBindingSection extends StatelessWidget {
         const SizedBox(height: 8),
         if (boundBooks.isEmpty && readOnly)
           Text(
-            'No linked lorebooks.',
+            'Tidak ada lorebook tertaut.',
             style:
                 TextStyle(color: EmberColors.textDim, fontStyle: FontStyle.italic),
           )
@@ -193,7 +190,7 @@ class LorebookBindingSection extends StatelessWidget {
                   avatar: Icon(Icons.add,
                       size: 14, color: EmberColors.textMid),
                   label: Text(
-                    'Add lorebook',
+                    'Tambah lorebook',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -219,7 +216,7 @@ class LorebookBindingSection extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
             content: Text(
-                'You don\'t have any lorebooks yet. Make one in the Lorebooks section of the Library tab, then come back to bind it.')),
+                'Kamu belum punya lorebook. Buat satu di bagian Lorebook tab Pustaka, lalu kembali untuk mengikatnya.')),
       );
       return;
     }
@@ -243,7 +240,7 @@ class LorebookBindingSection extends StatelessWidget {
                         color: EmberColors.primary),
                     const SizedBox(width: 10),
                     const Text(
-                      'Pick a lorebook',
+                      'Pilih lorebook',
                       style: TextStyle(
                           fontWeight: FontWeight.w700, fontSize: 16),
                     ),
@@ -285,9 +282,7 @@ class LorebookBindingSection extends StatelessWidget {
                           ),
                         ),
                         subtitle: Text(
-                          '${b.entries.length} entries'
-                          '${b.hidden ? "  ·  embedded" : ""}'
-                          '${b.description.isNotEmpty ? "  ·  ${b.description}" : ""}',
+                          '${b.entries.length} entri${b.hidden ? "  ·  tertanam" : ""}${b.description.isNotEmpty ? "  ·  ${b.description}" : ""}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -351,7 +346,7 @@ class LorebookUsedBySection extends StatelessWidget {
             Icon(Icons.link, size: 16, color: EmberColors.textMid),
             const SizedBox(width: 6),
             Text(
-              'USED BY',
+              'DIPAKAI OLEH',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 11,
@@ -381,8 +376,7 @@ class LorebookUsedBySection extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'To bind or unbind, edit the character or persona. Per-chat '
-          'attachments are managed from the chat\'s Customize panel.',
+          'Untuk mengikat atau melepas, ubah karakter atau persona. Lampiran per-chat dikelola dari panel Atur Chat.',
           style: TextStyle(
             color: EmberColors.textDim,
             fontSize: 11,
@@ -392,14 +386,14 @@ class LorebookUsedBySection extends StatelessWidget {
         const SizedBox(height: 8),
         if (chars.isEmpty && personas.isEmpty && perChatRefs == 0)
           Text(
-            'Not bound to any character, persona, or chat.',
+            'Tidak terikat ke karakter, persona, atau chat mana pun.',
             style: TextStyle(
                 color: EmberColors.textDim, fontStyle: FontStyle.italic),
           )
         else ...[
           if (chars.isNotEmpty) ...[
             Text(
-              'Characters',
+              'Karakter',
               style: TextStyle(
                   color: EmberColors.textDim, fontSize: 11, height: 1.6),
             ),
@@ -423,7 +417,7 @@ class LorebookUsedBySection extends StatelessWidget {
           if (personas.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Personas',
+              'Persona',
               style: TextStyle(
                   color: EmberColors.textDim, fontSize: 11, height: 1.6),
             ),
@@ -447,8 +441,7 @@ class LorebookUsedBySection extends StatelessWidget {
           if (perChatRefs > 0) ...[
             const SizedBox(height: 8),
             Text(
-              'Plus $perChatRefs per-chat attachment'
-              '${perChatRefs == 1 ? "" : "s"}.',
+              'Ditambah $perChatRefs lampiran per-chat.',
               style: TextStyle(
                 color: EmberColors.textDim,
                 fontSize: 11,

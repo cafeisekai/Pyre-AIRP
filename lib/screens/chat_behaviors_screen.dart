@@ -48,14 +48,14 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Behaviors')),
+      appBar: AppBar(title: const Text('Perilaku')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How behaviors work',
-            subtitle: 'What each toggle controls.',
+            title: 'Cara kerja perilaku',
+            subtitle: 'Fungsi tiap sakelar.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -90,11 +90,11 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Delete behavior',
+                  const Text('Perilaku hapus',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'When you delete a message in a chat.',
+                    'Saat kamu menghapus pesan di chat.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -103,11 +103,11 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
                     segments: const [
                       ButtonSegment(
                         value: DeleteBehavior.onlyThis,
-                        label: Text('Only this message'),
+                        label: Text('Hanya pesan ini'),
                       ),
                       ButtonSegment(
                         value: DeleteBehavior.thisAndAfter,
-                        label: Text('This message and after'),
+                        label: Text('Pesan ini dan sesudahnya'),
                       ),
                     ],
                     selected: {_draft.deleteBehavior},
@@ -139,10 +139,10 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
-              title: const Text('Ask persona on new chat',
+              title: const Text('Tanya persona saat chat baru',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'When ON, starting a new chat with a character opens the persona picker first. When OFF, it uses your default persona automatically.',
+                'Saat AKTIF, memulai chat baru dengan karakter membuka pemilih persona lebih dulu. Saat NONAKTIF, persona defaultmu dipakai otomatis.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),

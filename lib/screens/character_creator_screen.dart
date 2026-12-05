@@ -114,14 +114,14 @@ class _CharacterCreatorScreenState extends State<CharacterCreatorScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Creator settings'),
+        title: const Text('Pengaturan Creator'),
         actions: [
           if (hasAdditions)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: TextButton(
                 onPressed: _clearAdditions,
-                child: const Text('Clear additions'),
+                child: const Text('Hapus tambahan'),
               ),
             ),
         ],
@@ -236,7 +236,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
                   size: 18, color: EmberColors.primary),
               SizedBox(width: 8),
               Text(
-                'RECOMMENDED MODELS',
+                'MODEL YANG DIREKOMENDASIKAN',
                 style: TextStyle(
                   color: EmberColors.primary,
                   fontWeight: FontWeight.w700,
@@ -248,7 +248,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'For the Character Creator (this screen):',
+            'Untuk Character Creator (layar ini):',
             style: TextStyle(
               color: EmberColors.textHigh,
               fontSize: 12.5,
@@ -260,10 +260,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 6),
             child: Text(
-              '➤  DeepSeek V4 Pro — by far the best. Other DeepSeek '
-              'family models (V3.2, V3 chat) also work well. Models '
-              'OUTSIDE the DeepSeek family tend to refuse or stumble '
-              'on NSFW card content, even with the addendum below.',
+              '➤  DeepSeek V4 Pro — jauh yang terbaik. Model keluarga DeepSeek lain (V3.2, V3 chat) juga bagus. Model DI LUAR keluarga DeepSeek cenderung menolak atau tersandung pada konten kartu NSFW, bahkan dengan tambahan di bawah.',
               style: TextStyle(
                 color: EmberColors.textHigh,
                 fontSize: 12.5,
@@ -273,7 +270,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'For Vision (image analysis when building cards):',
+            'Untuk Vision (analisis gambar saat membuat kartu):',
             style: TextStyle(
               color: EmberColors.textHigh,
               fontSize: 12.5,
@@ -285,9 +282,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(left: 6),
             child: Text(
-              '➤  Qwen 3.6 Plus Uncensored — available on Venice and '
-              'NanoGPT. Best results for the clinical character '
-              'descriptions Pyre\'s vision prompt asks for.',
+              '➤  Qwen 3.6 Plus Uncensored — tersedia di Venice dan NanoGPT. Hasil terbaik untuk deskripsi karakter yang klinis seperti yang diminta prompt vision Pyre.',
               style: TextStyle(
                 color: EmberColors.textHigh,
                 fontSize: 12.5,
@@ -310,9 +305,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Set these in More → API Connections. The top card '
-                    'lets you override the Creator and Vision providers '
-                    'independently from the main chat provider.',
+                    'Atur ini di Lainnya → Koneksi API. Kartu teratas memungkinkan kamu menimpa penyedia Creator dan Vision secara terpisah dari penyedia chat utama.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 11.5,
@@ -353,7 +346,7 @@ class _YourAdditionsCard extends StatelessWidget {
               children: [
                 const Expanded(
                   child: Text(
-                    'Your additions',
+                    'Tambahanmu',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
@@ -379,10 +372,7 @@ class _YourAdditionsCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Custom rules appended to the architect\'s prompt. '
-              'Examples: "Always respond in Brazilian Portuguese.", '
-              '"Keep appearances PG-13 unless I say otherwise.", '
-              '"Default scenarios to anime high-school settings."',
+              'Aturan khusus yang ditambahkan ke prompt arsitek. Contoh: "Selalu jawab dalam bahasa Portugis Brasil.", "Jaga penampilan tetap PG-13 kecuali kukatakan lain.", "Jadikan skenario default bersetting SMA anime."',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -398,9 +388,7 @@ class _YourAdditionsCard extends StatelessWidget {
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 hintText:
-                    'Type extra rules / style guidelines / language '
-                    'preferences. Leave blank to run the architect '
-                    'exactly as shipped.',
+                    'Ketik aturan tambahan / panduan gaya / preferensi bahasa. Kosongkan untuk menjalankan arsitek persis seperti bawaan.',
               ),
             ),
           ],
@@ -463,11 +451,10 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
         tilePadding: const EdgeInsets.symmetric(horizontal: 16),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
         leading: Icon(Icons.tune, color: EmberColors.primary, size: 20),
-        title: const Text('Generation settings',
+        title: const Text('Pengaturan generasi',
             style: TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(
-          'Sampling knobs for the Creator only (chat, image analysis, '
-          'sheet update). Defaults work for most setups.',
+          'Parameter sampling khusus Creator (chat, analisis gambar, pembaruan sheet). Default cocok untuk kebanyakan pengaturan.',
           style: TextStyle(color: EmberColors.textMid, fontSize: 12),
         ),
         children: [
@@ -478,13 +465,11 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Description size',
+                const Text('Ukuran deskripsi',
                     style: TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
                 Text(
-                  'How long a Description the Creator writes for characters and '
-                  'personas. A soft target, not a cap — Standard matches Pyre\'s '
-                  'default.',
+                  'Seberapa panjang Deskripsi yang ditulis Creator untuk karakter dan persona. Target lunak, bukan batas — Standar sesuai default Pyre.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
                 const SizedBox(height: 10),
@@ -494,16 +479,16 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
                     segments: const [
                       ButtonSegment(
                           value: CreatorDescriptionSize.concise,
-                          label: Text('Concise')),
+                          label: Text('Ringkas')),
                       ButtonSegment(
                           value: CreatorDescriptionSize.standard,
-                          label: Text('Standard')),
+                          label: Text('Standar')),
                       ButtonSegment(
                           value: CreatorDescriptionSize.detailed,
-                          label: Text('Detailed')),
+                          label: Text('Detail')),
                       ButtonSegment(
                           value: CreatorDescriptionSize.veryDetailed,
-                          label: Text('Max')),
+                          label: Text('Maks')),
                     ],
                     selected: {_draft.creatorDescriptionSize},
                     showSelectedIcon: false,
@@ -528,9 +513,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             ),
           ),
           SliderCard(
-            label: 'Creator max tokens',
+            label: 'Token maks Creator',
             subtitle:
-                'Cap for all three creator calls. Heavy-reasoning models (DeepSeek V4, R1) burn 3-5k tokens on thinking alone — keep this high so the actual card content has room. Default 12000.',
+                'Batas untuk ketiga panggilan creator. Model penalaran berat (DeepSeek V4, R1) menghabiskan 3-5 ribu token hanya untuk berpikir — biarkan tinggi agar isi kartu punya ruang. Default 12000.',
             value: _draft.creatorMaxTokens.toDouble(),
             min: 1024,
             max: 32768,
@@ -541,9 +526,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             onChangeEnd: (_) => _commit(),
           ),
           SliderCard(
-            label: 'Temperature — creator chat',
+            label: 'Suhu — chat creator',
             subtitle:
-                'Design conversation with the assistant. Default 0.95 = creative; lower for more focused replies.',
+                'Percakapan desain dengan asisten. Default 0.95 = kreatif; lebih rendah untuk balasan lebih fokus.',
             value: _draft.creatorTemperature,
             min: 0,
             max: 2,
@@ -553,9 +538,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             onChangeEnd: (_) => _commit(),
           ),
           SliderCard(
-            label: 'Temperature — image analysis',
+            label: 'Suhu — analisis gambar',
             subtitle:
-                'Vision call that describes attached images. Keep low (0.3-0.5) so the model captures what it sees instead of inventing.',
+                'Panggilan vision yang mendeskripsikan gambar terlampir. Biarkan rendah (0.3-0.5) agar model mencatat apa yang terlihat, bukan mengarang.',
             value: _draft.visionTemperature,
             min: 0,
             max: 1.5,
@@ -565,9 +550,9 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
             onChangeEnd: (_) => _commit(),
           ),
           SliderCard(
-            label: 'Temperature — sheet update',
+            label: 'Suhu — pembaruan sheet',
             subtitle:
-                'Structured JSON merger that fills the canvas after each turn. Near-zero (0.0-0.3) keeps the output parseable.',
+                'Penggabung JSON terstruktur yang mengisi kanvas setiap giliran. Mendekati nol (0.0-0.3) menjaga keluaran tetap bisa diurai.',
             value: _draft.sheetTemperature,
             min: 0,
             max: 1,
@@ -657,11 +642,7 @@ class _ArchitectPresetCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'The base architect prompts (Character / Scenario / Edit) '
-              'the Creator runs on. The shipped "Pyre Default" is '
-              'read-only — fork it to a custom preset to rewrite the '
-              'base prompts. Your additions above still append on top '
-              'of whichever preset is active.',
+              'Prompt arsitek dasar (Karakter / Skenario / Ubah) yang dijalankan Creator. "Pyre Default" bawaan bersifat hanya-baca — fork ke preset kustom untuk menulis ulang prompt dasar. Tambahanmu di atas tetap ditambahkan di atas preset aktif mana pun.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -700,8 +681,8 @@ class _ArchitectPresetCard extends StatelessWidget {
                       builder: (_) => const CreatorPresetsScreen()),
                 ),
                 icon: const Icon(Icons.tune, size: 18),
-                label: Text(locked ? 'Fork or switch preset'
-                    : 'Manage prompt presets'),
+                label: Text(locked ? 'Fork atau ganti preset'
+                    : 'Kelola preset prompt'),
                 style: TextButton.styleFrom(
                   foregroundColor: EmberColors.primary,
                 ),
@@ -748,8 +729,8 @@ class _HowItWorksCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const HowItWorksCard(
-      title: 'How the Character Creator works',
-      subtitle: 'What it is, phases, modes, tips, troubleshooting.',
+      title: 'Cara kerja Character Creator',
+      subtitle: 'Apa itu, fase, mode, tips, pemecahan masalah.',
       sections: [
         // 0. Entry-point overview — what the Creator is.
         HowItWorksSection('What the Character Creator is', [

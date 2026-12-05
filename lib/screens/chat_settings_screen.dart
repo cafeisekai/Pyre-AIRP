@@ -37,7 +37,7 @@ class ChatSettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Chat Settings')),
+      appBar: AppBar(title: const Text('Pengaturan Chat')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
@@ -49,14 +49,14 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.palette_outlined,
-              title: 'Customize Chat',
-              subtitle: 'Bubbles, background, and reasoning display.',
+              title: 'Atur Chat',
+              subtitle: 'Bubble, latar belakang, dan tampilan penalaran.',
               builder: (_) => const ChatAppearanceScreen(),
             ),
             _HubRow(
               icon: Icons.tune,
-              title: 'Behaviors',
-              subtitle: 'Delete, new-chat persona, and streaming.',
+              title: 'Perilaku',
+              subtitle: 'Hapus, persona chat baru, dan streaming.',
               builder: (_) => const ChatBehaviorsScreen(),
             ),
           ]),
@@ -65,14 +65,14 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.settings_suggest_outlined,
-              title: 'Presets',
-              subtitle: 'Sampling defaults and prompt presets.',
+              title: 'Preset',
+              subtitle: 'Default sampling dan preset prompt.',
               builder: (_) => const PresetsScreen(),
             ),
             _HubRow(
               icon: Icons.find_replace,
-              title: 'Regex (find/replace)',
-              subtitle: 'Rewrite chat text on the fly (non-destructive).',
+              title: 'Regex (cari/ganti)',
+              subtitle: 'Menulis ulang teks chat secara langsung (tidak merusak).',
               builder: (_) => const RegexRulesScreen(),
             ),
           ]),
@@ -81,20 +81,20 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.psychology,
-              title: 'Checkpoints',
-              subtitle: 'Auto-summarise older messages into a recap.',
+              title: 'Checkpoint',
+              subtitle: 'Meringkas pesan lama menjadi rekap secara otomatis.',
               builder: (_) => const LongTermMemoryScreen(),
             ),
             _HubRow(
               icon: Icons.checklist_rtl,
               title: 'Live Sheet',
-              subtitle: 'Track each character\'s current state.',
+              subtitle: 'Lacak status terkini tiap karakter.',
               builder: (_) => const LiveSheetSettingsScreen(),
             ),
             _HubRow(
               icon: Icons.map_outlined,
-              title: 'Script',
-              subtitle: 'Plant plot beats the story builds toward.',
+              title: 'Skrip',
+              subtitle: 'Tanam alur plot yang dituju cerita.',
               builder: (_) => const ScriptSettingsScreen(),
             ),
           ]),
@@ -103,16 +103,16 @@ class ChatSettingsScreen extends StatelessWidget {
           _HubCard(rows: [
             _HubRow(
               icon: Icons.explore_outlined,
-              title: 'Guide',
+              title: 'Panduan',
               subtitle:
-                  'Steer the next reply, or draft your own message from an outline.',
+                  'Arahkan balasan berikutnya, atau susun pesanmu sendiri dari garis besar.',
               builder: (_) => const GuideSettingsScreen(),
             ),
             _HubRow(
               icon: Icons.smart_toy_outlined,
-              title: 'System note',
+              title: 'Catatan sistem',
               subtitle:
-                  'Show the one-off /sys system-note action in the chat menu (off by default).',
+                  'Tampilkan aksi catatan sistem /sys sekali pakai di menu chat (nonaktif secara default).',
               builder: (_) => const SystemNoteSettingsScreen(),
             ),
           ]),

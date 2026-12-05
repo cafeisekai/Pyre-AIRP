@@ -157,7 +157,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
     if (provider == null) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Set up a provider first.')),
+        const SnackBar(content: Text('Atur penyedia dulu.')),
       );
       return;
     }
@@ -172,7 +172,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
             content: Text(
-                'A Live Sheet update is already in progress — try again in a moment.')),
+                'Pembaruan Live Sheet sedang berjalan — coba lagi sebentar lagi.')),
       );
       return;
     }
@@ -225,7 +225,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
             content:
-                Text('Already up to date — no new messages since the last refresh.')),
+                Text('Sudah terbaru — tidak ada pesan baru sejak penyegaran terakhir.')),
       );
       return;
     }
@@ -233,7 +233,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       // Edge guard: enabling always creates a snapshot, so this is unreachable
       // in practice. Fall back to the "no changes" toast rather than crash.
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No significant changes detected.')),
+        const SnackBar(content: Text('Tidak ada perubahan berarti terdeteksi.')),
       );
       return;
     }
@@ -252,7 +252,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       store.touchChat(chat); // F1: re-anchor + seeded facts sync
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Filled the sheet from the conversation.')),
+        const SnackBar(content: Text('Sheet diisi dari percakapan.')),
       );
     } finally {
       if (mounted) setState(() => _updating = false);
@@ -280,7 +280,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
     if (provider == null) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Set up a provider first.')),
+        const SnackBar(content: Text('Atur penyedia dulu.')),
       );
       return;
     }
@@ -351,12 +351,12 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgElevated,
-        title: const Text('Add NPC'),
+        title: const Text('Tambah NPC'),
         content: TextField(
           controller: ctl,
           autofocus: true,
           decoration: const InputDecoration(
-            hintText: 'NPC name',
+            hintText: 'Nama NPC',
             border: OutlineInputBorder(),
           ),
           textCapitalization: TextCapitalization.words,
@@ -365,11 +365,11 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-            child: const Text('Add'),
+            child: const Text('Tambah'),
           ),
         ],
       ),
@@ -392,20 +392,19 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgElevated,
-        title: Text('Generate "$name" from chat?'),
+        title: Text('Buat "$name" dari chat?'),
         content: Text(
-          'Ask the AI to fill in this NPC\'s current state '
-          'based on the conversation so far?',
+          'Minta AI mengisi status NPC ini saat ini berdasarkan percakapan sejauh ini?',
           style: TextStyle(color: EmberColors.textMid),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Later'),
+            child: const Text('Nanti'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Generate'),
+            child: const Text('Buat'),
           ),
         ],
       ),
@@ -425,21 +424,20 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgElevated,
-        title: Text('Remove "${entity.name}"?'),
+        title: Text('Hapus "${entity.name}"?'),
         content: Text(
-          'This entity and all its tracked facts will be removed '
-          'from the Live Sheet.',
+          'Entitas ini dan semua fakta yang dilacaknya akan dihapus dari Live Sheet.',
           style: TextStyle(color: EmberColors.textMid),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: EmberColors.danger),
-            child: const Text('Remove'),
+            child: const Text('Hapus'),
           ),
         ],
       ),
@@ -460,7 +458,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
     if (chat == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Live Sheet')),
-        body: const Center(child: Text('Chat not found.')),
+        body: const Center(child: Text('Chat tidak ditemukan.')),
       );
     }
 
@@ -485,7 +483,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.tune),
-            tooltip: 'Options',
+            tooltip: 'Opsi',
             onPressed: _showOptions,
           ),
         ],
@@ -506,7 +504,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
               },
               title: const Text('Live Sheet'),
               subtitle: Text(
-                'Track each character\'s current state as the story unfolds.',
+                'Lacak status terkini tiap karakter seiring cerita berjalan.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               activeThumbColor: EmberColors.primary,
@@ -528,12 +526,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'When enabled, Pyre keeps a small live sheet that '
-                        'tracks each character\'s appearance, clothing, '
-                        'conditions, possessions, and notable facts as they '
-                        'change throughout the conversation. The sheet is '
-                        'injected into the model\'s context so it always '
-                        'knows the current state of the world.',
+                        'Saat aktif, Pyre menyimpan sheet kecil yang melacak penampilan, pakaian, kondisi, barang bawaan, dan fakta penting tiap karakter saat berubah sepanjang percakapan. Sheet itu disuntikkan ke konteks model sehingga ia selalu tahu keadaan dunia saat ini.',
                         style: TextStyle(
                             color: EmberColors.textMid,
                             fontSize: 12,
@@ -552,9 +545,9 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
               child: ListTile(
                 leading: Icon(Icons.info_outline,
                     color: EmberColors.textMid),
-                title: const Text('No active snapshot'),
+                title: const Text('Tidak ada snapshot aktif'),
                 subtitle: Text(
-                  'Toggle the Live Sheet off and on again to create one.',
+                  'Matikan lalu nyalakan lagi Live Sheet untuk membuatnya.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
               ),
@@ -597,7 +590,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
                         ),
                       )
                     : const Icon(Icons.sync),
-                label: const Text('Update state now'),
+                label: const Text('Perbarui status sekarang'),
                 onPressed: _updating ? null : () => _runUpdate(store, chat),
               ),
             ),
@@ -677,14 +670,14 @@ class _EntityCard extends StatelessWidget {
                   )
                 else
                   IconButton(
-                    tooltip: 'Generate from chat',
+                    tooltip: 'Buat dari chat',
                     icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
                     onPressed: onSeedFromChat,
                     visualDensity: VisualDensity.compact,
                   ),
                 // Remove entity
                 IconButton(
-                  tooltip: 'Remove entity',
+                  tooltip: 'Hapus entitas',
                   icon: Icon(Icons.remove_circle_outline,
                       size: 18, color: EmberColors.danger),
                   onPressed: onRemoveEntity,
@@ -823,7 +816,7 @@ class _SectionRowsState extends State<_SectionRows> {
           ),
         TextButton.icon(
           icon: const Icon(Icons.add, size: 14),
-          label: const Text('add fact'),
+          label: const Text('tambah fakta'),
           style: TextButton.styleFrom(
             foregroundColor: EmberColors.textMid,
             textStyle: const TextStyle(fontSize: 12),
@@ -887,7 +880,7 @@ class _FactRow extends StatelessWidget {
         ),
         // Lock toggle
         IconButton(
-          tooltip: fact.locked ? 'Unlock fact' : 'Lock fact',
+          tooltip: fact.locked ? 'Buka kunci fakta' : 'Kunci fakta',
           icon: Icon(
             fact.locked ? Icons.lock : Icons.lock_open_outlined,
             size: 16,
@@ -898,7 +891,7 @@ class _FactRow extends StatelessWidget {
         ),
         // Delete
         IconButton(
-          tooltip: 'Delete fact',
+          tooltip: 'Hapus fakta',
           icon: Icon(Icons.close, size: 16, color: EmberColors.textMid),
           onPressed: onDelete,
           visualDensity: VisualDensity.compact,

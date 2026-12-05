@@ -95,7 +95,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
   Widget build(BuildContext context) {
     final store = context.read<AppStore>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Backup & Restore')),
+      appBar: AppBar(title: const Text('Cadangan & Pulihkan')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -106,23 +106,19 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Export',
+                    'Ekspor',
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 15),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Save your data to a single JSON file. Pick what to '
-                    'include below. Avatars and gallery images are packed '
-                    'in, so the file fully restores on a new device (this '
-                    'makes it larger). Compatible with the HTML prototype '
-                    'backup format.',
+                    'Simpan datamu ke satu file JSON. Pilih apa yang disertakan di bawah. Avatar dan gambar galeri ikut dikemas, jadi file bisa dipulihkan penuh di perangkat baru (ini membuatnya lebih besar). Kompatibel dengan format cadangan prototipe HTML.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 13),
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'What to include',
+                    'Yang disertakan',
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 13),
                   ),
@@ -148,7 +144,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                       Expanded(
                         child: ElevatedButton.icon(
                           icon: const Icon(Icons.ios_share, size: 16),
-                          label: const Text('Share…'),
+                          label: const Text('Bagikan…'),
                           onPressed: () => _shareBackup(context, store),
                         ),
                       ),
@@ -156,7 +152,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                       Expanded(
                         child: OutlinedButton.icon(
                           icon: const Icon(Icons.copy, size: 16),
-                          label: const Text('Copy'),
+                          label: const Text('Salin'),
                           onPressed: () => _copyJson(context, store),
                         ),
                       ),
@@ -164,7 +160,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                       Expanded(
                         child: OutlinedButton.icon(
                           icon: const Icon(Icons.save_alt, size: 16),
-                          label: const Text('Save'),
+                          label: const Text('Simpan'),
                           onPressed: () => _saveToFile(context, store),
                         ),
                       ),
@@ -182,22 +178,20 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Import',
+                    'Impor',
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 15),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Load a backup JSON. Only the categories present in the '
-                    'file are replaced — anything not in the backup is left '
-                    'untouched. (A full backup replaces everything.)',
+                    'Muat JSON cadangan. Hanya kategori yang ada di file yang diganti — yang tidak ada di cadangan dibiarkan. (Cadangan penuh mengganti semuanya.)',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 13),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.file_open_outlined, size: 16),
-                    label: const Text('Choose file…'),
+                    label: const Text('Pilih file…'),
                     onPressed: () => _pickAndImport(context, store),
                   ),
                 ],
@@ -215,23 +209,20 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Import from SillyTavern',
+                    'Impor dari SillyTavern',
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 15),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Bulk-import World Info, regex, presets, and cards exported '
-                    'from SillyTavern, or pick a full SillyTavern backup '
-                    '(.zip from ST\'s "Download Backup"). Pyre detects each '
-                    'file\'s type automatically.',
+                    'Impor massal World Info, regex, preset, dan kartu hasil ekspor SillyTavern, atau pilih cadangan SillyTavern lengkap (.zip dari "Download Backup" ST). Pyre mendeteksi jenis tiap file otomatis.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 13),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.download_outlined, size: 16),
-                    label: const Text('Choose files…'),
+                    label: const Text('Pilih file…'),
                     onPressed: () => runStBulkImport(context, store),
                   ),
                 ],
@@ -250,24 +241,20 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Import a chat',
+                    'Impor chat',
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 15),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Load a chat you exported from Pyre (the "Export chat" '
-                    'option in a conversation) — either the full-fidelity '
-                    'Pyre JSON or the SillyTavern-compatible JSONL. Pyre '
-                    'detects the format automatically and adds it as a new '
-                    'conversation.',
+                    'Muat chat yang kamu ekspor dari Pyre (opsi "Export chat" di percakapan) — baik JSON Pyre berfidelitas penuh maupun JSONL yang kompatibel dengan SillyTavern. Pyre mendeteksi formatnya otomatis dan menambahkannya sebagai percakapan baru.',
                     style:
                         TextStyle(color: EmberColors.textMid, fontSize: 13),
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.chat_outlined, size: 16),
-                    label: const Text('Choose chat file…'),
+                    label: const Text('Pilih file chat…'),
                     onPressed: () => runPyreChatImport(context, store),
                   ),
                 ],
@@ -285,7 +272,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                 tilePadding: const EdgeInsets.symmetric(horizontal: 16),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 title: const Text(
-                  'Advanced',
+                  'Lanjutan',
                   style:
                       TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
                 ),
@@ -295,11 +282,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Full wipe: returns Pyre to a brand-new install — '
-                      'characters, personas, chats, lorebooks, presets, '
-                      'settings AND API keys. A full backup is saved first.\n\n'
-                      'To delete only your library and keep your settings, '
-                      'use Storage → Clear library.',
+                      'Hapus total: mengembalikan Pyre ke instalasi baru — karakter, persona, chat, lorebook, preset, pengaturan DAN kunci API. Cadangan penuh disimpan lebih dulu.\n\nUntuk menghapus pustaka saja dan mempertahankan pengaturan, pakai Penyimpanan → Kosongkan pustaka.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 13),
                     ),
@@ -309,7 +292,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.restart_alt, size: 16),
-                      label: const Text('Reset to factory settings'),
+                      label: const Text('Atur ulang ke pengaturan pabrik'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: EmberColors.danger,
                         side:
@@ -336,15 +319,10 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final ok = await confirmDelete(
       context,
-      title: 'Reset Pyre to factory settings?',
+      title: 'Atur ulang Pyre ke pengaturan pabrik?',
       message:
-          'This permanently deletes ALL data — every character, persona, '
-          'chat, lorebook, preset, setting and API key — and returns the '
-          'app to a brand-new install. '
-          'A full backup is saved first so you can restore.\n\n'
-          'To delete only your library and keep your settings, cancel and '
-          'use Storage → Clear library. Continue?',
-      confirmLabel: 'Continue',
+          'Ini menghapus SEMUA data secara permanen — setiap karakter, persona, chat, lorebook, preset, pengaturan, dan kunci API — dan mengembalikan aplikasi ke instalasi baru. Cadangan penuh disimpan lebih dulu agar bisa dipulihkan.\n\nUntuk menghapus pustaka saja dan mempertahankan pengaturan, batalkan lalu pakai Penyimpanan → Kosongkan pustaka. Lanjutkan?',
+      confirmLabel: 'Lanjutkan',
     );
     if (!ok || !context.mounted) return;
 
@@ -391,8 +369,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     } catch (e) {
       if (!context.mounted) return;
       messenger.showSnackBar(SnackBar(
-          content: Text('Backup failed — reset aborted to keep your '
-              'data safe: $e')));
+          content: Text('Pencadangan gagal — pengaturan ulang dibatalkan demi keamanan datamu: $e')));
       return;
     }
     if (!context.mounted) return;
@@ -401,13 +378,10 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(
-            missingImages > 0 ? 'Backup saved — with a warning' : 'Backup saved'),
+            missingImages > 0 ? 'Cadangan tersimpan — dengan peringatan' : 'Cadangan tersimpan'),
         content: Text(
           (missingImages > 0
-                  ? '⚠ $missingImages image file(s) could NOT be included in the '
-                      'backup — their files are missing (they may only exist on '
-                      'another synced device). If you reset now, those images '
-                      'will be lost on this device.\n\n'
+                  ? '⚠ $missingImages file gambar TIDAK bisa disertakan dalam cadangan — filenya hilang (mungkin hanya ada di perangkat lain yang tersinkron). Jika kamu mengatur ulang sekarang, gambar itu akan hilang dari perangkat ini.\n\n'
                   : '') +
               (backupPath != null
                   ? 'A full backup (everything except API keys) was saved to:'
@@ -421,13 +395,13 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
                 backgroundColor: EmberColors.danger),
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Reset now'),
+            child: const Text('Atur ulang sekarang'),
           ),
         ],
       ),
@@ -439,7 +413,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     } catch (e) {
       if (!context.mounted) return;
       messenger.showSnackBar(
-          SnackBar(content: Text('Reset failed: $e')));
+          SnackBar(content: Text('Pengaturan ulang gagal: $e')));
       return;
     }
     if (!context.mounted) return;
@@ -447,7 +421,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     // examples) shows instead of this now-stale screen.
     Navigator.of(context).popUntil((r) => r.isFirst);
     messenger.showSnackBar(const SnackBar(
-        content: Text('Pyre has been reset to factory settings.')));
+        content: Text('Pyre telah diatur ulang ke pengaturan pabrik.')));
   }
 
   /// Second gate: require the user to literally type "reset". The button
@@ -460,14 +434,13 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         builder: (c, setSt) {
           final canReset = ctl.text.trim().toLowerCase() == 'reset';
           return AlertDialog(
-            title: const Text('Type to confirm'),
+            title: const Text('Ketik untuk konfirmasi'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                    'This cannot be undone except from the backup. Type '
-                    '"reset" below to confirm.'),
+                    'Ini tidak bisa dibatalkan kecuali dari cadangan. Ketik "reset" di bawah untuk mengonfirmasi.'),
                 const SizedBox(height: 12),
                 TextField(
                   controller: ctl,
@@ -480,13 +453,13 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(c, false),
-                child: const Text('Cancel'),
+                child: const Text('Batal'),
               ),
               FilledButton(
                 style: FilledButton.styleFrom(
                     backgroundColor: EmberColors.danger),
                 onPressed: canReset ? () => Navigator.pop(c, true) : null,
-                child: const Text('Reset'),
+                child: const Text('Atur ulang'),
               ),
             ],
           );
@@ -543,10 +516,10 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
     if (!_include.contains(_catProviders)) return true;
     return confirmDelete(
       context,
-      title: 'Export with API keys?',
+      title: 'Ekspor dengan kunci API?',
       message:
-          'The backup will contain your bearer tokens in plain text. Anyone who gets this file can spend on your provider accounts. Continue?',
-      confirmLabel: 'Export anyway',
+          'Cadangan akan berisi bearer token-mu dalam teks biasa. Siapa pun yang mendapat file ini bisa memakai akun penyediamu. Lanjutkan?',
+      confirmLabel: 'Tetap ekspor',
     );
   }
 
@@ -554,7 +527,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
   bool _ensureSelection(BuildContext context) {
     if (_include.isNotEmpty) return true;
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('Pick at least one category to back up.')));
+        content: Text('Pilih setidaknya satu kategori untuk dicadangkan.')));
     return false;
   }
 
@@ -571,8 +544,8 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       SnackBar(
         content: Text(
           _include.contains(_catProviders)
-              ? 'Copied — backup includes API keys.'
-              : 'Copied — backup is key-free.',
+              ? 'Tersalin — cadangan menyertakan kunci API.'
+              : 'Tersalin — cadangan tanpa kunci.',
         ),
       ),
     );
@@ -606,7 +579,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         downloadBytesToBrowser(
             utf8.encode(json), filename, 'application/json');
         messenger.showSnackBar(
-          SnackBar(content: Text('Downloading $filename')),
+          SnackBar(content: Text('Mengunduh $filename')),
         );
         return;
       }
@@ -637,8 +610,8 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
           [XFile(file.path, mimeType: 'application/json')],
           subject: subject,
           text: _include.contains(_catProviders)
-              ? 'Pyre backup with API keys. Don\'t share this file with anyone you wouldn\'t hand your credit card to.'
-              : 'Pyre backup (no API keys included — safe to share).',
+              ? 'Cadangan Pyre dengan kunci API. Jangan bagikan file ini ke siapa pun yang tidak akan kamu beri kartu kreditmu.'
+              : 'Cadangan Pyre (tanpa kunci API — aman dibagikan).',
         );
       } finally {
         // Best-effort cleanup — the chosen transport copies the bytes
@@ -649,7 +622,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         } catch (_) {/* best-effort */}
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Share failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Gagal membagikan: $e')));
     }
   }
 
@@ -676,7 +649,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         downloadBytesToBrowser(wbytes, filename, 'application/json');
         final warn = _oversizeWarning(wbytes.length);
         messenger.showSnackBar(SnackBar(
-          content: Text(warn == null ? 'Downloading $filename' : warn),
+          content: Text(warn == null ? 'Mengunduh $filename' : warn),
           duration: Duration(seconds: warn == null ? 4 : 8),
         ));
         return;
@@ -692,12 +665,12 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       final warn = _oversizeWarning(utf8.encode(json).length);
       messenger.showSnackBar(
         SnackBar(
-          content: Text(warn == null ? 'Saved to ${file.path}' : warn),
+          content: Text(warn == null ? 'Disimpan ke ${file.path}' : warn),
           duration: Duration(seconds: warn == null ? 4 : 8),
         ),
       );
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Save failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Gagal menyimpan: $e')));
     }
   }
 
@@ -713,7 +686,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       final bytes = result.files.single.bytes;
       if (bytes == null) {
         messenger.showSnackBar(
-            const SnackBar(content: Text('Could not read file bytes.')));
+            const SnackBar(content: Text('Tidak bisa membaca byte file.')));
         return;
       }
       // Hard size cap — a malicious backup could otherwise OOM or freeze
@@ -722,7 +695,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         messenger.showSnackBar(
           SnackBar(
             content: Text(
-              'Backup is too large (${(bytes.length / 1024 / 1024).toStringAsFixed(1)} MB). Max 50 MB.',
+              'Cadangan terlalu besar (${(bytes.length / 1024 / 1024).toStringAsFixed(1)} MB). Maksimal 50 MB.',
             ),
           ),
         );
@@ -745,8 +718,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       if (blob == null) {
         messenger.showSnackBar(
           SnackBar(content: Text(
-              'Backup is not a parseable JSON object — the file may be '
-              'corrupted. ${text.length} bytes read.')),
+              'Cadangan bukan objek JSON yang bisa diurai — file mungkin rusak. ${text.length} byte terbaca.')),
         );
         return;
       }
@@ -760,11 +732,11 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         if (!context.mounted) return;
         importKeys = await confirmDelete(
           context,
-          title: 'Import API keys?',
+          title: 'Impor kunci API?',
           message:
-              'This backup contains API keys. Add/overwrite your saved keys with them? Choose "Keep mine" to import everything else and leave your current keys untouched.',
-          confirmLabel: 'Use backup keys',
-          cancelLabel: 'Keep mine',
+              'Cadangan ini berisi kunci API. Tambah/timpa kunci tersimpanmu dengannya? Pilih "Pertahankan punyaku" untuk mengimpor yang lain dan membiarkan kunci saat ini.',
+          confirmLabel: 'Pakai kunci cadangan',
+          cancelLabel: 'Pertahankan punyaku',
         );
       }
       // Audit 2026-06-04 (Persist H2): import is a destructive WHOLE-category
@@ -777,17 +749,15 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         if (!context.mounted) return;
         final ok = await confirmDelete(
           context,
-          title: 'Replace your data?',
+          title: 'Ganti datamu?',
           message:
-              'This will REPLACE your current data for:\n\n'
-              '${replaceSummary.join('\n')}\n\n'
-              'Records you added since this backup will be lost. Continue?',
-          confirmLabel: 'Replace',
+              'Ini akan MENGGANTI datamu saat ini untuk:\n\n${replaceSummary.join('\n')}\n\nData yang kamu tambahkan sejak cadangan ini akan hilang. Lanjutkan?',
+          confirmLabel: 'Ganti',
         );
         if (!ok) {
           if (!context.mounted) return;
           messenger.showSnackBar(
-              const SnackBar(content: Text('Import cancelled.')));
+              const SnackBar(content: Text('Impor dibatalkan.')));
           return;
         }
       }
@@ -795,17 +765,16 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(salvaged
-              ? 'Backup imported with salvage — some recent edits in '
-                  'the backup tail may be missing.'
+              ? 'Cadangan diimpor dengan penyelamatan — beberapa suntingan terbaru di ujung cadangan mungkin hilang.'
               : (hasKeys && !importKeys)
-                  ? 'Backup imported — your saved API keys were kept.'
+                  ? 'Cadangan diimpor — kunci API tersimpanmu dipertahankan.'
                   : 'Backup imported.'),
           duration: Duration(seconds: salvaged ? 5 : 2),
         ),
       );
     } catch (e) {
       messenger
-          .showSnackBar(SnackBar(content: Text('Import failed: $e')));
+          .showSnackBar(SnackBar(content: Text('Impor gagal: $e')));
     }
   }
 

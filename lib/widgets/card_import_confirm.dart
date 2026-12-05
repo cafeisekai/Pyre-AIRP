@@ -56,7 +56,7 @@ Future<CardImportChoice> confirmCardImport(
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text('Import "${c.name}"?'),
+        title: Text('Impor "${c.name}"?'),
         content: SizedBox(
           width: 500,
           height: 380,
@@ -64,7 +64,7 @@ Future<CardImportChoice> confirmCardImport(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'This card\'s text is added to every system prompt sent to the AI. Review it before importing — malicious cards can attempt prompt injection.',
+                'Teks kartu ini ditambahkan ke setiap prompt sistem yang dikirim ke AI. Tinjau sebelum mengimpor — kartu berbahaya bisa mencoba prompt injection.',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 12,
@@ -83,7 +83,7 @@ Future<CardImportChoice> confirmCardImport(
                   child: SingleChildScrollView(
                     child: Text(
                       preview.toString().trim().isEmpty
-                          ? '(No description fields set.)'
+                          ? '(Tidak ada kolom deskripsi.)'
                           : preview.toString().trim(),
                       style: const TextStyle(fontSize: 12, height: 1.4),
                     ),
@@ -101,8 +101,7 @@ Future<CardImportChoice> confirmCardImport(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     title: Text(
-                      'Import gallery ($galleryCount '
-                      '${galleryCount == 1 ? 'image' : 'images'})',
+                      'Impor galeri ($galleryCount gambar)',
                       style: const TextStyle(fontSize: 13),
                     ),
                   ),
@@ -113,11 +112,11 @@ Future<CardImportChoice> confirmCardImport(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Import'),
+            child: const Text('Impor'),
           ),
         ],
       ),

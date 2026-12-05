@@ -28,11 +28,11 @@ class CreatorPresetsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Architect Prompts'),
+        title: const Text('Prompt Arsitek'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New from scratch',
+            tooltip: 'Baru dari nol',
             onPressed: () => _editCreatorPreset(context, null),
           ),
         ],
@@ -68,7 +68,7 @@ class CreatorPresetsScreen extends StatelessWidget {
                   ),
                   if (active) ...[
                     const SizedBox(width: 6),
-                    const _Pill(label: 'ACTIVE'),
+                    const _Pill(label: 'AKTIF'),
                   ],
                   if (p.locked) ...[
                     const SizedBox(width: 6),
@@ -78,7 +78,7 @@ class CreatorPresetsScreen extends StatelessWidget {
               ),
               subtitle: Text(
                 p.locked
-                    ? 'Built-in architect prompts · the shipped Creator'
+                    ? 'Prompt arsitek bawaan · Creator bawaan'
                     : _previewLine(p),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -87,7 +87,7 @@ class CreatorPresetsScreen extends StatelessWidget {
               trailing: IconButton(
                 icon: Icon(Icons.more_vert,
                     color: EmberColors.textMid),
-                tooltip: 'Preset actions',
+                tooltip: 'Aksi preset',
                 onPressed: () => _openCreatorPresetKebab(context, p),
               ),
               onTap: () => store.setActiveCreatorPreset(p.id),
@@ -141,12 +141,12 @@ Future<void> _openCreatorPresetKebab(
           ListTile(
             leading: Icon(Icons.check_circle_outline,
                 color: EmberColors.primary),
-            title: const Text('Select (activate now)'),
+            title: const Text('Pilih (aktifkan sekarang)'),
             onTap: () {
               Navigator.pop(sheet);
               store.setActiveCreatorPreset(p.id);
               messenger.showSnackBar(
-                SnackBar(content: Text('"${p.name}" is now active.')),
+                SnackBar(content: Text('"${p.name}" sekarang aktif.')),
               );
             },
           ),
@@ -155,7 +155,7 @@ Future<void> _openCreatorPresetKebab(
           // so the original always survives as a known-good reference.
           ListTile(
             leading: const Icon(Icons.visibility_outlined),
-            title: const Text('View details'),
+            title: const Text('Lihat detail'),
             onTap: () {
               Navigator.pop(sheet);
               _showCreatorPresetDetails(context, p);
@@ -163,7 +163,7 @@ Future<void> _openCreatorPresetKebab(
           ),
           ListTile(
             leading: const Icon(Icons.copy),
-            title: const Text('Copy (editable)'),
+            title: const Text('Salin (bisa diubah)'),
             onTap: () {
               Navigator.pop(sheet);
               final clone = CreatorPreset(
@@ -176,14 +176,14 @@ Future<void> _openCreatorPresetKebab(
               );
               store.addCreatorPreset(clone);
               messenger.showSnackBar(
-                const SnackBar(content: Text('Copied as editable preset.')),
+                const SnackBar(content: Text('Disalin sebagai preset yang bisa diubah.')),
               );
             },
           ),
           if (!p.locked)
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit'),
+              title: const Text('Ubah'),
               onTap: () {
                 Navigator.pop(sheet);
                 _editCreatorPreset(context, p);
@@ -193,15 +193,15 @@ Future<void> _openCreatorPresetKebab(
             ListTile(
               leading: Icon(Icons.delete_outline,
                   color: EmberColors.danger),
-              title: Text('Delete',
+              title: Text('Hapus',
                   style: TextStyle(color: EmberColors.danger)),
               onTap: () async {
                 Navigator.pop(sheet);
                 final ok = await confirmDelete(
                   context,
-                  title: 'Delete "${p.name}"?',
+                  title: 'Hapus "${p.name}"?',
                   message:
-                      'The preset will be removed. The Creator will fall back to the default prompts.',
+                      'Preset akan dihapus. Creator akan kembali ke prompt default.',
                 );
                 if (!ok) return;
                 store.removeCreatorPreset(p.id);
@@ -277,7 +277,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
     final live = _live(store);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Creator preset details'),
+        title: const Text('Detail preset creator'),
         actions: [
           if (live.locked)
             Padding(
@@ -290,7 +290,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
                         size: 14, color: EmberColors.primary),
                     SizedBox(width: 4),
                     Text(
-                      'READ-ONLY',
+                      'HANYA-BACA',
                       style: TextStyle(
                         color: EmberColors.primary,
                         fontSize: 10,
@@ -339,9 +339,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
           if (live.locked) ...[
             const SizedBox(height: 6),
             Text(
-              'The shipped Creator architect prompts — read-only so they stay '
-              'as a known-good fallback. Use "Copy (editable)" from the kebab '
-              'to fork them into a preset you can modify freely.',
+              'Prompt arsitek Creator bawaan — hanya-baca agar tetap jadi cadangan yang pasti berfungsi. Pakai "Salin (bisa diubah)" dari menu titik tiga untuk mem-fork-nya jadi preset yang bebas kamu ubah.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -365,7 +363,7 @@ Future<void> _editCreatorPreset(
     BuildContext context, CreatorPreset? existing) async {
   final store = context.read<AppStore>();
   final nameCtl =
-      TextEditingController(text: existing?.name ?? 'New creator preset');
+      TextEditingController(text: existing?.name ?? 'Preset creator baru');
   final charCtl =
       TextEditingController(text: existing?.characterPrompt ?? '');
   final scenCtl =
@@ -398,8 +396,8 @@ Future<void> _editCreatorPreset(
     builder: (ctx) => AlertDialog(
       backgroundColor: EmberColors.bgPanel,
       title: Text(existing == null
-          ? 'New creator preset'
-          : 'Edit creator preset'),
+          ? 'Preset creator baru'
+          : 'Ubah preset creator'),
       content: SizedBox(
         width: 460,
         child: SingleChildScrollView(
@@ -410,7 +408,7 @@ Future<void> _editCreatorPreset(
               sectionHeader('Name'),
               TextField(
                 controller: nameCtl,
-                decoration: const InputDecoration(labelText: 'Name'),
+                decoration: const InputDecoration(labelText: 'Nama'),
               ),
               sectionHeader('Character prompt'),
               promptField(charCtl),
@@ -425,7 +423,7 @@ Future<void> _editCreatorPreset(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Cancel'),
+          child: const Text('Batal'),
         ),
         ElevatedButton(
           onPressed: () {
@@ -450,7 +448,7 @@ Future<void> _editCreatorPreset(
             }
             Navigator.pop(ctx);
           },
-          child: Text(existing == null ? 'Create' : 'Save'),
+          child: Text(existing == null ? 'Buat' : 'Simpan'),
         ),
       ],
     ),

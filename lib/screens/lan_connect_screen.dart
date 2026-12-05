@@ -112,7 +112,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     try {
       final uri = Uri.parse(url);
       if (uri.scheme != 'pyre' || uri.host != 'pair') {
-        _snack('QR is not a Pyre pairing code.');
+        _snack('QR bukan kode pairing Pyre.');
         return;
       }
       final host = uri.queryParameters['host'];
@@ -120,17 +120,17 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       final token = uri.queryParameters['token'];
       final port = portStr == null ? null : int.tryParse(portStr);
       if (host == null || port == null || token == null) {
-        _snack('QR missing host/port/token.');
+        _snack('QR tidak memuat host/port/token.');
         return;
       }
       await _runPair(host, port, token);
     } catch (e) {
-      _snack('Could not read QR: $e');
+      _snack('Tidak bisa membaca QR: $e');
     }
   }
 
   Future<void> _runPair(String host, int port, String token) async {
-    _snack('Pairing…', short: true);
+    _snack('Memasangkan…', short: true);
     final err = await LanClient.instance.pair(
       host: host,
       port: port,
@@ -140,19 +140,17 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     if (err != null) {
       _snack(err);
     } else {
-      _snack('Paired with $host:$port');
+      _snack('Terpasang dengan $host:$port');
     }
   }
 
   Future<void> _disconnect() async {
     final ok = await confirmDelete(
       context,
-      title: 'Disconnect from PC?',
+      title: 'Putuskan dari PC?',
       message:
-          'You can re-pair anytime by scanning a fresh QR from the PC. '
-          'The PC will keep this device in its registry until you revoke '
-          'it from the desktop Network screen.',
-      confirmLabel: 'Disconnect',
+          'Kamu bisa memasangkan ulang kapan saja dengan memindai QR baru dari PC. PC akan menyimpan perangkat ini di registrinya sampai kamu mencabutnya dari layar Jaringan desktop.',
+      confirmLabel: 'Putuskan',
     );
     if (!ok) return;
     await LanClient.instance.disconnect();
@@ -181,7 +179,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     }
     if (!mounted) return;
     if (diff == null) {
-      _snack('Could not check — is the PC reachable and the server on?');
+      _snack('Tidak bisa memeriksa — apakah PC terjangkau dan servernya menyala?');
       return;
     }
     await showDialog<void>(
@@ -197,7 +195,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     // store.uiPrefs.syncProviderKeys and rebuilds when it flips.
     final store = context.watch<AppStore>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Connect to LAN')),
+      appBar: AppBar(title: const Text('Hubungkan ke LAN')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
@@ -219,11 +217,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
           const SizedBox(height: 20),
           Text(
             _headlessHub == true
-                ? 'How this works:\n'
-                    'This browser reads and writes the same characters, chats, '
-                    'personas, and lorebooks as the server you\'re connected to. '
-                    'The server (a self-host / Docker hub) is always on — set its '
-                    'AI provider in More → API Connections.'
+                ? 'Cara kerjanya:\nBrowser ini membaca dan menulis karakter, chat, persona, dan lorebook yang sama dengan server yang kamu hubungi. Server (self-host / hub Docker) selalu menyala — atur penyedia AI-nya di Lainnya → Koneksi API.'
                 : 'How this works:\n'
                     'Pyre LAN sync lets your phone + browser tabs read and write '
                     'the same characters, chats, personas, and lorebooks as your '
@@ -246,7 +240,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       const Padding(
         padding: EdgeInsets.symmetric(vertical: 12),
         child: Text(
-          'Not connected to a Pyre server.',
+          'Tidak terhubung ke server Pyre.',
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
@@ -254,9 +248,9 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
         Card(
           child: ListTile(
             leading: const Icon(Icons.qr_code_scanner),
-            title: const Text('Scan QR from PC'),
+            title: const Text('Pindai QR dari PC'),
             subtitle: const Text(
-                'Open the desktop\'s Network → Pair new device → point your camera at the QR.'),
+                'Buka Jaringan → Pasangkan perangkat baru di desktop → arahkan kameramu ke QR.'),
             onTap: _openScanner,
           ),
         ),
@@ -264,9 +258,9 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       Card(
         child: ListTile(
           leading: const Icon(Icons.keyboard_alt_outlined),
-          title: const Text('Enter manually'),
+          title: const Text('Masukkan manual'),
           subtitle: const Text(
-              'Type host / port / token shown below the QR on the PC.'),
+              'Ketik host / port / token yang tampil di bawah QR di PC.'),
           onTap: _openManual,
         ),
       ),
@@ -293,7 +287,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 Row(
                   children: [
                     const Text(
-                      'Sync',
+                      'Sinkron',
                       style: TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w600),
                     ),
@@ -304,9 +298,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 const SizedBox(height: 10),
                 // Plain-language cadence so the user knows it's automatic + when.
                 Text(
-                  'Pyre syncs automatically every ~30s while open, when you '
-                  'reopen the app, and right after pairing. You can also force '
-                  'a sync below.',
+                  'Pyre menyinkronkan otomatis setiap ~30 dtk selagi terbuka, saat aplikasi dibuka lagi, dan tepat setelah pairing. Kamu juga bisa memaksa sinkron di bawah.',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -375,7 +367,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      c.serverName ?? 'Connected',
+                      c.serverName ?? 'Terhubung',
                       style: const TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w600),
                     ),
@@ -394,7 +386,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
               if (c.deviceId != null) ...[
                 const SizedBox(height: 2),
                 Text(
-                  'Device ID: ${c.deviceId}',
+                  'ID perangkat: ${c.deviceId}',
                   style: TextStyle(
                     color: EmberColors.textDim,
                     fontSize: 11,
@@ -412,7 +404,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 children: [
                   TextButton.icon(
                     icon: const Icon(Icons.sync, size: 16),
-                    label: const Text('Force sync now'),
+                    label: const Text('Paksa sinkron sekarang'),
                     onPressed: () async {
                       // Wave CY.18.70: trigger SyncEngine immediately
                       // bypassing the 30s timer. Same tick code path.
@@ -439,13 +431,13 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.fact_check_outlined, size: 16),
-                    label: const Text('Check sync'),
+                    label: const Text('Periksa sinkron'),
                     onPressed: _checking ? null : _checkSync,
                   ),
                   TextButton.icon(
                     icon: const Icon(Icons.link_off,
                         size: 16, color: Colors.redAccent),
-                    label: const Text('Disconnect',
+                    label: const Text('Putuskan',
                         style: TextStyle(color: Colors.redAccent)),
                     onPressed: _disconnect,
                   ),
@@ -490,7 +482,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 // Newly enabled — pull the providers right now. They were
                 // stamped before our cursor, so a plain tick wouldn't fetch
                 // them; fullResync re-pulls from since=0 (LWW-safe).
-                _snack('Pulling providers & keys from the PC…', short: true);
+                _snack('Menarik penyedia & kunci dari PC…', short: true);
                 await SyncEngine.instance.fullResync();
                 if (!mounted) return;
                 final eng = SyncEngine.instance;
@@ -501,10 +493,9 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                           'Sync attempted — make sure the PC has this turned ON too.'),
                 );
               },
-              title: const Text('Sync providers & API keys'),
+              title: const Text('Sinkronkan penyedia & kunci API'),
               subtitle: Text(
-                'Pull the AI providers + keys from your paired PC. Encrypted '
-                'over the LAN — the PC must have this turned ON too.',
+                'Tarik penyedia AI + kunci dari PC yang terpasang. Terenkripsi lewat LAN — PC juga harus mengaktifkan ini.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               activeThumbColor: EmberColors.primary,
@@ -541,13 +532,11 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Sync conflicts',
+            const Text('Konflik sinkron',
                 style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 2),
             Text(
-              'When the same item was changed on both devices since the last '
-              'sync, decide which side wins. "Newest wins" keeps today\'s '
-              'behavior.',
+              'Saat item yang sama diubah di kedua perangkat sejak sinkron terakhir, tentukan sisi mana yang menang. "Terbaru menang" mempertahankan perilaku saat ini.',
               style: TextStyle(color: EmberColors.textMid, fontSize: 12),
             ),
             const SizedBox(height: 6),
@@ -668,11 +657,11 @@ class _ScannerPageState extends State<_ScannerPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Scan Pyre QR'),
+        title: const Text('Pindai QR Pyre'),
         actions: [
           IconButton(
             icon: const Icon(Icons.flash_on),
-            tooltip: 'Torch',
+            tooltip: 'Senter',
             onPressed: () => _ctl.toggleTorch(),
           ),
         ],
@@ -695,15 +684,13 @@ class _ScannerPageState extends State<_ScannerPage>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        'Camera unavailable. If you just granted permission, '
-                        'tap Retry. Otherwise go back and use "Enter manually".',
+                        'Kamera tidak tersedia. Jika baru saja memberi izin, ketuk Coba lagi. Jika tidak, kembali dan pakai "Masukkan manual".',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white, fontSize: 15),
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        'Error: ${error.errorCode.name}'
-                        '${(details != null && details.isNotEmpty) ? '\n$details' : ''}',
+                        'Error: ${error.errorCode.name}${(details != null && details.isNotEmpty) ? '\n$details' : ''}',
                         textAlign: TextAlign.center,
                         style:
                             const TextStyle(color: Colors.white54, fontSize: 12),
@@ -712,7 +699,7 @@ class _ScannerPageState extends State<_ScannerPage>
                       ElevatedButton.icon(
                         onPressed: () => _start(restart: true),
                         icon: const Icon(Icons.refresh),
-                        label: const Text('Retry'),
+                        label: const Text('Coba lagi'),
                       ),
                     ],
                   ),
@@ -748,7 +735,7 @@ class _ScannerPageState extends State<_ScannerPage>
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Text(
-                'Open Pyre on your PC → More → Network → Pair new device.',
+                'Buka Pyre di PC-mu → Lainnya → Jaringan → Pasangkan perangkat baru.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.white, fontSize: 12),
               ),
@@ -809,7 +796,7 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Enter pairing details'),
+      title: const Text('Masukkan detail pairing'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -837,7 +824,7 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
             controller: _token,
             decoration: const InputDecoration(
               labelText: 'Token',
-              hintText: 'paste from PC',
+              hintText: 'tempel dari PC',
               isDense: true,
             ),
             style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
@@ -854,11 +841,11 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(null),
-          child: const Text('Cancel'),
+          child: const Text('Batal'),
         ),
         ElevatedButton(
           onPressed: _submit,
-          child: const Text('Pair'),
+          child: const Text('Pasangkan'),
         ),
       ],
     );
@@ -916,7 +903,7 @@ class _SyncCheckDialog extends StatelessWidget {
             size: 22,
           ),
           const SizedBox(width: 8),
-          Text(allMatch ? 'Everything matches' : 'Some items differ'),
+          Text(allMatch ? 'Semuanya cocok' : 'Sebagian item berbeda'),
         ],
       ),
       content: SizedBox(
@@ -927,11 +914,8 @@ class _SyncCheckDialog extends StatelessWidget {
           children: [
             Text(
               allMatch
-                  ? 'This device and the PC hold the same library. Every '
-                      'collection has identical contents.'
-                  : 'These collections are not yet identical on both sides. '
-                      'A sync should reconcile them — force a sync, then check '
-                      'again.',
+                  ? 'Perangkat ini dan PC memiliki pustaka yang sama. Setiap koleksi berisi hal yang identik.'
+                  : 'Koleksi ini belum identik di kedua sisi. Sinkron seharusnya menyelaraskannya — paksa sinkron, lalu periksa lagi.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -957,7 +941,7 @@ class _SyncCheckDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: const Text('Tutup'),
         ),
       ],
     );
@@ -981,7 +965,7 @@ class _SyncCheckDialog extends StatelessWidget {
             ),
           ),
           Text(
-            '${c.localCount} here · ${c.remoteCount} on PC',
+            '${c.localCount} di sini · ${c.remoteCount} di PC',
             style: TextStyle(
               fontSize: 12,
               color: c.inSync ? EmberColors.textDim : EmberColors.textMid,

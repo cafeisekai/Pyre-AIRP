@@ -39,7 +39,7 @@ Future<void> runPyreChatImport(BuildContext context, AppStore store) async {
       withData: true,
     );
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Could not open picker: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('Tidak bisa membuka pemilih: $e')));
     return;
   }
   if (result == null || result.files.isEmpty) return;
@@ -48,13 +48,13 @@ Future<void> runPyreChatImport(BuildContext context, AppStore store) async {
   final bytes = file.bytes;
   if (bytes == null) {
     messenger.showSnackBar(
-        const SnackBar(content: Text('Could not read the chat file.')));
+        const SnackBar(content: Text('Tidak bisa membaca file chat.')));
     return;
   }
   if (bytes.length > _kMaxChatImportBytes) {
     messenger.showSnackBar(SnackBar(
         content: Text(
-            'Chat file is too large (${(bytes.length / 1024 / 1024).toStringAsFixed(1)} MB). Max 25 MB.')));
+            'File chat terlalu besar (${(bytes.length / 1024 / 1024).toStringAsFixed(1)} MB). Maksimal 25 MB.')));
     return;
   }
 
@@ -63,7 +63,7 @@ Future<void> runPyreChatImport(BuildContext context, AppStore store) async {
     content = utf8.decode(bytes);
   } catch (_) {
     messenger.showSnackBar(const SnackBar(
-        content: Text("This file isn't valid text — it may be corrupted.")));
+        content: Text("File ini bukan teks yang valid — mungkin rusak.")));
     return;
   }
 
@@ -79,7 +79,7 @@ Future<void> runPyreChatImport(BuildContext context, AppStore store) async {
     messenger.showSnackBar(SnackBar(content: Text(e.message)));
     return;
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Import failed: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('Impor gagal: $e')));
     return;
   }
 
@@ -137,7 +137,7 @@ Future<void> _showChatImportSummary(
         children: [
           Icon(Icons.download_done, color: EmberColors.primary, size: 22),
           const SizedBox(width: 10),
-          const Expanded(child: Text('Chat imported')),
+          const Expanded(child: Text('Chat diimpor')),
         ],
       ),
       content: SingleChildScrollView(
@@ -163,7 +163,7 @@ Future<void> _showChatImportSummary(
       actions: [
         FilledButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Done'),
+          child: const Text('Selesai'),
         ),
       ],
     ),

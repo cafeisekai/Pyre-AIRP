@@ -36,12 +36,12 @@ class ChatTreeScreen extends StatelessWidget {
     }
     if (chat == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Chat tree')),
+        appBar: AppBar(title: const Text('Pohon chat')),
         body: Center(
           child: Padding(
             padding: EdgeInsets.all(32),
             child: Text(
-              'This chat was deleted.',
+              'Chat ini telah dihapus.',
               style: TextStyle(color: EmberColors.textMid),
             ),
           ),
@@ -52,14 +52,14 @@ class ChatTreeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Chat tree'),
+        title: const Text('Pohon chat'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(28),
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
             child: Text(
-              'Tap any node to jump to that variant in the chat. Highlighted line = active branch.',
+              'Ketuk node mana pun untuk melompat ke varian itu di chat. Garis yang disorot = cabang aktif.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 11,
@@ -74,7 +74,7 @@ class ChatTreeScreen extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.all(32),
                 child: Text(
-                  'No messages yet — nothing to map.',
+                  'Belum ada pesan — tidak ada yang dipetakan.',
                   style: TextStyle(color: EmberColors.textMid),
                 ),
               ),
@@ -518,7 +518,7 @@ Future<bool> _confirmJumpToNode(
                   ),
                   const Spacer(),
                   Text(
-                    'Depth $depth',
+                    'Kedalaman $depth',
                     style: TextStyle(
                       color: EmberColors.textDim,
                       fontSize: 11,
@@ -539,7 +539,7 @@ Future<bool> _confirmJumpToNode(
                 child: SingleChildScrollView(
                   child: Text(
                     shortPreview.isEmpty
-                        ? '(empty message)'
+                        ? '(pesan kosong)'
                         : shortPreview,
                     style: TextStyle(
                       color: EmberColors.textHigh,
@@ -551,10 +551,7 @@ Future<bool> _confirmJumpToNode(
               ),
               const SizedBox(height: 12),
               Text(
-                'Jumping switches the active branch to land on this '
-                'message and scrolls the chat to it. Anything currently '
-                'visible after another branch point gets swapped out '
-                '(it\'s not deleted — switching back restores it).',
+                'Melompat mengalihkan cabang aktif agar mendarat di pesan ini dan menggulir chat ke sana. Apa pun yang kini terlihat setelah titik cabang lain akan ditukar (tidak dihapus — beralih kembali memulihkannya).',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11.5,
@@ -567,14 +564,14 @@ Future<bool> _confirmJumpToNode(
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => Navigator.of(sheet).pop(false),
-                      child: const Text('Cancel'),
+                      child: const Text('Batal'),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: ElevatedButton.icon(
                       icon: const Icon(Icons.north_east, size: 16),
-                      label: const Text('Jump here'),
+                      label: const Text('Lompat ke sini'),
                       onPressed: () => Navigator.of(sheet).pop(true),
                     ),
                   ),

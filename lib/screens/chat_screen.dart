@@ -829,8 +829,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
                         child: Text(
-                          'The system prompt + sampling bundle for this chat. '
-                          'Takes effect on your next message.',
+                          'Bundel prompt sistem + sampling untuk chat ini. Berlaku pada pesan berikutnya.',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12),
                         ),
@@ -848,7 +847,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           final name = liveStore.activePreset?.name ?? '';
                           Navigator.pop(sheet);
                           messenger.showSnackBar(
-                            SnackBar(content: Text('Switched to $name')),
+                            SnackBar(content: Text('Beralih ke $name')),
                           );
                         },
                         child: Column(
@@ -878,7 +877,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                 // prompt text. Others get a one-line preview.
                                 subtitle: Text(
                                   p.locked
-                                      ? 'Built-in preset · tuned for creative roleplay'
+                                      ? 'Preset bawaan · disetel untuk roleplay kreatif'
                                       : _presetPreviewLine(p),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -893,7 +892,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   Navigator.pop(sheet);
                                   messenger.showSnackBar(
                                     SnackBar(
-                                        content: Text('Switched to $name')),
+                                        content: Text('Beralih ke $name')),
                                   );
                                 },
                               ),
@@ -915,14 +914,14 @@ class _ChatScreenState extends State<ChatScreen> {
                           leading: Icon(Icons.edit_note,
                               color: EmberColors.textMid),
                           title: Text(
-                            'Quick edit system prompt',
+                            'Sunting cepat prompt sistem',
                             style: TextStyle(
                                 fontSize: 13,
                                 color: EmberColors.textHigh,
                                 fontWeight: FontWeight.w500),
                           ),
                           subtitle: Text(
-                            'Edit "${active.name}" main prompt',
+                            'Ubah prompt utama "${active.name}"',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 11),
                           ),
@@ -954,8 +953,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   style: const TextStyle(fontSize: 13),
                                   decoration: const InputDecoration(
                                     isDense: true,
-                                    hintText: 'Main prompt sent before the '
-                                        'chat history.',
+                                    hintText: 'Prompt utama yang dikirim sebelum riwayat chat.',
                                   ),
                                 ),
                                 const SizedBox(height: 8),
@@ -964,7 +962,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   child: ElevatedButton.icon(
                                     icon: const Icon(Icons.save_outlined,
                                         size: 16),
-                                    label: const Text('Save'),
+                                    label: const Text('Simpan'),
                                     onPressed: () {
                                       // Re-resolve the live preset by id in
                                       // case it changed while the field was
@@ -981,7 +979,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                       messenger.showSnackBar(
                                         SnackBar(
                                           content: Text(
-                                              'Saved "${target.name}".'),
+                                              '"${target.name}" disimpan.'),
                                         ),
                                       );
                                     },
@@ -1003,15 +1001,14 @@ class _ChatScreenState extends State<ChatScreen> {
                           leading: Icon(Icons.view_module_outlined,
                               color: EmberColors.textMid),
                           title: Text(
-                            'Modular preset',
+                            'Preset modular',
                             style: TextStyle(
                                 fontSize: 13,
                                 color: EmberColors.textHigh,
                                 fontWeight: FontWeight.w500),
                           ),
                           subtitle: Text(
-                            'Built from prompt blocks — edit it in the '
-                            'Presets screen below.',
+                            'Dibangun dari blok prompt — ubah di layar Preset di bawah.',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 11),
                           ),
@@ -1022,7 +1019,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                         child: OutlinedButton.icon(
                           icon: const Icon(Icons.tune, size: 16),
-                          label: const Text('Manage presets'),
+                          label: const Text('Kelola preset'),
                           onPressed: () {
                             Navigator.pop(sheet);
                             navigator.push(MaterialPageRoute(
@@ -1110,7 +1107,7 @@ class _ChatScreenState extends State<ChatScreen> {
               final name = liveStore.chatPrimaryProvider(chat)?.name ?? 'None';
               Navigator.pop(sheet);
               messenger.showSnackBar(
-                SnackBar(content: Text('This chat now uses $name')),
+                SnackBar(content: Text('Chat ini sekarang memakai $name')),
               );
             }
 
@@ -1143,7 +1140,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       const Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 2),
                         child: Text(
-                          'Provider',
+                          'Penyedia',
                           style: TextStyle(
                               fontSize: 17, fontWeight: FontWeight.w600),
                         ),
@@ -1151,8 +1148,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       Padding(
                         padding: EdgeInsets.fromLTRB(20, 0, 20, 8),
                         child: Text(
-                          'The AI backend for THIS chat only — other chats keep '
-                          'the global default. Takes effect on your next message.',
+                          'Backend AI hanya untuk chat INI — chat lain tetap memakai default global. Berlaku pada pesan berikutnya.',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12),
                         ),
@@ -1161,8 +1157,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                           child: Text(
-                            'Add providers in Settings → API connections '
-                            'to pick one here.',
+                            'Tambahkan penyedia di Pengaturan → Koneksi API untuk memilih di sini.',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 12),
                           ),
@@ -1184,12 +1179,12 @@ class _ChatScreenState extends State<ChatScreen> {
                                   activeColor: EmberColors.primary,
                                 ),
                                 title: const Text(
-                                  'Use global default',
+                                  'Pakai default global',
                                   style: TextStyle(
                                       fontWeight: FontWeight.w600),
                                 ),
                                 subtitle: Text(
-                                  globalActive?.name ?? 'None',
+                                  globalActive?.name ?? 'Tidak ada',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -1227,7 +1222,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                         child: OutlinedButton.icon(
                           icon: const Icon(Icons.tune, size: 16),
-                          label: const Text('Manage providers'),
+                          label: const Text('Kelola penyedia'),
                           onPressed: () {
                             Navigator.pop(sheet);
                             navigator.push(MaterialPageRoute(
@@ -1372,10 +1367,10 @@ class _ChatScreenState extends State<ChatScreen> {
     final messenger = ScaffoldMessenger.of(context);
     messenger.clearSnackBars();
     messenger.showSnackBar(SnackBar(
-      content: const Text('Connect an AI provider to send this message.'),
+      content: const Text('Hubungkan penyedia AI untuk mengirim pesan ini.'),
       duration: const Duration(seconds: 8),
       action: SnackBarAction(
-        label: 'Set up provider',
+        label: 'Atur penyedia',
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute(
               builder: (_) => const ApiConnectionsScreen()),
@@ -1476,7 +1471,7 @@ class _ChatScreenState extends State<ChatScreen> {
         : store.chatPrimaryProvider(chat);
     if (provider == null) {
       _finishWithError(
-          'No provider configured. Open "More → API Connections".');
+          'Belum ada penyedia yang diatur. Buka "Lainnya → Koneksi API".');
       return;
     }
 
@@ -2055,8 +2050,7 @@ class _ChatScreenState extends State<ChatScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                'Memory checkpoint failed — $reason. '
-                'Auto-summary will keep retrying as you chat.',
+                'Checkpoint memori gagal — $reason. Ringkasan otomatis akan terus mencoba saat kamu chat.',
                 style: const TextStyle(fontSize: 13),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
@@ -2126,7 +2120,7 @@ class _ChatScreenState extends State<ChatScreen> {
               .replaceFirst(RegExp(r'^generateLiveSheetUpdate failed: '), '');
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
-              'Live Sheet update failed — $reason. It will keep retrying as you chat.',
+              'Pembaruan Live Sheet gagal — $reason. Akan terus mencoba saat kamu chat.',
               style: const TextStyle(fontSize: 13),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
@@ -2267,7 +2261,7 @@ class _ChatScreenState extends State<ChatScreen> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text(
-                'Scene background couldn\'t update — $reason. It will keep trying as you chat.',
+                'Latar adegan tidak bisa diperbarui — $reason. Akan terus mencoba saat kamu chat.',
                 style: const TextStyle(fontSize: 13),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
@@ -2468,7 +2462,7 @@ class _ChatScreenState extends State<ChatScreen> {
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 8),
         action: SnackBarAction(
-          label: 'Retry',
+          label: 'Coba lagi',
           textColor: EmberColors.primary,
           onPressed: () {
             // Wave CY.18.154: route through _retryGeneration — handles both a
@@ -2865,7 +2859,7 @@ class _ChatScreenState extends State<ChatScreen> {
             if (primary != null)
               ListTile(
                 leading: const Icon(Icons.add_comment_outlined),
-                title: const Text('New chat with this character'),
+                title: const Text('Chat baru dengan karakter ini'),
                 onTap: () async {
                   Navigator.pop(sheet);
                   await _startNewChatWithCharacter(primary);
@@ -2873,9 +2867,9 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ListTile(
               leading: const Icon(Icons.edit_note),
-              title: const Text('Fill-In-Your-Own'),
+              title: const Text('Isi Sendiri'),
               subtitle: Text(
-                'Scenario change or your own opening message.',
+                'Perubahan skenario atau pesan pembukamu sendiri.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
@@ -2893,7 +2887,7 @@ class _ChatScreenState extends State<ChatScreen> {
               child: ExpansionTile(
                 leading: Icon(Icons.auto_awesome_motion,
                     color: EmberColors.textMid),
-                title: const Text('Memories'),
+                title: const Text('Memori'),
                 iconColor: EmberColors.textHigh,
                 collapsedIconColor: EmberColors.textMid,
                 textColor: EmberColors.textHigh,
@@ -2904,7 +2898,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 children: [
                   ListTile(
                     leading: const Icon(Icons.account_tree_outlined),
-                    title: const Text('Chat Tree'),
+                    title: const Text('Pohon Chat'),
                     onTap: () {
                       Navigator.pop(sheet);
                       // Shared with the AppBar tree button (Wave CY.18.5
@@ -2914,11 +2908,11 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.psychology_outlined),
-                    title: const Text('Checkpoints'),
+                    title: const Text('Checkpoint'),
                     subtitle: Builder(builder: (_) {
                       if (!chat.memoryEnabled) {
                         return Text(
-                          'Off — auto-summariser disabled for this chat.',
+                          'Nonaktif — peringkas otomatis dimatikan untuk chat ini.',
                           style: TextStyle(
                               color: EmberColors.textMid, fontSize: 12),
                         );
@@ -2946,8 +2940,8 @@ class _ChatScreenState extends State<ChatScreen> {
                     title: const Text('Live Sheet'),
                     subtitle: Text(
                       chat.liveSheetEnabled
-                          ? 'On — tracking entity state.'
-                          : 'Off — state tracking disabled for this chat.',
+                          ? 'Aktif — melacak status entitas.'
+                          : 'Nonaktif — pelacakan status dimatikan untuk chat ini.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -2961,7 +2955,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   ListTile(
                     leading: Icon(Icons.map_outlined,
                         color: EmberColors.textMid),
-                    title: const Text('Script'),
+                    title: const Text('Skrip'),
                     onTap: () {
                       Navigator.pop(sheet);
                       Navigator.of(context).push(MaterialPageRoute(
@@ -2979,7 +2973,7 @@ class _ChatScreenState extends State<ChatScreen> {
               child: ExpansionTile(
                 leading: Icon(Icons.more_horiz,
                     color: EmberColors.textMid),
-                title: const Text('More options'),
+                title: const Text('Opsi lainnya'),
                 iconColor: EmberColors.textHigh,
                 collapsedIconColor: EmberColors.textMid,
                 textColor: EmberColors.textHigh,
@@ -2994,9 +2988,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   // the conversation.
                   ListTile(
                     leading: const Icon(Icons.tune),
-                    title: const Text('Chat background'),
+                    title: const Text('Latar belakang chat'),
                     subtitle: Text(
-                      'Background & scene.',
+                      'Latar belakang & adegan.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3007,9 +3001,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.groups_outlined),
-                    title: const Text('Group chat & Lorebooks'),
+                    title: const Text('Chat grup & Lorebook'),
                     subtitle: Text(
-                      'Members + attached lorebooks.',
+                      'Anggota + lorebook terlampir.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3020,11 +3014,11 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.switch_account_outlined),
-                    title: const Text('Switch persona for this chat'),
+                    title: const Text('Ganti persona untuk chat ini'),
                     subtitle: Text(
                       _chatPersona(store, chat)?.name == null
-                          ? 'No persona attached'
-                          : 'Currently: ${_chatPersona(store, chat)!.name}',
+                          ? 'Tidak ada persona terlampir'
+                          : 'Saat ini: ${_chatPersona(store, chat)!.name}',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3040,7 +3034,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     leading: const Icon(Icons.layers_outlined),
                     title: const Text('Preset'),
                     subtitle: Text(
-                      'Preset · ${store.activePreset?.name ?? "None"}',
+                      'Preset · ${store.activePreset?.name ?? "Tidak ada"}',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3056,9 +3050,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   // when unset).
                   ListTile(
                     leading: const Icon(Icons.dns_outlined),
-                    title: const Text('Provider'),
+                    title: const Text('Penyedia'),
                     subtitle: Text(
-                      'Provider · ${store.chatPrimaryProvider(chat)?.name ?? "None"}',
+                      'Penyedia · ${store.chatPrimaryProvider(chat)?.name ?? "Tidak ada"}',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3070,7 +3064,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   if (primary != null)
                     ListTile(
                       leading: const Icon(Icons.info_outline),
-                      title: const Text('Character details'),
+                      title: const Text('Detail karakter'),
                       onTap: () {
                         Navigator.pop(sheet);
                         showCharacterDetailsSheet(
@@ -3082,9 +3076,9 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                   ListTile(
                     leading: const Icon(Icons.toll),
-                    title: const Text('Token breakdown'),
+                    title: const Text('Rincian token'),
                     subtitle: Text(
-                      'See where your context budget is going.',
+                      'Lihat ke mana anggaran konteksmu terpakai.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3095,9 +3089,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.download_outlined),
-                    title: const Text('Export chat'),
+                    title: const Text('Ekspor chat'),
                     subtitle: Text(
-                      'Save as SillyTavern JSONL or full-fidelity Pyre JSON.',
+                      'Simpan sebagai JSONL SillyTavern atau JSON Pyre fidelitas penuh.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 12),
                     ),
@@ -3110,15 +3104,15 @@ class _ChatScreenState extends State<ChatScreen> {
                   ListTile(
                     leading: Icon(Icons.delete_outline,
                         color: EmberColors.danger),
-                    title: Text('Delete chat',
+                    title: Text('Hapus chat',
                         style: TextStyle(color: EmberColors.danger)),
                     onTap: () async {
                       Navigator.pop(sheet);
                       final ok = await confirmDelete(
                         context,
-                        title: 'Delete chat?',
+                        title: 'Hapus chat?',
                         message:
-                            'This conversation and all its messages will be lost forever.',
+                            'Percakapan ini dan semua pesannya akan hilang selamanya.',
                       );
                       if (!ok || !mounted) return;
                       store.removeChat(chat.id);
@@ -3160,7 +3154,7 @@ class _ChatScreenState extends State<ChatScreen> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Export chat',
+                  'Ekspor chat',
                   style: TextStyle(
                       fontSize: 17, fontWeight: FontWeight.w600),
                 ),
@@ -3169,11 +3163,9 @@ class _ChatScreenState extends State<ChatScreen> {
             ListTile(
               leading: Icon(Icons.swap_horiz,
                   color: EmberColors.primary),
-              title: const Text('SillyTavern JSONL'),
+              title: const Text('JSONL SillyTavern'),
               subtitle: Text(
-                'Portable — opens in SillyTavern, chub.ai, and most '
-                'Tavern-compatible clients. Lossy on variants and '
-                'branches.',
+                'Portabel — terbuka di SillyTavern, chub.ai, dan sebagian besar klien yang kompatibel dengan Tavern. Varian dan cabang bisa hilang.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
@@ -3185,10 +3177,9 @@ class _ChatScreenState extends State<ChatScreen> {
             ListTile(
               leading: Icon(Icons.lock_outline,
                   color: EmberColors.primary),
-              title: const Text('Pyre JSON (full fidelity)'),
+              title: const Text('JSON Pyre (fidelitas penuh)'),
               subtitle: Text(
-                'Full backup — keeps every variant, branch, and '
-                "snapshot. Other clients won't recognise it.",
+                'Cadangan penuh — menyimpan setiap varian, cabang, dan snapshot. Klien lain tidak akan mengenalinya.',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
@@ -3235,7 +3226,7 @@ class _ChatScreenState extends State<ChatScreen> {
         downloadBytesToBrowser(
             Uint8List.fromList(utf8.encode(content)), filename, mime);
         messenger.showSnackBar(
-            SnackBar(content: Text('Exported — $filename')));
+            SnackBar(content: Text('Diekspor — $filename')));
         return;
       }
 
@@ -3274,7 +3265,7 @@ class _ChatScreenState extends State<ChatScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-          SnackBar(content: Text('Export failed: $e')));
+          SnackBar(content: Text('Ekspor gagal: $e')));
     }
   }
 
@@ -3311,7 +3302,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ListTile(
                 leading: Icon(Icons.play_arrow_rounded,
                     color: EmberColors.primary),
-                title: const Text('Continue (extend this message)'),
+                title: const Text('Lanjutkan (perpanjang pesan ini)'),
                 onTap: () {
                   Navigator.pop(sheet);
                   _continueLast();
@@ -3321,7 +3312,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ListTile(
                 leading: Icon(Icons.refresh,
                     color: EmberColors.primary),
-                title: const Text('Regenerate (new variant)'),
+                title: const Text('Buat ulang (varian baru)'),
                 onTap: () {
                   Navigator.pop(sheet);
                   _regenerateLast();
@@ -3335,7 +3326,7 @@ class _ChatScreenState extends State<ChatScreen> {
               ListTile(
                 leading: Icon(Icons.auto_fix_high_outlined,
                     color: EmberColors.primary),
-                title: const Text('Regenerate with a guide'),
+                title: const Text('Buat ulang dengan panduan'),
                 onTap: () {
                   Navigator.pop(sheet);
                   _regenerateWithGuide(chat, m);
@@ -3343,12 +3334,12 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ListTile(
               leading: const Icon(Icons.copy),
-              title: const Text('Copy text'),
+              title: const Text('Salin teks'),
               onTap: () async {
                 Navigator.pop(sheet);
                 await Clipboard.setData(ClipboardData(text: m.text));
                 messenger.showSnackBar(
-                  const SnackBar(content: Text('Copied.')),
+                  const SnackBar(content: Text('Tersalin.')),
                 );
               },
             ),
@@ -3359,7 +3350,7 @@ class _ChatScreenState extends State<ChatScreen> {
             // handles. Tap outside or hit the X to leave the mode.
             ListTile(
               leading: const Icon(Icons.text_fields_outlined),
-              title: const Text('Select text'),
+              title: const Text('Pilih teks'),
               onTap: () {
                 Navigator.pop(sheet);
                 _enterSelectMode(m);
@@ -3367,7 +3358,7 @@ class _ChatScreenState extends State<ChatScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit text'),
+              title: const Text('Ubah teks'),
               onTap: () {
                 Navigator.pop(sheet);
                 _editMessageText(chat, m);
@@ -3383,12 +3374,12 @@ class _ChatScreenState extends State<ChatScreen> {
                 leading: Icon(Icons.delete_outline,
                     color: EmberColors.danger),
                 title: Text(
-                  cascade ? 'Delete this and after' : 'Delete just this',
+                  cascade ? 'Hapus ini dan sesudahnya' : 'Hapus yang ini saja',
                   style: TextStyle(color: EmberColors.danger),
                 ),
                 subtitle: cascade
                     ? Text(
-                        'Chat Settings → Delete behavior is on "This and after".',
+                        'Pengaturan Chat → Perilaku hapus diatur ke "Ini dan sesudahnya".',
                         style: TextStyle(
                             color: EmberColors.textMid, fontSize: 11),
                       )
@@ -3408,12 +3399,10 @@ class _ChatScreenState extends State<ChatScreen> {
                     final ok = await confirmDelete(
                       context,
                       title: multiVariant
-                          ? 'Delete this version and its replies?'
-                          : 'Delete this and all messages after?',
+                          ? 'Hapus versi ini dan balasannya?'
+                          : 'Hapus ini dan semua pesan sesudahnya?',
                       message: multiVariant
-                          ? 'This message has alternate versions — only the '
-                              'current one and the replies under it are '
-                              'removed. The other versions are kept.'
+                          ? 'Pesan ini punya versi alternatif — hanya yang sekarang dan balasan di bawahnya yang dihapus. Versi lain dipertahankan.'
                           : 'You\'ll lose this message and every reply that '
                               'came after it.',
                     );
@@ -3468,7 +3457,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
       _finishWithError(
-          'No provider configured. Open "More → API Connections".');
+          'Belum ada penyedia yang diatur. Buka "Lainnya → Koneksi API".');
       return;
     }
     final turns = _buildTurns(store, chat);
@@ -3704,7 +3693,7 @@ class _ChatScreenState extends State<ChatScreen> {
       // here means no provider is configured at all.)
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('No provider configured. Open "More → API Connections".'),
+          content: Text('Belum ada penyedia yang diatur. Buka "Lainnya → Koneksi API".'),
         ),
       );
       return;
@@ -3826,7 +3815,7 @@ class _ChatScreenState extends State<ChatScreen> {
             messenger.showSnackBar(
               SnackBar(
                   content: Text(
-                      '${isGuided ? "Guide" : "Impersonate"} failed: $e')),
+                      '${isGuided ? "Panduan" : "Menyamar"} gagal: $e')),
             );
           }
         },
@@ -3853,8 +3842,7 @@ class _ChatScreenState extends State<ChatScreen> {
             messenger.showSnackBar(
               const SnackBar(
                 content: Text(
-                    'The model replied with only reasoning — nothing to '
-                    'insert. Try again, or lower its reasoning effort.'),
+                    'Model hanya membalas dengan penalaran — tidak ada yang bisa disisipkan. Coba lagi, atau turunkan tingkat penalarannya.'),
               ),
             );
           }
@@ -3887,7 +3875,7 @@ class _ChatScreenState extends State<ChatScreen> {
       messenger.showSnackBar(
         SnackBar(
             content:
-                Text('${isGuided ? "Guide" : "Impersonate"} failed: $e')),
+                Text('${isGuided ? "Panduan" : "Menyamar"} gagal: $e')),
       );
     }
   }
@@ -3927,7 +3915,7 @@ class _ChatScreenState extends State<ChatScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             onPressed: () {
@@ -3949,9 +3937,9 @@ class _ChatScreenState extends State<ChatScreen> {
   /// dismissible chip above the input bar; consumed (and cleared) by `_send`.
   Future<void> _armGuideForReply() async {
     final guide = await _promptGuideLine(
-      title: 'Guide the reply',
-      hint: 'How should the next reply go?',
-      confirmLabel: 'Arm guide',
+      title: 'Pandu balasan',
+      hint: 'Bagaimana balasan berikutnya sebaiknya berjalan?',
+      confirmLabel: 'Aktifkan panduan',
     );
     if (guide == null || !mounted) return;
     setState(() => _armedGuide = guide);
@@ -3962,9 +3950,9 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _regenerateWithGuide(Chat chat, Message m) async {
     if (_generating) return;
     final guide = await _promptGuideLine(
-      title: 'Regenerate with a guide',
-      hint: 'Steer this re-roll (e.g. "make her more reluctant")',
-      confirmLabel: 'Regenerate',
+      title: 'Buat ulang dengan panduan',
+      hint: 'Arahkan pengulangan ini (mis. "buat dia lebih enggan")',
+      confirmLabel: 'Buat ulang',
     );
     if (guide == null || !mounted) return;
     await _regenerateMessage(chat, m, guide: guide);
@@ -4001,7 +3989,7 @@ class _ChatScreenState extends State<ChatScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Guide my message',
+                  'Pandu pesanku',
                   style: TextStyle(
                     color: EmberColors.textHigh,
                     fontSize: 16,
@@ -4010,10 +3998,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Jot a rough outline and the model expands it into a full '
-                  'message in your voice — or leave it blank to have it draft '
-                  'one for you. It lands in the input box to review before you '
-                  'send.',
+                  'Tulis garis besar kasar dan model mengembangkannya jadi pesan utuh dengan suaramu — atau biarkan kosong agar ia menyusunnya untukmu. Hasilnya masuk ke kotak input untuk ditinjau sebelum kamu kirim.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
                 const SizedBox(height: 12),
@@ -4024,14 +4009,14 @@ class _ChatScreenState extends State<ChatScreen> {
                   maxLines: 6,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: const InputDecoration(
-                    labelText: 'Outline (optional)',
-                    hintText: 'e.g. refuse the offer, but leave the door open',
+                    labelText: 'Garis besar (opsional)',
+                    hintText: 'mis. tolak tawarannya, tapi tinggalkan pintu terbuka',
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  'Perspective',
+                  'Sudut pandang',
                   style: TextStyle(
                       color: EmberColors.textMid, fontSize: 12),
                 ),
@@ -4039,11 +4024,11 @@ class _ChatScreenState extends State<ChatScreen> {
                 SegmentedButton<GuidePerspective>(
                   segments: const [
                     ButtonSegment(
-                        value: GuidePerspective.first, label: Text('First')),
+                        value: GuidePerspective.first, label: Text('Pertama')),
                     ButtonSegment(
-                        value: GuidePerspective.second, label: Text('Second')),
+                        value: GuidePerspective.second, label: Text('Kedua')),
                     ButtonSegment(
-                        value: GuidePerspective.third, label: Text('Third')),
+                        value: GuidePerspective.third, label: Text('Ketiga')),
                   ],
                   selected: {perspective},
                   showSelectedIcon: false,
@@ -4070,7 +4055,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   children: [
                     TextButton(
                       onPressed: () => Navigator.pop(sheet),
-                      child: const Text('Cancel'),
+                      child: const Text('Batal'),
                     ),
                     const SizedBox(width: 8),
                     ElevatedButton(
@@ -4084,7 +4069,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                         );
                       },
-                      child: const Text('Write it'),
+                      child: const Text('Tulis'),
                     ),
                   ],
                 ),
@@ -4107,7 +4092,7 @@ class _ChatScreenState extends State<ChatScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text('Add $title'),
+        title: Text('Tambah $title'),
         content: TextField(
           controller: ctl,
           autofocus: true,
@@ -4119,7 +4104,7 @@ class _ChatScreenState extends State<ChatScreen> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel')),
+              child: const Text('Batal')),
           ElevatedButton(
             onPressed: () {
               final t = ctl.text.trim();
@@ -4132,7 +4117,7 @@ class _ChatScreenState extends State<ChatScreen> {
               );
               Navigator.pop(ctx);
             },
-            child: const Text('Add'),
+            child: const Text('Tambah'),
           ),
         ],
       ),
@@ -4180,7 +4165,7 @@ class _ChatScreenState extends State<ChatScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
           backgroundColor: EmberColors.bgPanel,
-          title: const Text('Fill-In-Your-Own'),
+          title: const Text('Isi Sendiri'),
           content: SizedBox(
             width: 460,
             child: Column(
@@ -4189,8 +4174,8 @@ class _ChatScreenState extends State<ChatScreen> {
               children: [
                 SegmentedButton<int>(
                   segments: const [
-                    ButtonSegment(value: 0, label: Text('Scenario')),
-                    ButtonSegment(value: 1, label: Text('Custom message')),
+                    ButtonSegment(value: 0, label: Text('Skenario')),
+                    ButtonSegment(value: 1, label: Text('Pesan kustom')),
                   ],
                   selected: {tab},
                   onSelectionChanged: (s) =>
@@ -4213,7 +4198,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 const SizedBox(height: 12),
                 if (tab == 0) ...[
                   Text(
-                    'The model writes a new opening message contextualised to your scenario. It becomes a new variant of the first message — swipe between greetings.',
+                    'Model menulis pesan pembuka baru yang disesuaikan dengan skenariomu. Ia menjadi varian baru dari pesan pertama — geser di antara salam.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -4225,12 +4210,12 @@ class _ChatScreenState extends State<ChatScreen> {
                     textCapitalization: TextCapitalization.sentences,
                     decoration: const InputDecoration(
                       hintText:
-                          'e.g. "Late evening, the tavern is closing. {{char}} is the last patron…"',
+                          'mis. "Larut malam, kedai hampir tutup. {{char}} adalah pengunjung terakhir…"',
                     ),
                   ),
                 ] else ...[
                   Text(
-                    'Your text becomes a new first-message variant. Use the arrows on the opening message to switch.',
+                    'Teksmu menjadi varian pesan pertama yang baru. Pakai panah di pesan pembuka untuk berpindah.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -4242,7 +4227,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     textCapitalization: TextCapitalization.sentences,
                     decoration: const InputDecoration(
                       hintText:
-                          'Type the opening exactly as the character would say it…',
+                          'Ketik pembukanya persis seperti yang akan diucapkan karakter…',
                     ),
                   ),
                 ],
@@ -4258,7 +4243,7 @@ class _ChatScreenState extends State<ChatScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: const Text('Batal'),
             ),
             ElevatedButton(
               onPressed: () {
@@ -4414,7 +4399,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         scenarioForOoc: filled,
                       );
                     },
-              child: const Text('Add as variant'),
+              child: const Text('Tambah sebagai varian'),
             ),
           ],
         ),
@@ -4737,7 +4722,7 @@ class _ChatScreenState extends State<ChatScreen> {
         if (beat != null) {
           store.touchChat(chat); // F1: story beat add syncs
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Added to script')),
+            const SnackBar(content: Text('Ditambahkan ke skrip')),
           );
         }
         return true;
@@ -4770,10 +4755,10 @@ class _ChatScreenState extends State<ChatScreen> {
         () async {
           final ok = await confirmDelete(
             context,
-            title: 'Clear all messages?',
+            title: 'Hapus semua pesan?',
             message:
-                'Every message in this chat will be erased. The chat itself stays.',
-            confirmLabel: 'Clear',
+                'Setiap pesan di chat ini akan dihapus. Chat-nya sendiri tetap ada.',
+            confirmLabel: 'Hapus',
           );
           if (!ok) return;
           for (final m in [...chat.messages]) {
@@ -4793,12 +4778,12 @@ class _ChatScreenState extends State<ChatScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Slash commands'),
+        title: const Text('Perintah slash'),
         content: const Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _SlashRow(cmd: '/direction <text>', desc: 'Add a future beat to the story roadmap (no bubble).'),
+            _SlashRow(cmd: '/direction <teks>', desc: 'Tambahkan alur masa depan ke peta jalan cerita (tanpa bubble).'),
             _SlashRow(cmd: '/ooc <text>', desc: 'Add an out-of-character aside.'),
             _SlashRow(cmd: '/scene <text>', desc: 'Insert a scene-change narration.'),
             _SlashRow(cmd: '/sys <text>', desc: 'System-role insert (one-off instruction).'),
@@ -4809,7 +4794,7 @@ class _ChatScreenState extends State<ChatScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close'),
+            child: const Text('Tutup'),
           ),
         ],
       ),
@@ -4875,7 +4860,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
       _finishWithError(
-          'No provider configured. Open "More → API Connections".');
+          'Belum ada penyedia yang diatur. Buka "Lainnya → Koneksi API".');
       return;
     }
     final turns = _buildTurns(store, chat, guide: guide);
@@ -4950,7 +4935,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (chat == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(child: Text('Chat not found')),
+        body: const Center(child: Text('Chat tidak ditemukan')),
       );
     }
     final character = _primaryCharacter(store, chat);
@@ -5111,7 +5096,7 @@ class _ChatScreenState extends State<ChatScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.more_vert),
-            tooltip: 'Chat actions',
+            tooltip: 'Aksi chat',
             onPressed: () => _showChatKebab(chat, character),
           ),
         ],
@@ -5180,7 +5165,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Padding(
                       padding: EdgeInsets.all(32),
                       child: Text(
-                        'Say something to start the conversation.',
+                        'Katakan sesuatu untuk memulai percakapan.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: EmberColors.textMid),
                       ),
@@ -5432,7 +5417,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                       size: 14,
                                       color: EmberColors.primary),
                                   const SizedBox(width: 6),
-                                  Text('Jump to bottom',
+                                  Text('Lompat ke bawah',
                                       style: TextStyle(
                                           color: EmberColors.primary,
                                           fontSize: 12,
@@ -6114,8 +6099,8 @@ class _MessageBubbleState extends State<_MessageBubble> {
                     )
                   : Text(
                       isUser
-                          ? 'Type your alternative reply…'
-                          : 'Type your note…',
+                          ? 'Ketik balasan alternatifmu…'
+                          : 'Ketik catatanmu…',
                       style: TextStyle(
                         color: EmberColors.textDim,
                         fontStyle: FontStyle.italic,
@@ -6156,7 +6141,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                               alignment: Alignment.centerRight,
                               child: TextButton.icon(
                                 icon: const Icon(Icons.close, size: 14),
-                                label: const Text('Done',
+                                label: const Text('Selesai',
                                     style: TextStyle(fontSize: 12)),
                                 style: TextButton.styleFrom(
                                   foregroundColor: EmberColors.primary,
@@ -6182,7 +6167,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 4),
                                 child: Text(
-                                  isOoc ? 'OOC' : 'Scene',
+                                  isOoc ? 'OOC' : 'Adegan',
                                   style: TextStyle(
                                     color: EmberColors.primary,
                                     fontSize: 10,
@@ -6598,8 +6583,8 @@ class _MessageBubbleState extends State<_MessageBubble> {
                               const SizedBox(width: 2),
                               Text(
                                 hidden
-                                    ? 'Show reasoning'
-                                    : 'Hide reasoning',
+                                    ? 'Tampilkan penalaran'
+                                    : 'Sembunyikan penalaran',
                                 style: TextStyle(
                                     color: EmberColors.textMid,
                                     fontSize: 10,
@@ -6821,7 +6806,7 @@ class _InlineMessageEditorState extends State<_InlineMessageEditor> {
                 minimumSize: const Size(0, 28),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              child: const Text('Cancel'),
+              child: const Text('Batal'),
             ),
             const SizedBox(width: 4),
             ElevatedButton(
@@ -6834,7 +6819,7 @@ class _InlineMessageEditorState extends State<_InlineMessageEditor> {
                 minimumSize: const Size(0, 28),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              child: const Text('Save'),
+              child: const Text('Simpan'),
             ),
           ],
         ),
@@ -7197,7 +7182,7 @@ class _InputBar extends StatelessWidget {
             PopupMenuButton<String>(
               icon: Icon(Icons.more_vert,
                   color: EmberColors.textMid),
-              tooltip: 'Guide / Impersonate / OOC / System',
+              tooltip: 'Panduan / Menyamar / OOC / Sistem',
               enabled: !generating,
               color: EmberColors.bgElevated,
               onSelected: (value) {
@@ -7217,7 +7202,7 @@ class _InputBar extends StatelessWidget {
                       Icon(Icons.explore_outlined,
                           size: 16, color: EmberColors.textMid),
                       SizedBox(width: 10),
-                      Text('Guide the reply'),
+                      Text('Pandu balasan'),
                     ]),
                   ),
                 // "Guide my message" — guided Impersonate (outline +
@@ -7230,7 +7215,7 @@ class _InputBar extends StatelessWidget {
                       Icon(Icons.edit_note_outlined,
                           size: 16, color: EmberColors.textMid),
                       SizedBox(width: 10),
-                      Text('Guide my message'),
+                      Text('Pandu pesanku'),
                     ]),
                   ),
                 PopupMenuItem<String>(
@@ -7239,7 +7224,7 @@ class _InputBar extends StatelessWidget {
                     Icon(Icons.person_outline,
                         size: 16, color: EmberColors.textMid),
                     SizedBox(width: 10),
-                    Text('Impersonate me'),
+                    Text('Menyamar sebagai aku'),
                   ]),
                 ),
                 PopupMenuItem<String>(
@@ -7248,7 +7233,7 @@ class _InputBar extends StatelessWidget {
                     Icon(Icons.chat_bubble_outline,
                         size: 16, color: EmberColors.textMid),
                     SizedBox(width: 10),
-                    Text('Add OOC'),
+                    Text('Tambah OOC'),
                   ]),
                 ),
                 // liveoaktripper: surface the `/sys` command as a button — a
@@ -7261,7 +7246,7 @@ class _InputBar extends StatelessWidget {
                       Icon(Icons.smart_toy_outlined,
                           size: 16, color: EmberColors.textMid),
                       SizedBox(width: 10),
-                      Text('Add system note'),
+                      Text('Tambah catatan sistem'),
                     ]),
                   ),
               ],
@@ -7302,7 +7287,7 @@ class _InputBar extends StatelessWidget {
                   // behaviour that users expect everywhere else.
                   textCapitalization: TextCapitalization.sentences,
                   decoration: const InputDecoration(
-                    hintText: 'Enter your message…',
+                    hintText: 'Ketik pesanmu…',
                     isDense: true,
                   ),
                   textInputAction: TextInputAction.newline,
@@ -7365,7 +7350,7 @@ class _ArmedGuideChip extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Guiding next reply: $guide',
+              'Memandu balasan berikutnya: $guide',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -7377,7 +7362,7 @@ class _ArmedGuideChip extends StatelessWidget {
           ),
           IconButton(
             onPressed: onCancel,
-            tooltip: 'Cancel guide',
+            tooltip: 'Batalkan panduan',
             visualDensity: VisualDensity.compact,
             iconSize: 16,
             icon: Icon(Icons.close, color: EmberColors.textMid),

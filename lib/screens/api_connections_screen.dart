@@ -67,11 +67,11 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
         kIsWeb && LanClient.instance.isPaired && _hub?.supported == true;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('API Connections'),
+        title: const Text('Koneksi API'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'Add provider',
+            tooltip: 'Tambah penyedia',
             onPressed: () => _editProvider(context, null),
           ),
         ],
@@ -85,11 +85,9 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
           // where a key comes from. Use the house empty-state with a real CTA.
           ? EmptyState(
               icon: Icons.cloud_outlined,
-              title: 'Connect an AI provider',
+              title: 'Hubungkan penyedia AI',
               subtitle:
-                  'Pyre needs an AI service to write replies — it brings no '
-                  'model of its own. Add one (OpenRouter has free models to '
-                  'start), then paste the API key from that service\'s site.',
+                  'Pyre butuh layanan AI untuk menulis balasan — ia tidak membawa model sendiri. Tambahkan satu (OpenRouter punya model gratis untuk memulai), lalu tempel kunci API dari situs layanan itu.',
               ctaLabel: 'Add a provider',
               onCta: () => _editProvider(context, null),
             )
@@ -101,8 +99,8 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                 const Padding(
                   padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
                   child: HowItWorksCard(
-                    title: 'How connections work',
-                    subtitle: 'BYOK — your key, your model, on your device.',
+                    title: 'Cara kerja koneksi',
+                    subtitle: 'BYOK — kuncimu, modelmu, di perangkatmu.',
                     sections: [
                       HowItWorksSection('What a provider is', [
                         HowItWorksBlock.paragraph(
@@ -142,9 +140,7 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                   Padding(
                     padding: EdgeInsets.fromLTRB(20, 12, 20, 4),
                     child: Text(
-                      'If a provider fails or refuses, Pyre offers to '
-                      'switch to the next one. Drag to set the order — '
-                      'the CHAT provider is always tried first.',
+                      'Jika penyedia gagal atau menolak, Pyre menawarkan beralih ke yang berikutnya. Seret untuk mengatur urutan — penyedia CHAT selalu dicoba lebih dulu.',
                       style: TextStyle(
                           color: EmberColors.textDim, fontSize: 12,
                           height: 1.4),
@@ -234,7 +230,7 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                                     fontSize: 12),
                               ),
                               Text(
-                                'model: ${p.model.isEmpty ? "(none)" : p.model}',
+                                'model: ${p.model.isEmpty ? "(kosong)" : p.model}',
                                 style: TextStyle(
                                     color: EmberColors.textMid,
                                     fontSize: 12),
@@ -261,7 +257,7 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                                         ? EmberColors.primary
                                         : EmberColors.textDim,
                                   ),
-                                  tooltip: 'Show in chat quick-swap',
+                                  tooltip: 'Tampilkan di pengganti cepat chat',
                                   onPressed: () =>
                                       store.toggleChatSwapProvider(p.id),
                                 );
@@ -285,22 +281,20 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                                       builder: (dctx) => AlertDialog(
                                         backgroundColor: EmberColors.bgPanel,
                                         title:
-                                            const Text('Delete provider?'),
+                                            const Text('Hapus penyedia?'),
                                         content: Text(
-                                          'Remove "${p.name}" and its saved '
-                                          'API key from this device? This '
-                                          'can\'t be undone.',
+                                          'Hapus "${p.name}" dan kunci API tersimpannya dari perangkat ini? Tindakan ini tidak bisa dibatalkan.',
                                         ),
                                         actions: [
                                           TextButton(
                                             onPressed: () =>
                                                 Navigator.pop(dctx, false),
-                                            child: const Text('Cancel'),
+                                            child: const Text('Batal'),
                                           ),
                                           TextButton(
                                             onPressed: () =>
                                                 Navigator.pop(dctx, true),
-                                            child: const Text('Delete',
+                                            child: const Text('Hapus',
                                                 style: TextStyle(
                                                     color: Colors.redAccent)),
                                           ),
@@ -314,13 +308,13 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
                                 },
                                 itemBuilder: (_) => const [
                                   PopupMenuItem(
-                                      value: 'edit', child: Text('Edit')),
+                                      value: 'edit', child: Text('Ubah')),
                                   PopupMenuItem(
                                       value: 'duplicate',
-                                      child: Text('Duplicate')),
+                                      child: Text('Gandakan')),
                                   PopupMenuItem(
                                       value: 'delete',
-                                      child: Text('Delete',
+                                      child: Text('Hapus',
                                           style: TextStyle(
                                               color: Colors.redAccent))),
                                 ],
@@ -361,8 +355,8 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
         const HowItWorksCard(
-          title: 'How connections work',
-          subtitle: 'Set once on the server — every device that connects uses it.',
+          title: 'Cara kerja koneksi',
+          subtitle: 'Diatur sekali di server — semua perangkat yang terhubung memakainya.',
           sections: [
             HowItWorksSection('Shared by the server', [
               HowItWorksBlock.paragraph(
@@ -424,11 +418,9 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: EmptyState(
               icon: Icons.cloud_outlined,
-              title: 'Connect an AI provider',
+              title: 'Hubungkan penyedia AI',
               subtitle:
-                  'This server has no AI yet. Add one (OpenRouter has free '
-                  'models to start) and paste its API key — it\'s saved on the '
-                  'server for every device that connects.',
+                  'Server ini belum punya AI. Tambahkan satu (OpenRouter punya model gratis untuk memulai) dan tempel kunci API-nya — disimpan di server untuk semua perangkat yang terhubung.',
               ctaLabel: 'Add a provider',
               onCta: () => _editProvider(context, null),
             ),
@@ -438,7 +430,7 @@ class _ApiConnectionsScreenState extends State<ApiConnectionsScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
             configured
-                ? 'Tap the connection (or +) to change the server\'s provider.'
+                ? 'Ketuk koneksi (atau +) untuk mengganti penyedia server.'
                 : '',
             style: TextStyle(color: EmberColors.textDim, fontSize: 12),
           ),
@@ -468,19 +460,18 @@ class _AdvancedFallbackTile extends StatelessWidget {
       data: Theme.of(context)
           .copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
-        title: const Text('Advanced',
+        title: const Text('Lanjutan',
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
         childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
         children: [
           ListTile(
             leading: Icon(Icons.alt_route, color: EmberColors.textMid),
-            title: const Text('Smart provider fallback',
+            title: const Text('Cadangan penyedia otomatis',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
             subtitle: Text(
               on
-                  ? 'On — if a provider fails or refuses, Pyre offers the '
-                      'next one.'
-                  : 'Off — a failed reply just surfaces the error.',
+                  ? 'Aktif — jika penyedia gagal atau menolak, Pyre menawarkan yang berikutnya.'
+                  : 'Nonaktif — balasan yang gagal hanya menampilkan error.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 12, height: 1.4),
             ),
@@ -499,13 +490,12 @@ class _AdvancedFallbackTile extends StatelessWidget {
           SwitchListTile(
             secondary:
                 Icon(Icons.play_circle_outline, color: EmberColors.textMid),
-            title: const Text('Background generation',
+            title: const Text('Generasi di latar belakang',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
             subtitle: Text(
               store.uiPrefs.backgroundGeneration
-                  ? 'On — replies keep generating if you switch apps '
-                      '(silent notification while active).'
-                  : 'Off — switching apps mid-reply may drop the connection.',
+                  ? 'Aktif — balasan tetap dibuat saat kamu berpindah aplikasi (notifikasi senyap selama aktif).'
+                  : 'Nonaktif — berpindah aplikasi saat balasan berjalan bisa memutus koneksi.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 12, height: 1.4),
             ),
@@ -546,7 +536,7 @@ class _CreatorProviderCard extends StatelessWidget {
                     color: Colors.amber, size: 16),
                 SizedBox(width: 8),
                 Text(
-                  'Per-feature provider overrides',
+                  'Penyedia khusus per fitur',
                   style: TextStyle(
                       fontWeight: FontWeight.w600, fontSize: 13),
                 ),
@@ -554,10 +544,7 @@ class _CreatorProviderCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'By default every call uses your active chat provider. Pin a '
-              'different one here for the Creator or for image analysis — '
-              'e.g. DeepSeek for chat and creator text, Qwen-VL only for '
-              'vision. Vision falls back to creator → chat.',
+              'Secara default setiap panggilan memakai penyedia chat aktifmu. Pasang yang berbeda di sini untuk Creator atau analisis gambar — misalnya DeepSeek untuk chat dan teks creator, Qwen-VL hanya untuk vision. Vision cadangannya: creator → chat.',
               style: TextStyle(
                   color: EmberColors.textMid, fontSize: 11, height: 1.4),
             ),
@@ -586,7 +573,7 @@ class _CreatorProviderCard extends StatelessWidget {
               items: [
                 const DropdownMenuItem<String?>(
                   value: null,
-                  child: Text('Same as chat provider'),
+                  child: Text('Sama dengan penyedia chat'),
                 ),
                 for (final p in store.providers)
                   DropdownMenuItem<String?>(
@@ -622,7 +609,7 @@ class _CreatorProviderCard extends StatelessWidget {
               items: [
                 const DropdownMenuItem<String?>(
                   value: null,
-                  child: Text('Same as creator provider'),
+                  child: Text('Sama dengan penyedia creator'),
                 ),
                 for (final p in store.providers)
                   DropdownMenuItem<String?>(
@@ -755,16 +742,14 @@ Future<void> _testConnection(
   final base = urlCtl.text.trim();
   if (base.isEmpty) {
     messenger.showSnackBar(
-        const SnackBar(content: Text('Fill in the base URL first.')));
+        const SnackBar(content: Text('Isi base URL lebih dulu.')));
     return;
   }
   // Security (audit round 16): never send the SAVED key to a CHANGED host.
   if (providerKeyStaleForChangedHost(
       existing: existing, currentUrl: base, currentKey: keyCtl.text)) {
     messenger.showSnackBar(const SnackBar(
-        content: Text('You changed the host — enter a different API key (or '
-            'clear it) before testing. Your saved key is never sent to a new '
-            'host.')));
+        content: Text('Kamu mengganti host — masukkan kunci API yang berbeda (atau kosongkan) sebelum menguji. Kunci tersimpanmu tidak pernah dikirim ke host baru.')));
     return;
   }
   // Mega-audit 2026-06-05 (H-7): SSRF gate. Refuse to probe a private /
@@ -774,8 +759,7 @@ Future<void> _testConnection(
   if (!isProviderHostAllowed(base,
       isLocalhostKind: kind == ProviderKind.localhost)) {
     messenger.showSnackBar(const SnackBar(
-        content: Text('That URL points at a private or internal address. '
-            'For a local server, set the type to Localhost.')));
+        content: Text('URL itu menunjuk ke alamat privat atau internal. Untuk server lokal, ubah jenisnya ke Localhost.')));
     return;
   }
   final url = buildChatUrl(base, 'models');
@@ -811,15 +795,14 @@ Future<void> _testConnection(
         ? ' — but no model is set yet, so pick one before chatting.'
         : '';
     messenger.showSnackBar(
-      SnackBar(content: Text('Connection OK ✓$modelNote')),
+      SnackBar(content: Text('Koneksi OK ✓$modelNote')),
     );
   } catch (e) {
     // A thrown exception here is a transport failure (DNS, socket, TLS,
     // timeout) — never an HTTP status — so the friendly cause is "couldn't
     // reach the server", not "bad key".
     messenger.showSnackBar(SnackBar(
-        content: Text('Couldn\'t reach the server — check the URL and your '
-            'connection. ($e)')));
+        content: Text('Tidak bisa menjangkau server — periksa URL dan koneksimu. ($e)')));
   }
 }
 
@@ -906,7 +889,7 @@ const List<_ProviderPreset> _providerPresets = [
 Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
   final store = context.read<AppStore>();
   final isNew = existing == null;
-  final nameCtl = TextEditingController(text: existing?.name ?? 'New provider');
+  final nameCtl = TextEditingController(text: existing?.name ?? 'Penyedia baru');
   final urlCtl = TextEditingController(text: existing?.baseUrl ?? '');
   final keyCtl = TextEditingController(text: existing?.apiKey ?? '');
   final modelCtl = TextEditingController(text: existing?.model ?? '');
@@ -938,7 +921,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text(isNew ? 'Add provider' : 'Edit provider'),
+        title: Text(isNew ? 'Tambah penyedia' : 'Ubah penyedia'),
         content: SizedBox(
           width: 380,
           child: SingleChildScrollView(
@@ -953,7 +936,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                   segments: const [
                     ButtonSegment(
                       value: ProviderKind.external_,
-                      label: Text('External'),
+                      label: Text('Eksternal'),
                     ),
                     ButtonSegment(
                       value: ProviderKind.proxy,
@@ -982,7 +965,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                   segments: const [
                     ButtonSegment(
                         value: ApiFormat.openai,
-                        label: Text('OpenAI-compatible')),
+                        label: Text('Kompatibel OpenAI')),
                     ButtonSegment(
                         value: ApiFormat.anthropic, label: Text('Anthropic')),
                   ],
@@ -1001,9 +984,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                 if (format == ApiFormat.anthropic) ...[
                   const SizedBox(height: 6),
                   Text(
-                    'Native Claude API — base URL https://api.anthropic.com, '
-                    'paste your Anthropic key (sk-ant-…). Heads-up: Claude '
-                    'refuses NSFW the same here as through any proxy.',
+                    'API Claude asli — base URL https://api.anthropic.com, tempel kunci Anthropic-mu (sk-ant-…). Catatan: Claude menolak NSFW di sini sama seperti lewat proxy mana pun.',
                     style: TextStyle(
                         color: EmberColors.textDim,
                         fontSize: 11,
@@ -1027,7 +1008,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                         SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Proxies are URLs shared in Discord servers or forums that relay requests to a model the host pays for. Paste the URL + the password they gave you.',
+                            'Proxy adalah URL yang dibagikan di server Discord atau forum yang meneruskan permintaan ke model yang dibayar oleh pemiliknya. Tempel URL + kata sandi yang mereka berikan.',
                             style: TextStyle(
                                 color: EmberColors.textMid,
                                 fontSize: 11,
@@ -1041,7 +1022,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                 const SizedBox(height: 12),
                 TextField(
                   controller: nameCtl,
-                  decoration: const InputDecoration(labelText: 'Name'),
+                  decoration: const InputDecoration(labelText: 'Nama'),
                 ),
                 const SizedBox(height: 12),
                 // Base URL with a dropdown of community-known providers.
@@ -1059,7 +1040,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                         ? Builder(
                             builder: (btnCtx) => IconButton(
                               icon: const Icon(Icons.arrow_drop_down),
-                              tooltip: 'Pick from common providers',
+                              tooltip: 'Pilih dari penyedia umum',
                               onPressed: () async {
                                 final box = btnCtx.findRenderObject()
                                     as RenderBox?;
@@ -1116,11 +1097,10 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: kind == ProviderKind.proxy
-                      ? 'Proxy password'
-                      : 'API key',
+                      ? 'Kata sandi proxy'
+                      : 'Kunci API',
                   helperText: kind == ProviderKind.localhost
-                      ? 'Optional — local servers (LM Studio, Ollama) usually '
-                          'ignore this. Leave blank.'
+                      ? 'Opsional — server lokal (LM Studio, Ollama) biasanya mengabaikannya. Biarkan kosong.'
                       : null,
                   helperMaxLines: 2,
                 ),
@@ -1141,7 +1121,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                   const SizedBox(width: 8),
                   OutlinedButton.icon(
                     icon: const Icon(Icons.search, size: 14),
-                    label: const Text('Browse'),
+                    label: const Text('Jelajahi'),
                     onPressed: () async {
                       // Build an in-flight provider so the picker can call
                       // /v1/models even before the row is saved.
@@ -1161,7 +1141,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                         ScaffoldMessenger.of(ctx).showSnackBar(
                           const SnackBar(
                               content:
-                                  Text('Fill in the base URL first.')),
+                                  Text('Isi base URL lebih dulu.')),
                         );
                         return;
                       }
@@ -1174,10 +1154,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                           currentUrl: temp.baseUrl,
                           currentKey: keyCtl.text)) {
                         ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(
-                            content: Text('You changed the host — enter a '
-                                'different API key (or clear it) before '
-                                'browsing. Your saved key is never sent to a '
-                                'new host.')));
+                            content: Text('Kamu mengganti host — masukkan kunci API yang berbeda (atau kosongkan) sebelum menjelajah. Kunci tersimpanmu tidak pernah dikirim ke host baru.')));
                         return;
                       }
                       final picked = await showModelPicker(ctx, temp);
@@ -1192,10 +1169,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    'Browse lists the models on your server. LM Studio / '
-                    'Ollama auto-load whichever one you pick — you don\'t '
-                    'have to load it there first. (Some servers ignore the '
-                    'name and just use the one already loaded.)',
+                    'Jelajahi menampilkan daftar model di servermu. LM Studio / Ollama memuat otomatis model yang kamu pilih — tidak perlu memuatnya di sana lebih dulu. (Sebagian server mengabaikan nama dan memakai model yang sudah termuat.)',
                     style: TextStyle(fontSize: 11, color: EmberColors.textMid),
                   ),
                 ),
@@ -1206,7 +1180,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                 shape: const Border(),
                 collapsedShape: const Border(),
                 title: Text(
-                  'Advanced',
+                  'Lanjutan',
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -1223,14 +1197,12 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(
-                        'Preload model on launch',
+                        'Muat model saat aplikasi dibuka',
                         style: TextStyle(
                             fontSize: 13, color: EmberColors.textHigh),
                       ),
                       subtitle: Text(
-                        'Fires a tiny request to load the model on app start '
-                        'and right after saving, so the first real message '
-                        'doesn\'t wait for a cold load. Local servers only.',
+                        'Mengirim permintaan kecil untuk memuat model saat aplikasi dimulai dan tepat setelah menyimpan, sehingga pesan pertama tidak menunggu pemuatan dingin. Hanya untuk server lokal.',
                         style: TextStyle(
                             fontSize: 11,
                             height: 1.4,
@@ -1247,16 +1219,14 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                     controller: ctxCtl,
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
-                      labelText: 'Context window (tokens) — optional',
-                      hintText: 'auto-detected; e.g. 128000',
+                      labelText: 'Jendela konteks (token) — opsional',
+                      hintText: 'terdeteksi otomatis; mis. 128000',
                     ),
                   ),
                   Padding(
                     padding: EdgeInsets.only(top: 4, bottom: 14),
                     child: Text(
-                      'Leave empty to auto-detect from the provider. Set a '
-                      'value only if the usage bar shows "unknown" — it '
-                      'overrides auto-detection.',
+                      'Kosongkan agar terdeteksi otomatis dari penyedia. Isi hanya bila bar pemakaian menampilkan "unknown" — nilai ini menimpa deteksi otomatis.',
                       style: TextStyle(
                           color: EmberColors.textDim,
                           fontSize: 11,
@@ -1268,7 +1238,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                     child: Padding(
                       padding: EdgeInsets.only(bottom: 6),
                       child: Text(
-                        'Extra request body parameters (JSON)',
+                        'Parameter body permintaan tambahan (JSON)',
                         style: TextStyle(
                           fontSize: 12,
                           color: EmberColors.textMid,
@@ -1304,9 +1274,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      'Spread into every chat request to this provider. '
-                      'Use it to pass provider-specific knobs Pyre doesn\'t '
-                      'model directly — most commonly to disable reasoning:',
+                      'Diteruskan ke setiap permintaan chat ke penyedia ini. Pakai untuk mengirim pengaturan khusus penyedia yang tidak dimodelkan Pyre secara langsung — paling sering untuk mematikan penalaran:',
                       style: TextStyle(
                           color: EmberColors.textDim,
                           fontSize: 11,
@@ -1318,22 +1286,20 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                     body: '{"reasoning": {"effort": "none"}}',
                   ),
                   const _ParamHint(
-                    label: 'OpenAI o-series / Grok 4',
+                    label: 'OpenAI seri-o / Grok 4',
                     body: '{"reasoning_effort": "low"}',
                   ),
                   const _ParamHint(
-                    label: 'DeepSeek R1 (some gateways)',
+                    label: 'DeepSeek R1 (beberapa gateway)',
                     body: '{"include_reasoning": false}',
                   ),
                   const _ParamHint(
-                    label: 'HF Qwen-coder + others',
+                    label: 'HF Qwen-coder + lainnya',
                     body: '{"enable_thinking": false}',
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Pyre-managed fields (model, messages, stream, '
-                    'temperature, top_p, max_tokens, penalties) take '
-                    'precedence — anything else here is forwarded as-is.',
+                    'Kolom yang dikelola Pyre (model, messages, stream, temperature, top_p, max_tokens, penalti) diutamakan — selain itu diteruskan apa adanya.',
                     style: TextStyle(
                         color: EmberColors.textDim,
                         fontSize: 10,
@@ -1349,7 +1315,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                     child: Padding(
                       padding: EdgeInsets.only(bottom: 6),
                       child: Text(
-                        'Prompt post-processing',
+                        'Pasca-pemrosesan prompt',
                         style: TextStyle(
                           fontSize: 12,
                           color: EmberColors.textMid,
@@ -1369,23 +1335,23 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                     items: const [
                       DropdownMenuItem(
                         value: PromptPostProcessing.none,
-                        child: Text('None (default)'),
+                        child: Text('Tidak ada (default)'),
                       ),
                       DropdownMenuItem(
                         value: PromptPostProcessing.mergeConsecutive,
-                        child: Text('Merge consecutive'),
+                        child: Text('Gabungkan berurutan'),
                       ),
                       DropdownMenuItem(
                         value: PromptPostProcessing.semiStrict,
-                        child: Text('Semi-strict'),
+                        child: Text('Semi-ketat'),
                       ),
                       DropdownMenuItem(
                         value: PromptPostProcessing.strict,
-                        child: Text('Strict'),
+                        child: Text('Ketat'),
                       ),
                       DropdownMenuItem(
                         value: PromptPostProcessing.singleUser,
-                        child: Text('Single user message'),
+                        child: Text('Satu pesan pengguna'),
                       ),
                     ],
                     onChanged: (v) {
@@ -1396,10 +1362,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Reshapes the message list to match strict model '
-                    'requirements. Try Strict or Single user message if a '
-                    'model (DeepSeek, GLM, Mistral…) ignores instructions. '
-                    'Default None = standard OpenAI format.',
+                    'Membentuk ulang daftar pesan agar sesuai syarat ketat model. Coba Ketat atau Satu pesan pengguna jika sebuah model (DeepSeek, GLM, Mistral…) mengabaikan instruksi. Default Tidak ada = format OpenAI standar.',
                     style: TextStyle(
                         color: EmberColors.textDim,
                         fontSize: 11,
@@ -1420,11 +1383,11 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
           TextButton(
             onPressed: () => _testConnection(ctx, nameCtl, urlCtl, keyCtl,
                 modelCtl, kind, format, existing),
-            child: const Text('Test'),
+            child: const Text('Uji'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             onPressed: () {
@@ -1462,9 +1425,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
                   currentUrl: urlCtl.text,
                   currentKey: keyCtl.text)) {
                 ScaffoldMessenger.of(ctx).showSnackBar(const SnackBar(
-                    content: Text('You changed the host — enter a different API '
-                        'key for the new host (or clear it). Your saved key is '
-                        'never sent to a different host.')));
+                    content: Text('Kamu mengganti host — masukkan kunci API untuk host baru (atau kosongkan). Kunci tersimpanmu tidak pernah dikirim ke host berbeda.')));
                 return;
               }
               // Wave CY.18.120: hold the persisted provider so we can fire
@@ -1545,7 +1506,7 @@ Future<void> _editProvider(BuildContext context, ApiProvider? existing) async {
               }
               Navigator.pop(ctx);
             },
-            child: Text(isNew ? 'Add' : 'Save'),
+            child: Text(isNew ? 'Tambah' : 'Simpan'),
           ),
         ],
       ),
@@ -1605,14 +1566,14 @@ class _ParamHint extends StatelessWidget {
             iconSize: 16,
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-            tooltip: 'Copy',
+            tooltip: 'Salin',
             icon: Icon(Icons.copy, color: EmberColors.textMid),
             onPressed: () async {
               try {
                 await Clipboard.setData(ClipboardData(text: body));
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Copied.')),
+                    const SnackBar(content: Text('Tersalin.')),
                   );
                 }
               } catch (_) {
@@ -1620,7 +1581,7 @@ class _ParamHint extends StatelessWidget {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                         content: Text(
-                            'Copy unavailable here — select the text and copy manually.')),
+                            'Salin tidak tersedia di sini — sorot teks lalu salin manual.')),
                   );
                 }
               }
@@ -1650,7 +1611,7 @@ class _PostProcessingHelp extends StatelessWidget {
           children: [
             Icon(Icons.help_outline, size: 15, color: EmberColors.primary),
             SizedBox(width: 6),
-            Text('What do these modes do?',
+            Text('Apa fungsi mode-mode ini?',
                 style: TextStyle(fontSize: 12, color: EmberColors.textMid)),
           ],
         ),

@@ -88,7 +88,7 @@ class _GalleryEditorSectionState extends State<GalleryEditorSection> {
         Padding(
           padding: const EdgeInsets.fromLTRB(0, 16, 0, 4),
           child: Text(
-            'GALLERY',
+            'GALERI',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -100,7 +100,7 @@ class _GalleryEditorSectionState extends State<GalleryEditorSection> {
         Padding(
           padding: EdgeInsets.only(bottom: 8),
           child: Text(
-            'Extra images beyond the avatar. Tap a thumbnail for options.',
+            'Gambar tambahan di luar avatar. Ketuk thumbnail untuk opsi.',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -112,7 +112,7 @@ class _GalleryEditorSectionState extends State<GalleryEditorSection> {
           Padding(
             padding: EdgeInsets.only(bottom: 8),
             child: Text(
-              'No gallery images yet.',
+              'Belum ada gambar galeri.',
               style: TextStyle(color: EmberColors.textDim, fontSize: 13),
             ),
           )
@@ -136,7 +136,7 @@ class _GalleryEditorSectionState extends State<GalleryEditorSection> {
           Padding(
             padding: EdgeInsets.only(top: 4),
             child: Text(
-              'Add gallery images on desktop or mobile.',
+              'Tambah gambar galeri di desktop atau seluler.',
               style: TextStyle(color: EmberColors.textDim, fontSize: 12),
             ),
           )
@@ -151,7 +151,7 @@ class _GalleryEditorSectionState extends State<GalleryEditorSection> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.add_photo_alternate_outlined, size: 18),
-              label: const Text('Add image'),
+              label: const Text('Tambah gambar'),
               onPressed: _adding ? null : _addImage,
             ),
           ),
@@ -200,7 +200,7 @@ class _GalleryThumb extends StatelessWidget {
               ListTile(
                 leading: Icon(Icons.account_circle_outlined,
                     color: EmberColors.textMid),
-                title: const Text('Use as avatar'),
+                title: const Text('Pakai sebagai avatar'),
                 onTap: () {
                   Navigator.pop(sheet);
                   onUseAsAvatar!();
@@ -209,7 +209,7 @@ class _GalleryThumb extends StatelessWidget {
             ListTile(
               leading:
                   Icon(Icons.delete_outline, color: EmberColors.danger),
-              title: const Text('Remove from gallery'),
+              title: const Text('Hapus dari galeri'),
               onTap: () {
                 Navigator.pop(sheet);
                 onRemove();

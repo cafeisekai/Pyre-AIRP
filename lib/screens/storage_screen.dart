@@ -52,7 +52,7 @@ class _StorageScreenState extends State<StorageScreen> {
     final secureKeyErrors = List<String>.from(SecureKeys.lastErrors);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Storage')),
+      appBar: AppBar(title: const Text('Penyimpanan')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -86,10 +86,10 @@ class _StorageScreenState extends State<StorageScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Local data',
+                  const Text('Data lokal',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  Text('$used used (main + rotated backups)',
+                  Text('$used terpakai (utama + cadangan bergilir)',
                       style:
                           TextStyle(color: EmberColors.textMid)),
                 ],
@@ -99,32 +99,32 @@ class _StorageScreenState extends State<StorageScreen> {
           const SizedBox(height: 8),
           _StatTile(
             icon: Icons.person_outline,
-            label: 'Characters',
+            label: 'Karakter',
             value: store.characters.length.toString(),
           ),
           _StatTile(
             icon: Icons.face_outlined,
-            label: 'Personas',
+            label: 'Persona',
             value: store.personas.length.toString(),
           ),
           _StatTile(
             icon: Icons.chat_bubble_outline,
-            label: 'Chats',
+            label: 'Chat',
             value: store.chats.length.toString(),
           ),
           _StatTile(
             icon: Icons.menu_book_outlined,
-            label: 'Lorebooks',
+            label: 'Lorebook',
             value: store.lorebooks.length.toString(),
           ),
           _StatTile(
             icon: Icons.layers_outlined,
-            label: 'Presets (visible)',
+            label: 'Preset (terlihat)',
             value: store.visiblePresets.length.toString(),
           ),
           _StatTile(
             icon: Icons.api,
-            label: 'Providers',
+            label: 'Penyedia',
             value: store.providers.length.toString(),
           ),
           const SizedBox(height: 16),
@@ -138,7 +138,7 @@ class _StorageScreenState extends State<StorageScreen> {
             icon: Icon(Icons.save_outlined,
                 color: EmberColors.primary),
             label: Text(
-              'Save snapshot now',
+              'Simpan snapshot sekarang',
               style: TextStyle(color: EmberColors.primary),
             ),
             style: OutlinedButton.styleFrom(
@@ -159,13 +159,11 @@ class _StorageScreenState extends State<StorageScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Diagnostics',
+                  const Text('Diagnostik',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text(
-                    'Crashes and uncaught exceptions are logged to a '
-                    'file on this device only. Nothing leaves your '
-                    'phone unless you tap one of the buttons below.',
+                    'Crash dan exception yang tak tertangkap dicatat ke file di perangkat ini saja. Tidak ada yang keluar dari ponselmu kecuali kamu mengetuk salah satu tombol di bawah.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -181,7 +179,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         icon: Icon(Icons.copy_outlined,
                             color: EmberColors.primary, size: 18),
                         label: Text(
-                          'Copy error log',
+                          'Salin log error',
                           style:
                               TextStyle(color: EmberColors.primary),
                         ),
@@ -195,7 +193,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         icon: Icon(Icons.ios_share,
                             color: EmberColors.primary, size: 18),
                         label: Text(
-                          'Share error log',
+                          'Bagikan log error',
                           style:
                               TextStyle(color: EmberColors.primary),
                         ),
@@ -209,7 +207,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         icon: Icon(Icons.delete_sweep_outlined,
                             color: EmberColors.textMid, size: 18),
                         label: Text(
-                          'Clear log',
+                          'Hapus log',
                           style: TextStyle(color: EmberColors.textMid),
                         ),
                         style: OutlinedButton.styleFrom(
@@ -249,17 +247,12 @@ class _StorageScreenState extends State<StorageScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Clear library',
+                    'Kosongkan pustaka',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Removes every character, chat, persona, preset, lorebook '
-                    'and API connection stored on this device. '
-                    'Your settings (temperature, chat behaviour, etc.) are kept. '
-                    'There is no undo.\n\n'
-                    'For a full factory reset that also wipes settings, '
-                    'use Backup & Restore → Advanced → Reset to factory settings.',
+                    'Menghapus setiap karakter, chat, persona, preset, lorebook, dan koneksi API yang tersimpan di perangkat ini. Pengaturanmu (suhu, perilaku chat, dll.) dipertahankan. Tidak bisa dibatalkan.\n\nUntuk atur ulang pabrik penuh yang juga menghapus pengaturan, pakai Cadangan & Pulihkan → Lanjutan → Atur ulang ke pengaturan pabrik.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -271,7 +264,7 @@ class _StorageScreenState extends State<StorageScreen> {
                     icon: Icon(Icons.delete_outline,
                         color: EmberColors.danger),
                     label: Text(
-                      'Clear library',
+                      'Kosongkan pustaka',
                       style: TextStyle(color: EmberColors.danger),
                     ),
                     style: OutlinedButton.styleFrom(
@@ -304,7 +297,7 @@ class _StorageScreenState extends State<StorageScreen> {
     messenger.showSnackBar(
       const SnackBar(
         content: Text(
-            'Snapshot saved. Previous state rotated into bak.0.'),
+            'Snapshot disimpan. Keadaan sebelumnya dirotasi ke bak.0.'),
         duration: Duration(seconds: 2),
       ),
     );
@@ -322,8 +315,8 @@ class _StorageScreenState extends State<StorageScreen> {
       SnackBar(
         content: Text(
           bytes == 0
-              ? 'Error log is empty — no crashes recorded.'
-              : 'Copied $bytes B of error log to clipboard.',
+              ? 'Log error kosong — tidak ada crash tercatat.'
+              : '$bytes B log error disalin ke papan klip.',
         ),
         duration: const Duration(seconds: 3),
       ),
@@ -346,7 +339,7 @@ class _StorageScreenState extends State<StorageScreen> {
         messenger.showSnackBar(
           const SnackBar(
             content:
-                Text('Error log is empty — no crashes recorded.'),
+                Text('Log error kosong — tidak ada crash tercatat.'),
           ),
         );
         return;
@@ -358,7 +351,7 @@ class _StorageScreenState extends State<StorageScreen> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not share log: $e')),
+        SnackBar(content: Text('Tidak bisa membagikan log: $e')),
       );
     }
   }
@@ -372,7 +365,7 @@ class _StorageScreenState extends State<StorageScreen> {
     await ErrorLog.clear();
     if (!mounted) return;
     messenger.showSnackBar(
-      const SnackBar(content: Text('Error log cleared.')),
+      const SnackBar(content: Text('Log error dihapus.')),
     );
   }
 
@@ -386,25 +379,21 @@ class _StorageScreenState extends State<StorageScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Clear library?'),
+        title: const Text('Kosongkan pustaka?'),
         content: const Text(
-          'This permanently deletes all characters, chats, personas, presets, '
-          'lorebooks and API connections. Your settings are kept. '
-          'There is no undo.\n\n'
-          'To also wipe settings, use Backup & Restore → Advanced → '
-          'Reset to factory settings.',
+          'Ini menghapus permanen semua karakter, chat, persona, preset, lorebook, dan koneksi API. Pengaturanmu dipertahankan. Tidak bisa dibatalkan.\n\nUntuk menghapus pengaturan juga, pakai Cadangan & Pulihkan → Lanjutan → Atur ulang ke pengaturan pabrik.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: EmberColors.danger,
             ),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Clear'),
+            child: const Text('Hapus'),
           ),
         ],
       ),
@@ -428,7 +417,7 @@ class _StorageScreenState extends State<StorageScreen> {
     if (!mounted) return;
     _refresh();
     messenger.showSnackBar(
-      const SnackBar(content: Text('Library cleared.')),
+      const SnackBar(content: Text('Pustaka dikosongkan.')),
     );
   }
 }
@@ -462,8 +451,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
         messenger.showSnackBar(
           const SnackBar(
             content: Text(
-                'No LLM diagnostics logged yet — turn the switch on, then '
-                'reproduce the issue.'),
+                'Belum ada diagnostik LLM tercatat — nyalakan sakelarnya, lalu ulangi masalahnya.'),
           ),
         );
         return;
@@ -475,7 +463,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not export diagnostics: $e')),
+        SnackBar(content: Text('Tidak bisa mengekspor diagnostik: $e')),
       );
     }
   }
@@ -487,8 +475,8 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(bytes == 0
-            ? 'No LLM diagnostics logged yet.'
-            : 'Copied $bytes B of LLM diagnostics to clipboard.'),
+            ? 'Belum ada diagnostik LLM tercatat.'
+            : '$bytes B diagnostik LLM disalin ke papan klip.'),
         duration: const Duration(seconds: 3),
       ),
     );
@@ -499,7 +487,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
     await LlmDebugLog.instance.clear();
     if (!mounted) return;
     messenger.showSnackBar(
-      const SnackBar(content: Text('LLM diagnostics log cleared.')),
+      const SnackBar(content: Text('Log diagnostik LLM dihapus.')),
     );
   }
 
@@ -515,8 +503,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                 style: TextStyle(fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
             Text(
-              'Stored locally on this device; contains your chat text; '
-              'never your API key. For debugging.',
+              'Disimpan lokal di perangkat ini; berisi teks chatmu; tidak pernah kunci API-mu. Untuk debugging.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -528,10 +515,9 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
               contentPadding: EdgeInsets.zero,
               dense: true,
               activeThumbColor: EmberColors.primary,
-              title: const Text('Log raw LLM calls (debug)'),
+              title: const Text('Catat panggilan LLM mentah (debug)'),
               subtitle: const Text(
-                'Records every request + response, tagged per feature, '
-                'to a JSONL file you can export.',
+                'Mencatat setiap permintaan + respons, diberi tag per fitur, ke file JSONL yang bisa kamu ekspor.',
                 style: TextStyle(fontSize: 12),
               ),
               value: _enabled,
@@ -544,7 +530,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
               children: [
                 FilledButton.icon(
                   icon: const Icon(Icons.visibility_outlined, size: 18),
-                  label: const Text('View log'),
+                  label: const Text('Lihat log'),
                   style: FilledButton.styleFrom(
                     backgroundColor: EmberColors.primary,
                     foregroundColor: Colors.white,
@@ -559,7 +545,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   icon: Icon(Icons.ios_share,
                       color: EmberColors.primary, size: 18),
                   label: Text(
-                    'Export logs',
+                    'Ekspor log',
                     style: TextStyle(color: EmberColors.primary),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -571,7 +557,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   icon: Icon(Icons.copy_outlined,
                       color: EmberColors.primary, size: 18),
                   label: Text(
-                    'Copy logs',
+                    'Salin log',
                     style: TextStyle(color: EmberColors.primary),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -583,7 +569,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   icon: Icon(Icons.delete_sweep_outlined,
                       color: EmberColors.textMid, size: 18),
                   label: Text(
-                    'Clear logs',
+                    'Hapus log',
                     style: TextStyle(color: EmberColors.textMid),
                   ),
                   style: OutlinedButton.styleFrom(
@@ -664,7 +650,7 @@ class _LoadStatusBanner extends StatelessWidget {
           if (errors.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              'Per-collection issues:',
+              'Masalah per koleksi:',
               style: TextStyle(
                 color: EmberColors.textHigh,
                 fontSize: 12,
@@ -762,7 +748,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'API key storage errors',
+                  'Error penyimpanan kunci API',
                   style: TextStyle(
                     color: color,
                     fontWeight: FontWeight.w700,
@@ -779,7 +765,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 child: Text(
-                  'Dismiss',
+                  'Tutup',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -790,9 +776,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'One or more API keys failed to read/write from OS-secure '
-            'storage. If a provider is missing its key, re-paste it '
-            'in API Connections.',
+            'Satu atau lebih kunci API gagal dibaca/ditulis dari penyimpanan aman OS. Jika sebuah penyedia kehilangan kuncinya, tempel ulang di Koneksi API.',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -801,7 +785,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Recent failures:',
+            'Kegagalan terbaru:',
             style: TextStyle(
               color: EmberColors.textHigh,
               fontSize: 12,
@@ -825,7 +809,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 6, top: 4),
               child: Text(
-                '…and ${errors.length - 8} more',
+                '…dan ${errors.length - 8} lainnya',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11.5,

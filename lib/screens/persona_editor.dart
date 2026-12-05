@@ -47,7 +47,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
   void initState() {
     super.initState();
     final p = widget.existing;
-    _name = TextEditingController(text: p?.name ?? 'You');
+    _name = TextEditingController(text: p?.name ?? 'Kamu');
     _tagline = TextEditingController(text: p?.tagline ?? '');
     _desc = TextEditingController(text: p?.description ?? '');
     _dialogue =
@@ -185,7 +185,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
             ),
             const SizedBox(height: 8),
             Text(
-              widget.existing == null ? 'New persona' : 'Edit persona',
+              widget.existing == null ? 'Persona baru' : 'Ubah persona',
               style: const TextStyle(
                   fontSize: 17, fontWeight: FontWeight.w600),
             ),
@@ -203,12 +203,12 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
                 const SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: _changeAvatar,
-                  child: const Text('Change avatar'),
+                  child: const Text('Ganti avatar'),
                 ),
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: hasAvatar ? _recrop : null,
-                  child: const Text('Recrop'),
+                  child: const Text('Pangkas ulang'),
                 ),
               ],
             ),
@@ -216,7 +216,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
             TextField(
               controller: _name,
               decoration: InputDecoration(
-                labelText: 'Name',
+                labelText: 'Nama',
                 errorText: _nameError,
               ),
               onChanged: (_) => setState(() {
@@ -231,7 +231,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               controller: _tagline,
               decoration: const InputDecoration(
                 labelText: 'Tagline',
-                hintText: 'A short tagline shown in lists (one line)',
+                hintText: 'Tagline singkat yang tampil di daftar (satu baris)',
               ),
             ),
             const SizedBox(height: 12),
@@ -240,9 +240,9 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               maxLines: 10,
               minLines: 4,
               decoration: const InputDecoration(
-                labelText: 'Description',
+                labelText: 'Deskripsi',
                 hintText:
-                    'How the user appears in chats. Personality, looks, anything the model should know.',
+                    'Bagaimana pengguna tampil di chat. Kepribadian, penampilan, apa pun yang perlu diketahui model.',
               ),
             ),
             const SizedBox(height: 12),
@@ -255,9 +255,9 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               maxLines: 12,
               minLines: 4,
               decoration: const InputDecoration(
-                labelText: 'Dialogue examples',
+                labelText: 'Contoh dialog',
                 hintText:
-                    'Optional. First-person dialogue / action samples in the user\'s voice. `<START>` separator between exchanges, same shape as a chara_card_v2 mes_example.',
+                    'Opsional. Contoh dialog / aksi orang pertama dengan suara pengguna. Pemisah `<START>` antar pertukaran, bentuknya sama dengan mes_example chara_card_v2.',
               ),
             ),
             const SizedBox(height: 16),
@@ -291,7 +291,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
             ),
             const SizedBox(height: 8),
             CheckboxListTile(
-              title: const Text('Set as default persona'),
+              title: const Text('Jadikan persona default'),
               value: _isDefault,
               activeColor: EmberColors.primary,
               contentPadding: EdgeInsets.zero,
@@ -304,12 +304,12 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               children: [
                 TextButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
+                  child: const Text('Batal'),
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
                   onPressed: _save,
-                  child: const Text('Save'),
+                  child: const Text('Simpan'),
                 ),
               ],
             ),

@@ -381,8 +381,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
-                  "Couldn't download the lorebook — try again, or make "
-                  "sure you're signed in to BotBooru.",
+                  "Tidak bisa mengunduh lorebook — coba lagi, atau pastikan kamu sudah masuk ke BotBooru.",
                 ),
               ),
             );
@@ -400,8 +399,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
-                  "Couldn't download the card — try again, or make sure "
-                  "you're signed in to BotBooru.",
+                  "Tidak bisa mengunduh kartu — coba lagi, atau pastikan kamu sudah masuk ke BotBooru.",
                 ),
               ),
             );
@@ -415,7 +413,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               if (!mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text("Couldn't read the downloaded card."),
+                  content: Text("Tidak bisa membaca kartu yang diunduh."),
                 ),
               );
               return;
@@ -590,7 +588,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         uris.add(Uri.file(path).toString());
       } catch (e) {
         messenger.showSnackBar(
-          SnackBar(content: Text('Could not export ${c.name}: $e')),
+          SnackBar(content: Text('Tidak bisa mengekspor ${c.name}: $e')),
         );
       }
     }
@@ -699,7 +697,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           messenger.showSnackBar(
             SnackBar(
               content: Text(
-                'Skipped ${c.name} — no avatar (a card needs an image).',
+                '${c.name} dilewati — tanpa avatar (kartu butuh gambar).',
               ),
             ),
           );
@@ -714,7 +712,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         out.add(PyreUploadFile('$base.card.png', base64Encode(pngBytes)));
       } catch (e) {
         messenger.showSnackBar(
-          SnackBar(content: Text('Could not export ${c.name}: $e')),
+          SnackBar(content: Text('Tidak bisa mengekspor ${c.name}: $e')),
         );
       }
     }
@@ -987,8 +985,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       messenger.showSnackBar(
         const SnackBar(
           content: Text(
-            'Open the lorebook in Discover and tap "Download JSON" to '
-            'import it.',
+            'Buka lorebook di Jelajah dan ketuk "Download JSON" untuk mengimpornya.',
           ),
         ),
       );
@@ -1044,7 +1041,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Import failed: $e')),
+        SnackBar(content: Text('Impor gagal: $e')),
       );
     } finally {
       if (mounted) {
@@ -1093,7 +1090,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Import failed: $e')),
+        SnackBar(content: Text('Impor gagal: $e')),
       );
     } finally {
       if (mounted) {
@@ -1114,18 +1111,18 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Already imported?'),
+        title: const Text('Sudah diimpor?'),
         content: Text(
-          "You already imported '$existingName' — import again anyway?",
+          "Kamu sudah mengimpor '$existingName' — impor lagi?",
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Import anyway'),
+            child: const Text('Tetap impor'),
           ),
         ],
       ),
@@ -1173,7 +1170,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     );
     if (!choice.import) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Import cancelled.')),
+        const SnackBar(content: Text('Impor dibatalkan.')),
       );
       return;
     }
@@ -1187,7 +1184,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       final proceed = await _confirmDuplicateImport(duplicate.name);
       if (!proceed) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Import cancelled.')),
+          const SnackBar(content: Text('Impor dibatalkan.')),
         );
         return;
       }
@@ -1259,7 +1256,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
       if (book == null) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Not a valid lorebook')),
+          const SnackBar(content: Text('Bukan lorebook yang valid')),
         );
         return;
       }
@@ -1271,7 +1268,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
       if (!ok) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Import cancelled.')),
+          const SnackBar(content: Text('Impor dibatalkan.')),
         );
         return;
       }
@@ -1279,14 +1276,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            "Imported '${book.name}' — ${book.entries.length} "
-            '${book.entries.length == 1 ? "entry" : "entries"}',
+            "'${book.name}' diimpor — ${book.entries.length} entri",
           ),
         ),
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Import failed: $e')),
+        SnackBar(content: Text('Impor gagal: $e')),
       );
     } finally {
       if (mounted) {
@@ -1343,12 +1339,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         appBar: inWindowsWebview
             ? null
             : AppBar(
-                title: const Text('Discover'),
+                title: const Text('Jelajah'),
                 actions: [
                   if (inMobileWebview) ...[
                     IconButton(
                       icon: const Icon(Icons.arrow_back_ios_new),
-                      tooltip: 'Back',
+                      tooltip: 'Kembali',
                       onPressed: () async {
                         if (await _controller!.canGoBack()) {
                           await _controller!.goBack();
@@ -1357,12 +1353,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     ),
                     IconButton(
                       icon: const Icon(Icons.refresh),
-                      tooltip: 'Refresh',
+                      tooltip: 'Muat ulang',
                       onPressed: () => _controller!.reload(),
                     ),
                     IconButton(
                       icon: const Icon(Icons.more_vert),
-                      tooltip: 'More',
+                      tooltip: 'Lainnya',
                       onPressed: _showWebviewMenu,
                     ),
                   ],
@@ -1437,8 +1433,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       messenger.showSnackBar(
         const SnackBar(
           content: Text(
-            'Open the lorebook in Discover and use "Download JSON" to '
-            'import it.',
+            'Buka lorebook di Jelajah dan pakai "Download JSON" untuk mengimpornya.',
           ),
         ),
       );
@@ -1485,7 +1480,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Import failed: $e')),
+        SnackBar(content: Text('Impor gagal: $e')),
       );
     } finally {
       // Restore the iframe's pointer events regardless of mounted state — the
@@ -1512,7 +1507,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     final bytes = decodeBbxCardB64(b64);
     if (bytes == null) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Could not read the downloaded card.')),
+        const SnackBar(content: Text('Tidak bisa membaca kartu yang diunduh.')),
       );
       return;
     }
@@ -1533,7 +1528,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Import failed: $e')),
+        SnackBar(content: Text('Impor gagal: $e')),
       );
     } finally {
       setBotbooruFrameInteractive(true);
@@ -1592,8 +1587,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
-                  "Couldn't download the card — try again, or make sure "
-                  "you're signed in to BotBooru.",
+                  "Tidak bisa mengunduh kartu — coba lagi, atau pastikan kamu sudah masuk ke BotBooru.",
                 ),
               ),
             );
@@ -1606,8 +1600,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
-                  "Couldn't download the lorebook — try again, or make "
-                  "sure you're signed in to BotBooru.",
+                  "Tidak bisa mengunduh lorebook — coba lagi, atau pastikan kamu sudah masuk ke BotBooru.",
                 ),
               ),
             );
@@ -1630,7 +1623,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             children: [
               CircularProgressIndicator(color: EmberColors.primary),
               const SizedBox(height: 12),
-              Text(_status ?? 'Working…',
+              Text(_status ?? 'Memproses…',
                   style: const TextStyle(color: Colors.white)),
             ],
           ),
@@ -1665,12 +1658,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ),
             const SizedBox(height: 18),
             const Text(
-              'Discover characters',
+              'Jelajahi karakter',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             Text(
-              'Browse botbooru.com inside the app. When you find a card you like, tap "Download PNG" — Pyre intercepts it and offers a one-tap import.',
+              'Jelajahi botbooru.com di dalam aplikasi. Saat menemukan kartu yang kamu suka, ketuk "Download PNG" — Pyre mencegatnya dan menawarkan impor sekali ketuk.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 14,
@@ -1679,7 +1672,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'HOW TO IMPORT',
+              'CARA MENGIMPOR',
               style: TextStyle(
                 color: EmberColors.primary,
                 fontWeight: FontWeight.w700,
@@ -1703,7 +1696,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 icon: const Icon(Icons.open_in_new, size: 18),
                 label: const Padding(
                   padding: EdgeInsets.symmetric(vertical: 10),
-                  child: Text('Open botbooru.com'),
+                  child: Text('Buka botbooru.com'),
                 ),
                 onPressed: () => _setShowWebview(true),
               ),
@@ -1711,7 +1704,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             const SizedBox(height: 8),
             Center(
               child: Text(
-                'You can paste a card URL too — More menu inside the webview.',
+                'Kamu juga bisa menempel URL kartu — menu Lainnya di dalam webview.',
                 style: TextStyle(
                     color: EmberColors.textDim, fontSize: 11),
               ),
@@ -1732,7 +1725,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Pyre is not affiliated with botbooru. The webview is locked to a few trusted character-card hosts; off-site links open in your phone\'s browser instead.',
+                      'Pyre tidak berafiliasi dengan botbooru. Webview dikunci ke beberapa host kartu karakter tepercaya; tautan di luar situs dibuka di browser ponselmu.',
                       style: TextStyle(
                           color: EmberColors.textMid,
                           fontSize: 11,
@@ -1798,7 +1791,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.arrow_back),
-              title: const Text('Back to instructions'),
+              title: const Text('Kembali ke petunjuk'),
               onTap: () {
                 Navigator.pop(sheet);
                 _setShowWebview(false);
@@ -1806,7 +1799,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.home_outlined),
-              title: const Text('Botbooru home'),
+              title: const Text('Beranda Botbooru'),
               onTap: () {
                 Navigator.pop(sheet);
                 _controller?.loadRequest(Uri.parse('https://botbooru.com/'));
@@ -1815,7 +1808,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ListTile(
               leading: Icon(Icons.cookie_outlined,
                   color: EmberColors.danger),
-              title: Text('Sign out / clear cookies',
+              title: Text('Keluar / hapus cookie',
                   style: TextStyle(color: EmberColors.danger)),
               onTap: () async {
                 Navigator.pop(sheet);
@@ -1823,7 +1816,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 _controller?.loadRequest(Uri.parse('https://botbooru.com/'));
                 if (mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Cookies cleared.')),
+                    const SnackBar(content: Text('Cookie dihapus.')),
                   );
                 }
               },
@@ -1866,12 +1859,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'On Android and Windows, this tab embeds botbooru.com '
-                  'directly so you can browse + import without leaving '
-                  'Pyre.\n\n'
-                  'On this platform, the embed isn\'t available — open '
-                  'botbooru externally and use the bookmarklet hand-off, '
-                  'or paste a card URL below.',
+                  'Di Android dan Windows, tab ini menyematkan botbooru.com langsung sehingga kamu bisa menjelajah + mengimpor tanpa meninggalkan Pyre.\n\nDi platform ini, penyematan tidak tersedia — buka botbooru secara eksternal dan pakai serah-terima bookmarklet, atau tempel URL kartu di bawah.',
                   style:
                       TextStyle(color: EmberColors.textMid, height: 1.4),
                 ),
@@ -1882,12 +1870,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   children: [
                     ElevatedButton.icon(
                       icon: const Icon(Icons.open_in_new, size: 16),
-                      label: const Text('Open Botbooru'),
+                      label: const Text('Buka Botbooru'),
                       onPressed: () => _openBotbooru(context),
                     ),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.link, size: 16),
-                      label: const Text('Import by URL'),
+                      label: const Text('Impor lewat URL'),
                       onPressed: () => _showUrlDialog(context),
                     ),
                   ],
@@ -1916,10 +1904,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       );
       if (!ok) {
         messenger.showSnackBar(const SnackBar(
-            content: Text('Browser refused to open the link. Allow popups for this site.')));
+            content: Text('Browser menolak membuka tautan. Izinkan popup untuk situs ini.')));
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Could not open: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Tidak bisa membuka: $e')));
     }
   }
 
@@ -1932,13 +1920,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
           backgroundColor: EmberColors.bgPanel,
-          title: const Text('Import by URL'),
+          title: const Text('Impor lewat URL'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Paste a botbooru / chub character page URL, or a direct PNG link.',
+                'Tempel URL halaman karakter botbooru / chub, atau tautan PNG langsung.',
                 style: TextStyle(color: EmberColors.textMid),
               ),
               const SizedBox(height: 12),
@@ -1956,7 +1944,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           actions: [
             TextButton(
               onPressed: busy ? null : () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: const Text('Batal'),
             ),
             ElevatedButton(
               onPressed: busy
@@ -1982,7 +1970,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       width: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Import'),
+                  : const Text('Impor'),
             ),
           ],
         ),
@@ -2084,7 +2072,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Pick a character to upload',
+                    'Pilih karakter untuk diunggah',
                     style: TextStyle(
                         fontSize: 16, fontWeight: FontWeight.w700),
                   ),
@@ -2095,8 +2083,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Any character in your library is uploadable as a '
-                    'chara_card_v2 PNG. Tap to pick.',
+                    'Karakter mana pun di pustakamu bisa diunggah sebagai PNG chara_card_v2. Ketuk untuk memilih.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -2110,7 +2097,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                     isDense: true,
                     prefixIcon:
                         Icon(Icons.search, size: 18, color: EmberColors.textDim),
-                    hintText: 'Search by name or tagline…',
+                    hintText: 'Cari berdasarkan nama atau tagline…',
                   ),
                   onChanged: (v) => setState(() => _query = v),
                 ),
@@ -2122,8 +2109,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 24, vertical: 32),
                         child: Text(
-                          "You don't have any characters yet. Create or "
-                          'import one first, then come back here.',
+                          "Kamu belum punya karakter. Buat atau impor satu dulu, lalu kembali ke sini.",
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: EmberColors.textDim, fontSize: 13),
@@ -2134,7 +2120,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                             padding: EdgeInsets.symmetric(
                                 horizontal: 24, vertical: 32),
                             child: Text(
-                              'No characters match that search.',
+                              'Tidak ada karakter yang cocok dengan pencarian itu.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   color: EmberColors.textDim, fontSize: 13),
@@ -2163,9 +2149,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                                             .showSnackBar(
                                           SnackBar(
                                             content: Text(
-                                                '${c.name} has no avatar. '
-                                                'chara_card_v2 PNGs need an '
-                                                'image — set one in the editor.'),
+                                                '${c.name} belum punya avatar. PNG chara_card_v2 butuh gambar — atur di editor.'),
                                           ),
                                         );
                                       }
@@ -2201,7 +2185,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                         width: double.infinity,
                         child: ElevatedButton.icon(
                           icon: const Icon(Icons.upload, size: 16),
-                          label: Text('Use ${_selected.length} selected'),
+                          label: Text('Pakai ${_selected.length} terpilih'),
                           onPressed: () {
                             final picks = widget.characters
                                 .where((c) => _selected.contains(c.id))
@@ -2221,7 +2205,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         icon: const Icon(Icons.folder_open_outlined, size: 16),
-                        label: const Text('Browse other files…'),
+                        label: const Text('Jelajahi file lain…'),
                         onPressed: () => Navigator.of(context).pop(
                           const _CharacterPickerPick(
                             characters: [],
@@ -2287,7 +2271,7 @@ class _CharacterPickerRow extends StatelessWidget {
                     ),
                     if (disabled)
                       Text(
-                        'No avatar — set one to upload',
+                        'Tanpa avatar — atur satu untuk mengunggah',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

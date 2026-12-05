@@ -53,14 +53,11 @@ class WideLayoutCard extends StatelessWidget {
         value: store.uiPrefs.desktopWideLayout,
         onChanged: store.setDesktopWideLayout,
         title: const Text(
-          'Wide desktop layout',
+          'Tata letak desktop lebar',
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
         subtitle: Text(
-          'Off: same mobile layout, centered in a narrow column '
-          '(phone-in-a-window).\n'
-          'On: side rail + wider content. Recommended for larger '
-          'windows.',
+          'Nonaktif: tata letak seluler yang sama, di tengah kolom sempit (ponsel-dalam-jendela).\nAktif: rel samping + konten lebih lebar. Disarankan untuk jendela lebih besar.',
           style: TextStyle(
             color: EmberColors.textMid,
             fontSize: 12,
@@ -111,7 +108,7 @@ class _AppTextSizeCardState extends State<AppTextSizeCard> {
               children: [
                 const Expanded(
                   child: Text(
-                    'App text size',
+                    'Ukuran teks aplikasi',
                     style: TextStyle(
                         fontSize: 15, fontWeight: FontWeight.w600),
                   ),
@@ -135,7 +132,7 @@ class _AppTextSizeCardState extends State<AppTextSizeCard> {
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
-                    child: const Text('Reset'),
+                    child: const Text('Atur ulang'),
                   )
                 else
                   const SizedBox(width: 8),
@@ -144,8 +141,7 @@ class _AppTextSizeCardState extends State<AppTextSizeCard> {
             Padding(
               padding: EdgeInsets.only(top: 2, bottom: 2),
               child: Text(
-                'Make all text in the app larger or smaller. '
-                'This adds to your device font-size setting.',
+                'Perbesar atau perkecil semua teks di aplikasi. Ini menambah pengaturan ukuran font perangkatmu.',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 12,

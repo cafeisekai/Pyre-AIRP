@@ -48,7 +48,7 @@ class _ScriptSettingsScreenState extends State<ScriptSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Script')),
+      appBar: AppBar(title: const Text('Skrip')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
@@ -58,8 +58,8 @@ class _ScriptSettingsScreenState extends State<ScriptSettingsScreen> {
           // story_roadmap.dart — beats are injected as SOFT direction with
           // anti-rush framing; "done" beats drop out of injection.
           const HowItWorksCard(
-            title: 'How the Script works',
-            subtitle: 'What it is, how it paces, controls.',
+            title: 'Cara kerja Skrip',
+            subtitle: 'Apa itu, cara mengatur tempo, kontrol.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -123,13 +123,10 @@ class _ScriptSettingsScreenState extends State<ScriptSettingsScreen> {
           ),
           // ── Beats cap ─────────────────────────────────────────────────
           SliderCard(
-            label: 'Inject at most N directions',
+            label: 'Suntikkan paling banyak N arahan',
             subtitle: _beatsCap <= 0
-                ? 'All active directions are sent to the model each turn.'
-                : 'Only the first $_beatsCap active direction${_beatsCap == 1 ? "" : "s"} '
-                    'are sent each turn — useful when you have many queued '
-                    'to keep context footprint low. '
-                    '0 sends all directions.',
+                ? 'Semua arahan aktif dikirim ke model tiap giliran.'
+                : 'Hanya $_beatsCap arahan aktif pertama yang dikirim tiap giliran — berguna saat banyak yang antre agar jejak konteks tetap kecil. 0 mengirim semua arahan.',
             value: _beatsCap.toDouble(),
             min: 0,
             max: 20,

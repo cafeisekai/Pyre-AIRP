@@ -153,7 +153,7 @@ class _DetailsSheetBody extends StatelessWidget {
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.group_add_outlined, size: 16),
-                      label: const Text('Group'),
+                      label: const Text('Grup'),
                       onPressed: onStartGroupChat,
                     ),
                   ],
@@ -269,7 +269,7 @@ class CharacterDetailsSheet extends StatelessWidget {
       return const SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Character not found.'),
+          child: Text('Karakter tidak ditemukan.'),
         ),
       );
     }
@@ -367,7 +367,7 @@ class CharacterDetailsSheet extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Edit this character',
+                  'Ubah karakter ini',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -376,10 +376,9 @@ class CharacterDetailsSheet extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.auto_awesome,
                   color: EmberColors.primary),
-              title: const Text('Edit with AI'),
+              title: const Text('Ubah dengan AI'),
               subtitle: Text(
-                'Open the Character Creator with this sheet pre-loaded — '
-                'chat with the assistant to make big or small changes.',
+                'Buka Character Creator dengan sheet ini sudah dimuat — ngobrol dengan asisten untuk perubahan besar atau kecil.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {
@@ -394,9 +393,9 @@ class CharacterDetailsSheet extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit manually'),
+              title: const Text('Ubah manual'),
               subtitle: Text(
-                'Open the classic form to tweak fields directly.',
+                'Buka formulir klasik untuk mengutak-atik kolom langsung.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {
@@ -454,7 +453,7 @@ class PersonaDetailsSheet extends StatelessWidget {
       return const SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('Persona not found.'),
+          child: Text('Persona tidak ditemukan.'),
         ),
       );
     }
@@ -510,7 +509,7 @@ class PersonaDetailsSheet extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Edit this persona',
+                  'Ubah persona ini',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -519,10 +518,9 @@ class PersonaDetailsSheet extends StatelessWidget {
             ListTile(
               leading: Icon(Icons.auto_awesome,
                   color: EmberColors.primary),
-              title: const Text('Edit with AI'),
+              title: const Text('Ubah dengan AI'),
               subtitle: Text(
-                'Open the Creator with this persona pre-loaded — chat with '
-                'the assistant to make changes.',
+                'Buka Creator dengan persona ini sudah dimuat — ngobrol dengan asisten untuk membuat perubahan.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {
@@ -536,9 +534,9 @@ class PersonaDetailsSheet extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit manually'),
+              title: const Text('Ubah manual'),
               subtitle: Text(
-                'Open the classic form to tweak fields directly.',
+                'Buka formulir klasik untuk mengutak-atik kolom langsung.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               onTap: () {

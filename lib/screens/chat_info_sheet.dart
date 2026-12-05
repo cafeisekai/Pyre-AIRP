@@ -95,14 +95,12 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                 ),
               ),
               const Text(
-                'Chat info',
+                'Info chat',
                 style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
               Text(
-                'Approximate token weight of every component sent to the '
-                'model on the next turn. Counts use the chars/4 heuristic '
-                '(close enough for the "is this big or small" question).',
+                'Perkiraan bobot token tiap komponen yang dikirim ke model pada giliran berikutnya. Hitungan memakai heuristik karakter/4 (cukup dekat untuk pertanyaan "ini besar atau kecil").',
                 style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -127,14 +125,14 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Total context',
+                        'Total konteks',
                         style: TextStyle(
                             color: EmberColors.textHigh,
                             fontWeight: FontWeight.w600),
                       ),
                     ),
                     Text(
-                      formatTokenCount(breakdown.total) ?? '~0 tokens',
+                      formatTokenCount(breakdown.total) ?? '~0 token',
                       style: TextStyle(
                         color: EmberColors.primary,
                         fontWeight: FontWeight.w700,
@@ -325,7 +323,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
             const SizedBox(width: 5),
             Expanded(
               child: Text(
-                'Lore active: $fired of $total ${total == 1 ? 'entry' : 'entries'}',
+                'Lore aktif: $fired dari $total entri',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11,
@@ -342,8 +340,8 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
         padding: const EdgeInsets.fromLTRB(31, 0, 0, 8),
         child: Text(
           total == 0
-              ? 'no enabled entries in the attached lorebooks'
-              : 'no entries matched the recent conversation yet',
+              ? 'tidak ada entri aktif di lorebook terlampir'
+              : 'belum ada entri yang cocok dengan percakapan terbaru',
           style: TextStyle(
             color: EmberColors.textMid,
             fontSize: 11,
@@ -812,7 +810,7 @@ class _ContextWindowRow extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 2),
         child: Text(
-          'Checking model context window…',
+          'Memeriksa jendela konteks model…',
           style: TextStyle(color: EmberColors.textDim, fontSize: 11),
         ),
       );
@@ -821,8 +819,7 @@ class _ContextWindowRow extends StatelessWidget {
       return Padding(
         padding: EdgeInsets.symmetric(vertical: 2),
         child: Text(
-          'Context window: unknown — set it manually in More → API '
-          'Connections if you want the usage bar.',
+          'Jendela konteks: tidak diketahui — atur manual di Lainnya → Koneksi API bila ingin bar pemakaian.',
           style: TextStyle(color: EmberColors.textDim, fontSize: 11),
         ),
       );
@@ -843,7 +840,7 @@ class _ContextWindowRow extends StatelessWidget {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                '${_compact(used)} of ~${_compact(window!)} window',
+                '${_compact(used)} dari jendela ~${_compact(window!)}',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 12),
               ),

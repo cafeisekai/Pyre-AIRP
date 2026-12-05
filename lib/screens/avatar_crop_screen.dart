@@ -49,7 +49,7 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Crop failed: $e')));
+          .showSnackBar(SnackBar(content: Text('Pangkas gagal: $e')));
       setState(() => _saving = false);
     }
   }
@@ -59,11 +59,11 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
     return Scaffold(
       backgroundColor: EmberColors.bgDeep,
       appBar: AppBar(
-        title: const Text('Crop avatar'),
+        title: const Text('Pangkas avatar'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            tooltip: 'Reset',
+            tooltip: 'Atur ulang',
             onPressed: () => _tx.value = Matrix4.identity(),
           ),
         ],
@@ -74,7 +74,7 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
           children: [
             const SizedBox(height: 16),
             Text(
-              'Pinch to zoom · drag to position',
+              'Cubit untuk zoom · seret untuk memosisikan',
               style: TextStyle(color: EmberColors.textMid),
             ),
             const SizedBox(height: 16),
@@ -109,12 +109,12 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
                   onPressed: _saving
                       ? null
                       : () => Navigator.of(context).pop(null),
-                  child: const Text('Cancel'),
+                  child: const Text('Batal'),
                 ),
                 const SizedBox(width: 16),
                 ElevatedButton.icon(
                   icon: const Icon(Icons.check),
-                  label: const Text('Use this crop'),
+                  label: const Text('Pakai pangkasan ini'),
                   onPressed: _saving ? null : _save,
                 ),
               ],

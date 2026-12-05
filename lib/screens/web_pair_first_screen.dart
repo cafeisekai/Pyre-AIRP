@@ -211,7 +211,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Connect this browser to your PC',
+                  'Hubungkan browser ini ke PC-mu',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 14,
@@ -238,8 +238,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'Waiting for approval — open Pyre on your PC and '
-                            'tap "Allow".',
+                            'Menunggu persetujuan — buka Pyre di PC-mu dan ketuk "Izinkan".',
                             style: TextStyle(
                                 color: EmberColors.textMid, fontSize: 13),
                           ),
@@ -251,12 +250,11 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                   ElevatedButton.icon(
                     onPressed: _busy ? null : _requestConfirm,
                     icon: const Icon(Icons.computer),
-                    label: const Text('Pair with this PC'),
+                    label: const Text('Pasangkan dengan PC ini'),
                   ),
                 const SizedBox(height: 6),
                 Text(
-                  'Open Pyre on your PC first. When you tap the button, the PC '
-                  'will ask you to allow it.',
+                  'Buka Pyre di PC-mu dulu. Saat kamu mengetuk tombol, PC akan meminta izinmu.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: EmberColors.textDim, fontSize: 11),
                 ),
@@ -265,7 +263,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                   Expanded(child: Divider(color: EmberColors.stroke)),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: Text('or use a token',
+                    child: Text('atau pakai token',
                         style: TextStyle(
                             color: EmberColors.textDim, fontSize: 11)),
                   ),
@@ -283,19 +281,17 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '1. On your PC, open Pyre',
+                        '1. Di PC-mu, buka Pyre',
                         style: TextStyle(fontSize: 13),
                       ),
                       SizedBox(height: 6),
                       Text(
-                        '2. More → Network → turn the server ON, then '
-                        'tap "Pair new"',
+                        '2. Lainnya → Jaringan → nyalakan server, lalu ketuk "Pasangkan baru"',
                         style: TextStyle(fontSize: 13),
                       ),
                       SizedBox(height: 6),
                       Text(
-                        '3. Copy the Token shown in the modal and paste '
-                        'it below',
+                        '3. Salin Token yang tampil di modal dan tempel di bawah',
                         style: TextStyle(fontSize: 13),
                       ),
                     ],
@@ -310,7 +306,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                 Padding(
                   padding: const EdgeInsets.only(left: 2, bottom: 6),
                   child: Text(
-                    'Connecting to: $_host:$_port',
+                    'Menghubungkan ke: $_host:$_port',
                     style: TextStyle(
                       color: EmberColors.textDim,
                       fontSize: 11,
@@ -322,8 +318,8 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                   controller: _token,
                   autofocus: true,
                   decoration: const InputDecoration(
-                    labelText: 'Token (from PC)',
-                    hintText: 'paste the long random string',
+                    labelText: 'Token (dari PC)',
+                    hintText: 'tempel string acak yang panjang',
                   ),
                   style: const TextStyle(
                       fontFamily: 'monospace', fontSize: 12),
@@ -357,12 +353,11 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                           width: 18,
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('Connect'),
+                      : const Text('Hubungkan'),
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Pyre runs on your own LAN. Your data never goes to a '
-                  'cloud — your PC and this browser tab talk directly.',
+                  'Pyre berjalan di LAN-mu sendiri. Datamu tidak pernah ke cloud — PC dan tab browser ini berbicara langsung.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: EmberColors.textDim,

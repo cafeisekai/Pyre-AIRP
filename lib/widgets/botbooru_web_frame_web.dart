@@ -290,13 +290,13 @@ class _BotbooruWebFrameState extends State<BotbooruWebFrame> {
               size: 48, color: EmberColors.textMid.withAlpha(128)),
           const SizedBox(height: 16),
           Text(
-            'BotBooru embed requires the Pyre desktop app.',
+            'Penyematan BotBooru membutuhkan aplikasi desktop Pyre.',
             style: TextStyle(color: EmberColors.textMid),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             icon: const Icon(Icons.open_in_new, size: 14),
-            label: const Text('Open BotBooru externally'),
+            label: const Text('Buka BotBooru secara eksternal'),
             onPressed: () {
               try {
                 web.window.open('https://botbooru.com/', '_blank');
@@ -338,14 +338,14 @@ class _Toolbar extends StatelessWidget {
         children: [
           IconButton(
             icon: const Icon(Icons.home_outlined, size: 18),
-            tooltip: 'Home',
+            tooltip: 'Beranda',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: onHome,
           ),
           IconButton(
             icon: const Icon(Icons.arrow_back, size: 18),
-            tooltip: 'Back',
+            tooltip: 'Kembali',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: onBack,
@@ -353,7 +353,7 @@ class _Toolbar extends StatelessWidget {
           const Spacer(),
           OutlinedButton.icon(
             icon: const Icon(Icons.download, size: 14),
-            label: const Text('Import this card'),
+            label: const Text('Impor kartu ini'),
             onPressed: onImport,
             style: OutlinedButton.styleFrom(
               padding:
@@ -366,7 +366,7 @@ class _Toolbar extends StatelessWidget {
           const SizedBox(width: 8),
           OutlinedButton.icon(
             icon: const Icon(Icons.open_in_new, size: 14),
-            label: const Text('Open externally'),
+            label: const Text('Buka secara eksternal'),
             onPressed: () {
               try {
                 web.window.open('https://botbooru.com/', '_blank');

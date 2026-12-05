@@ -38,7 +38,7 @@ void showExportSnack(
       content: Text(banner),
       action: onShare == null
           ? null
-          : SnackBarAction(label: 'Share', onPressed: () => onShare()),
+          : SnackBarAction(label: 'Bagikan', onPressed: () => onShare()),
       duration: visible,
     ),
   );
@@ -91,7 +91,7 @@ Future<void> deliverExport(
     try {
       await Share.shareXFiles(files, subject: shareSubject, text: shareText);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Share failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Gagal membagikan: $e')));
     }
   }
 
@@ -108,7 +108,7 @@ Future<void> deliverExport(
           allowedExtensions: saveExtensions,
         );
       } catch (e) {
-        messenger.showSnackBar(SnackBar(content: Text('Save failed: $e')));
+        messenger.showSnackBar(SnackBar(content: Text('Gagal menyimpan: $e')));
       }
       // Saved → confirm + offer Share; cancelled → still offer Share so the
       // flow is never a dead end. Both bars are guaranteed to dismiss.

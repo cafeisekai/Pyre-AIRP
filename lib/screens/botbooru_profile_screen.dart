@@ -220,14 +220,14 @@ class _BotbooruProfileScreenState extends State<BotbooruProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
+        title: const Text('Profil'),
         actions: [
           TextButton.icon(
             icon: Icon(
               _editMode ? Icons.check : Icons.edit_outlined,
               size: 16,
             ),
-            label: Text(_editMode ? 'Done' : 'Edit'),
+            label: Text(_editMode ? 'Selesai' : 'Ubah'),
             style: TextButton.styleFrom(
               foregroundColor: EmberColors.primary,
             ),
@@ -384,23 +384,23 @@ class _ProfileHeader extends StatelessWidget {
               if (!hasAvatar)
                 _MiniAction(
                   icon: Icons.add_a_photo_outlined,
-                  label: 'Add profile picture',
+                  label: 'Tambah foto profil',
                   onTap: onTapAvatarPicker,
                 ),
               if (hasAvatar) ...[
                 _MiniAction(
                   icon: Icons.swap_horiz,
-                  label: 'Change',
+                  label: 'Ganti',
                   onTap: onTapAvatarPicker,
                 ),
                 _MiniAction(
                   icon: Icons.crop,
-                  label: 'Recrop',
+                  label: 'Pangkas ulang',
                   onTap: onRecrop,
                 ),
                 _MiniAction(
                   icon: Icons.delete_outline,
-                  label: 'Remove',
+                  label: 'Hapus',
                   onTap: onRemove,
                   danger: true,
                 ),
@@ -586,7 +586,7 @@ class _IdentityEditCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'IDENTITY',
+            'IDENTITAS',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -596,7 +596,7 @@ class _IdentityEditCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Username',
+            'Nama pengguna',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -615,15 +615,13 @@ class _IdentityEditCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Optional. Shown as the creator on cards you build in the '
-            'Character Creator — this is not a BotBooru account, nothing to '
-            'sign into. Case-sensitive on botbooru.com.',
+            'Opsional. Ditampilkan sebagai pembuat pada kartu yang kamu buat di Character Creator — ini bukan akun BotBooru, tidak ada yang perlu dimasuki. Peka huruf besar-kecil di botbooru.com.',
             style: TextStyle(
                 color: EmberColors.textDim, fontSize: 11, height: 1.4),
           ),
           const SizedBox(height: 14),
           Text(
-            'Title',
+            'Gelar',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -645,13 +643,13 @@ class _IdentityEditCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Short subtitle that sits under your name. Empty hides it.',
+            'Subjudul singkat di bawah namamu. Kosong berarti disembunyikan.',
             style: TextStyle(
                 color: EmberColors.textDim, fontSize: 11, height: 1.4),
           ),
           const SizedBox(height: 14),
           Text(
-            'Pronouns (optional)',
+            'Kata ganti (opsional)',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -727,7 +725,7 @@ class _AboutMeSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'ABOUT ME',
+              'TENTANG SAYA',
               style: TextStyle(
                 color: EmberColors.primary,
                 fontWeight: FontWeight.w700,
@@ -737,8 +735,7 @@ class _AboutMeSection extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'A short bio for your profile. Whatever you want — '
-              'tropes you love, favorite genres, what you\'re into.',
+              'Bio singkat untuk profilmu. Bebas — trope yang kamu suka, genre favorit, hal yang kamu minati.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -753,9 +750,7 @@ class _AboutMeSection extends StatelessWidget {
               maxLines: 10,
               decoration: InputDecoration(
                 hintText:
-                    'e.g. "Slice-of-life teacher cards with soft '
-                    'NSFW. I like flawed-but-warm characters and '
-                    'slow-burn pacing."',
+                    'mis. "Kartu guru slice-of-life dengan NSFW ringan. Aku suka karakter yang cacat tapi hangat dan alur pelan."',
                 filled: true,
                 fillColor: EmberColors.bgDeep,
                 isDense: true,
@@ -800,7 +795,7 @@ class _AboutMeSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'ABOUT',
+            'TENTANG',
             style: TextStyle(
               color: EmberColors.primary,
               fontWeight: FontWeight.w700,
@@ -849,10 +844,10 @@ class _StatsCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: _Stat(value: cardsCreated, label: 'cards built')),
+          Expanded(child: _Stat(value: cardsCreated, label: 'kartu dibuat')),
           _Divider(),
           Expanded(
-              child: _Stat(value: libraryTotal, label: 'in library')),
+              child: _Stat(value: libraryTotal, label: 'di pustaka')),
           _Divider(),
           Expanded(child: _Stat(value: chatsStarted, label: 'chats')),
           _Divider(),
@@ -952,7 +947,7 @@ class _UsageStatsCard extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(left: 2, bottom: 6),
             child: Text(
-              'Usage',
+              'Pemakaian',
               style: TextStyle(
                 color: EmberColors.textDim,
                 fontSize: 10,
@@ -965,7 +960,7 @@ class _UsageStatsCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _Stat(
-                    value: userMessages, label: 'messages sent'),
+                    value: userMessages, label: 'pesan terkirim'),
               ),
               _Divider(),
               Expanded(
@@ -1011,7 +1006,7 @@ class _TokenStat extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(
-          '~tokens',
+          '~token',
           style: TextStyle(
             color: EmberColors.textDim,
             fontSize: 10.5,
@@ -1055,7 +1050,7 @@ class _FeaturedCharacterCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'FEATURED CHARACTER',
+                  'KARAKTER UNGGULAN',
                   style: TextStyle(
                     color: EmberColors.primary,
                     fontWeight: FontWeight.w700,
@@ -1067,7 +1062,7 @@ class _FeaturedCharacterCard extends StatelessWidget {
               if (editMode)
                 TextButton.icon(
                   icon: const Icon(Icons.swap_horiz, size: 14),
-                  label: Text(character == null ? 'Pick' : 'Change'),
+                  label: Text(character == null ? 'Pilih' : 'Ganti'),
                   style: TextButton.styleFrom(
                     foregroundColor: EmberColors.primary,
                     padding: const EdgeInsets.symmetric(
@@ -1092,10 +1087,7 @@ class _FeaturedCharacterCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     editMode
-                        ? 'Pin one of your characters as your '
-                            'featured spotlight. It\'s a pure curation '
-                            'choice — no functional impact, just a way '
-                            'to show off what you\'re proud of.'
+                        ? 'Sematkan salah satu karakter sebagai sorotan unggulanmu. Murni pilihan tampilan — tidak berpengaruh fungsi, hanya cara memamerkan yang kamu banggakan.'
                         : 'No character pinned yet. Tap Edit to '
                             'pick one to spotlight here.',
                     style: TextStyle(
@@ -1224,7 +1216,7 @@ class _FeaturedPickerSheet extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Pick a featured character',
+                      'Pilih karakter unggulan',
                       style: TextStyle(
                         color: EmberColors.textHigh,
                         fontWeight: FontWeight.w600,
@@ -1243,8 +1235,7 @@ class _FeaturedPickerSheet extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.fromLTRB(20, 16, 20, 24),
                 child: Text(
-                  'No characters in your library yet. Build or import '
-                  'a card first, then come back to pin it here.',
+                  'Belum ada karakter di pustakamu. Buat atau impor kartu dulu, lalu kembali untuk menyematkannya di sini.',
                   style: TextStyle(
                     color: EmberColors.textDim,
                     fontSize: 13,
@@ -1263,9 +1254,9 @@ class _FeaturedPickerSheet extends StatelessWidget {
                       return ListTile(
                         leading: Icon(Icons.star_outline,
                             color: EmberColors.textMid),
-                        title: const Text('Remove featured'),
+                        title: const Text('Hapus unggulan'),
                         subtitle: const Text(
-                          'Hide the featured card from your profile.',
+                          'Sembunyikan kartu unggulan dari profilmu.',
                           style: TextStyle(fontSize: 11),
                         ),
                         // Pass empty string sentinel — caller treats

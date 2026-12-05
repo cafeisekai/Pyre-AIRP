@@ -64,7 +64,7 @@ class CustomizeChatSheet extends StatelessWidget {
               ),
             ),
             const Text(
-              'Chat background',
+              'Latar belakang chat',
               style: TextStyle(
                   fontSize: 17, fontWeight: FontWeight.w600),
             ),
@@ -199,7 +199,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
     if (recentText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content:
-            Text('Nothing to read yet — send a message or two first.'),
+            Text('Belum ada yang dibaca — kirim satu-dua pesan dulu.'),
       ));
       return;
     }
@@ -225,7 +225,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('No active provider — set one in API Connections first.'),
+        content: Text('Tidak ada penyedia aktif — atur satu di Koneksi API dulu.'),
       ));
       return;
     }
@@ -312,8 +312,8 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(changed
-              ? 'Background updated to match the scene.'
-              : 'Couldn\'t place this scene — keeping the current background.'),
+              ? 'Latar belakang diperbarui sesuai adegan.'
+              : 'Tidak bisa menempatkan adegan ini — latar belakang saat ini dipertahankan.'),
           duration: const Duration(seconds: 3),
         ));
       }
@@ -415,7 +415,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
         Padding(
           padding: EdgeInsets.symmetric(vertical: 8),
           child: Text(
-            'Background',
+            'Latar belakang',
             style: TextStyle(
                 fontWeight: FontWeight.w600,
                 color: EmberColors.textMid,
@@ -479,8 +479,8 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
               ElevatedButton.icon(
                 icon: const Icon(Icons.upload, size: 16),
                 label: Text(chat.customBackgroundDataUrl == null
-                    ? 'Choose image'
-                    : 'Replace image'),
+                    ? 'Pilih gambar'
+                    : 'Ganti gambar'),
                 onPressed: () => _pickCustom(store, chat),
               ),
               const SizedBox(width: 8),
@@ -488,7 +488,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                 TextButton.icon(
                   icon: Icon(Icons.delete_outline,
                       size: 16, color: EmberColors.danger),
-                  label: Text('Clear',
+                  label: Text('Hapus',
                       style: TextStyle(color: EmberColors.danger)),
                   onPressed: () {
                     chat.customBackgroundDataUrl = null;
@@ -503,7 +503,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
         if (effectiveSource == ChatBackgroundSource.dynamic) ...[
           const SizedBox(height: 8),
           const Text(
-            'Current location',
+            'Lokasi saat ini',
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 6),
@@ -516,12 +516,10 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
             onSubmitted: (_) => _commitLocation(),
             decoration: InputDecoration(
               isDense: true,
-              hintText: 'e.g. the Serpent’s Fang guild hall',
+              hintText: 'mis. aula guild Serpent’s Fang',
               helperMaxLines: 3,
               helperText:
-                  'Pyre keeps this updated as the scene moves. Type a place '
-                  '(e.g. "the guild") to correct the background — it reads the '
-                  'recent chat to place it in the right world.',
+                  'Pyre memperbarui ini seiring adegan berpindah. Ketik tempat (mis. "guild") untuk mengoreksi latar belakang — ia membaca chat terbaru untuk menempatkannya di dunia yang tepat.',
               helperStyle:
                   TextStyle(color: EmberColors.textMid, fontSize: 11),
               border: OutlineInputBorder(),
@@ -529,9 +527,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
           ),
           const SizedBox(height: 10),
           Text(
-            'The background follows the scene automatically as you chat. '
-            'You can also let Pyre read the recent chat and figure out the '
-            'location + background right now:',
+            'Latar belakang mengikuti adegan secara otomatis saat kamu chat. Kamu juga bisa meminta Pyre membaca chat terbaru dan menentukan lokasi + latar belakang sekarang:',
             style: TextStyle(color: EmberColors.textMid, fontSize: 11),
           ),
           const SizedBox(height: 8),
@@ -545,8 +541,8 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                         child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.travel_explore, size: 16),
                 label: Text(_classifying
-                    ? 'Reading the scene…'
-                    : 'Detect location from chat'),
+                    ? 'Membaca adegan…'
+                    : 'Deteksi lokasi dari chat'),
                 onPressed:
                     _classifying ? null : () => _setSceneNow(store, chat),
               ),
@@ -556,7 +552,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
-                'Current: ${chat.sceneBgFile}',
+                'Saat ini: ${chat.sceneBgFile}',
                 style:
                     TextStyle(color: EmberColors.textMid, fontSize: 10),
               ),
@@ -567,7 +563,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
           Row(
             children: [
               const Expanded(
-                child: Text('Opacity', style: TextStyle(fontSize: 13)),
+                child: Text('Opasitas', style: TextStyle(fontSize: 13)),
               ),
               Text(
                 '${(effectiveOpacity * 100).round()}%'
@@ -582,7 +578,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                     chat.backgroundOpacity = null;
                     store.touchChat(chat); // F1: opacity reset syncs
                   },
-                  child: const Text('Reset'),
+                  child: const Text('Atur ulang'),
                 ),
             ],
           ),
@@ -611,7 +607,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
           Row(
             children: [
               const Expanded(
-                child: Text('Background fit', style: TextStyle(fontSize: 13)),
+                child: Text('Penyesuaian latar belakang', style: TextStyle(fontSize: 13)),
               ),
               if (chat.backgroundFit != null)
                 TextButton(
@@ -619,12 +615,12 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                     chat.backgroundFit = null;
                     store.touchChat(chat); // F1: fit reset syncs
                   },
-                  child: const Text('Reset'),
+                  child: const Text('Atur ulang'),
                 ),
             ],
           ),
           Text(
-            'Contain shows the whole image — most useful on wide windows. "App default" follows Chat Settings.',
+            'Contain menampilkan seluruh gambar — paling berguna di jendela lebar. "Default aplikasi" mengikuti Pengaturan Chat.',
             style: TextStyle(color: EmberColors.textMid, fontSize: 11),
           ),
           const SizedBox(height: 8),

@@ -162,8 +162,8 @@ class _ScriptScreenState extends State<ScriptScreen> {
 
     if (chat == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Script')),
-        body: const Center(child: Text('Chat not found.')),
+        appBar: AppBar(title: const Text('Skrip')),
+        body: const Center(child: Text('Chat tidak ditemukan.')),
       );
     }
 
@@ -173,11 +173,11 @@ class _ScriptScreenState extends State<ScriptScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Script'),
+        title: const Text('Skrip'),
         actions: [
           IconButton(
             icon: const Icon(Icons.tune),
-            tooltip: 'Options',
+            tooltip: 'Opsi',
             onPressed: _showOptions,
           ),
         ],
@@ -198,10 +198,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Write future plot directions (one per line). '
-                      'The AI builds toward them gradually and respects '
-                      'conditions like "when arriving at X". Mark completed '
-                      'beats as done (or revisit them later).',
+                      'Tulis arah plot ke depan (satu per baris). AI membangun menuju arah itu secara bertahap dan menghormati kondisi seperti "saat tiba di X". Tandai alur yang selesai sebagai selesai (atau tinjau lagi nanti).',
                       style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 12,
@@ -220,7 +217,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
               padding: const EdgeInsets.symmetric(vertical: 16),
               child: Center(
                 child: Text(
-                  'No directions yet — write one below.',
+                  'Belum ada arahan — tulis satu di bawah.',
                   style: TextStyle(
                     color: EmberColors.textDim,
                     fontSize: 13,
@@ -234,7 +231,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 8, bottom: 4, left: 4),
               child: Text(
-                'ACTIVE',
+                'AKTIF',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11,
@@ -270,7 +267,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
                     maxLines: 8,
                     style: const TextStyle(fontSize: 13),
                     decoration: InputDecoration(
-                      hintText: 'One direction per line…',
+                      hintText: 'Satu arahan per baris…',
                       hintStyle: TextStyle(color: EmberColors.textDim),
                       border: OutlineInputBorder(),
                       isDense: true,
@@ -283,7 +280,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
                     alignment: Alignment.centerRight,
                     child: FilledButton.icon(
                       icon: const Icon(Icons.add, size: 16),
-                      label: const Text('Add'),
+                      label: const Text('Tambah'),
                       onPressed: () => _addBeats(store, chat),
                     ),
                   ),
@@ -297,7 +294,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
             Padding(
               padding: const EdgeInsets.only(top: 20, bottom: 4, left: 4),
               child: Text(
-                'COMPLETED',
+                'SELESAI',
                 style: TextStyle(
                   color: EmberColors.textMid,
                   fontSize: 11,
@@ -371,7 +368,7 @@ class _ActiveBeatRow extends StatelessWidget {
           ),
           // Mark done
           IconButton(
-            tooltip: 'Mark as done',
+            tooltip: 'Tandai selesai',
             icon: Icon(Icons.check_circle_outline,
                 size: 20, color: EmberColors.primary),
             onPressed: onMarkDone,
@@ -379,7 +376,7 @@ class _ActiveBeatRow extends StatelessWidget {
           ),
           // Delete
           IconButton(
-            tooltip: 'Remove beat',
+            tooltip: 'Hapus alur',
             icon: Icon(Icons.close,
                 size: 18, color: EmberColors.textMid),
             onPressed: onDelete,
@@ -427,7 +424,7 @@ class _DoneBeatRow extends StatelessWidget {
           ),
           // Reactivate
           IconButton(
-            tooltip: 'Reactivate beat',
+            tooltip: 'Aktifkan kembali alur',
             icon: Icon(Icons.undo,
                 size: 18, color: EmberColors.textMid),
             onPressed: onReactivate,
@@ -435,7 +432,7 @@ class _DoneBeatRow extends StatelessWidget {
           ),
           // Delete
           IconButton(
-            tooltip: 'Remove beat',
+            tooltip: 'Hapus alur',
             icon: Icon(Icons.close,
                 size: 18, color: EmberColors.textMid),
             onPressed: onDelete,

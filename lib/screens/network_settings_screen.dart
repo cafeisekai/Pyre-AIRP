@@ -115,7 +115,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
       final parsed = int.tryParse(_portCtl.text.trim());
       if (parsed == null || parsed < 1 || parsed > 65535) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Port must be 1–65535')),
+          const SnackBar(content: Text('Port harus 1–65535')),
         );
         // Reset field to the persisted value so it's not visually
         // out of sync with what the toggle would have done.
@@ -140,7 +140,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
         if (mounted) {
           store.setLanServerEnabled(false);
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Server failed to start: $e')),
+            SnackBar(content: Text('Server gagal dimulai: $e')),
           );
         }
       }
@@ -154,7 +154,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
     final parsed = int.tryParse(_portCtl.text.trim());
     if (parsed == null || parsed < 1 || parsed > 65535) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Port must be 1–65535')),
+        const SnackBar(content: Text('Port harus 1–65535')),
       );
       _portCtl.text = store.uiPrefs.lanServerPort.toString();
       return;
@@ -176,7 +176,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
         store.setLanServerEnabled(false);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Restart failed: $e — server off')),
+            SnackBar(content: Text('Mulai ulang gagal: $e — server mati')),
           );
         }
       }
@@ -201,7 +201,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
         store.setLanServerEnabled(false);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Restart failed: $e — server off')),
+            SnackBar(content: Text('Mulai ulang gagal: $e — server mati')),
           );
         }
       }
@@ -212,7 +212,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
   void _openPairModal(AppStore store) {
     if (!PyreServer.instance.running) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Turn the server on first')),
+        const SnackBar(content: Text('Nyalakan server dulu')),
       );
       return;
     }
@@ -233,10 +233,10 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
   Future<void> _revoke(PairedDevice d) async {
     final ok = await confirmDelete(
       context,
-      title: 'Revoke ${d.name}?',
+      title: 'Cabut ${d.name}?',
       message:
-          'This device will be disconnected on its next sync. It can re-pair by scanning a new QR.',
-      confirmLabel: 'Revoke',
+          'Perangkat ini akan diputus pada sinkron berikutnya. Ia bisa dipasangkan ulang dengan memindai QR baru.',
+      confirmLabel: 'Cabut',
     );
     if (!ok) return;
     // Wave CY.18.255 (audit FIX 2): revoke by the bearer HASH — the raw
@@ -253,7 +253,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
     final devices = DeviceRegistry.instance.paired;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Network (LAN sync)')),
+      appBar: AppBar(title: const Text('Jaringan (sinkron LAN)')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
@@ -263,12 +263,12 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                 SwitchListTile(
                   value: enabled,
                   onChanged: (v) => _toggleServer(v, store),
-                  title: const Text('Run Pyre LAN server'),
+                  title: const Text('Jalankan server LAN Pyre'),
                   subtitle: Text(
                     enabled
                         ? (running
-                            ? 'Listening on http://$_lanIp:$actualPort'
-                            : 'Configured but not running')
+                            ? 'Mendengarkan di http://$_lanIp:$actualPort'
+                            : 'Dikonfigurasi tapi tidak berjalan')
                         : 'Off — phones / web tabs can\'t reach this Pyre',
                     style: TextStyle(
                       color: EmberColors.textMid,
@@ -294,13 +294,13 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                         ),
                         IconButton(
                           icon: const Icon(Icons.copy, size: 18),
-                          tooltip: 'Copy URL',
+                          tooltip: 'Salin URL',
                           onPressed: () {
                             Clipboard.setData(ClipboardData(
                                 text: 'http://$_lanIp:$actualPort'));
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('URL copied'),
+                                content: Text('URL disalin'),
                                 duration: Duration(seconds: 1),
                               ),
                             );
@@ -334,19 +334,19 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                   ),
                   TextButton(
                     onPressed: () => _applyPortChange(store),
-                    child: const Text('Apply port'),
+                    child: const Text('Terapkan port'),
                   ),
                   Divider(color: EmberColors.stroke, height: 24),
-                  const Text('Bind address',
+                  const Text('Alamat bind',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   // ignore: deprecated_member_use
                   RadioListTile<String>(
                     value: 'lan',
                     // ignore: deprecated_member_use
                     groupValue: store.uiPrefs.lanBindMode,
-                    title: const Text('Entire LAN (0.0.0.0)'),
+                    title: const Text('Seluruh LAN (0.0.0.0)'),
                     subtitle: const Text(
-                      'Phones on the same Wi-Fi can connect.',
+                      'Ponsel di Wi-Fi yang sama bisa terhubung.',
                       style: TextStyle(fontSize: 12),
                     ),
                     // ignore: deprecated_member_use
@@ -361,9 +361,9 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                     value: 'localhost',
                     // ignore: deprecated_member_use
                     groupValue: store.uiPrefs.lanBindMode,
-                    title: const Text('Localhost only'),
+                    title: const Text('Hanya localhost'),
                     subtitle: const Text(
-                      'Only this machine. Useful for local web testing.',
+                      'Hanya mesin ini. Berguna untuk uji web lokal.',
                       style: TextStyle(fontSize: 12),
                     ),
                     // ignore: deprecated_member_use
@@ -390,7 +390,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                             ),
                             children: [
                               TextSpan(
-                                text: 'Traffic is not encrypted. ',
+                                text: 'Lalu lintas tidak terenkripsi. ',
                                 style: TextStyle(
                                   color: Colors.orangeAccent,
                                   fontWeight: FontWeight.w600,
@@ -398,12 +398,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                               ),
                               TextSpan(
                                 text:
-                                    'Pyre serves plain HTTP — anyone on the '
-                                    'same network can read what is sent between '
-                                    'this PC and your devices. Only enable '
-                                    '"Entire LAN" on networks you trust (your '
-                                    'home Wi-Fi), never on public or shared '
-                                    'Wi-Fi.',
+                                    'Pyre melayani HTTP biasa — siapa pun di jaringan yang sama bisa membaca apa yang dikirim antara PC ini dan perangkatmu. Aktifkan "Seluruh LAN" hanya di jaringan yang kamu percaya (Wi-Fi rumah), jangan di Wi-Fi umum atau bersama.',
                               ),
                             ],
                           ),
@@ -425,10 +420,9 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                       setState(() {});
                     },
                     title: const Text(
-                        'Sync providers & API keys to paired devices'),
+                        'Sinkronkan penyedia & kunci API ke perangkat terpasang'),
                     subtitle: Text(
-                      'Encrypted. Only your paired phones/PCs — never the '
-                      'web view. Keys never leave in plaintext.',
+                      'Terenkripsi. Hanya ponsel/PC yang terpasang — tidak pernah web view. Kunci tidak pernah keluar sebagai teks biasa.',
                       style: TextStyle(
                         color: EmberColors.textMid,
                         fontSize: 12,
@@ -440,11 +434,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: 2, left: 0, right: 0),
                     child: Text(
-                      'Turn this ON on BOTH devices — the one holding the keys '
-                      'AND the one receiving them; the receiver ignores synced '
-                      'keys while its own toggle is off. The encryption key is '
-                      'derived from the device-pairing secret — it protects the '
-                      'LAN connection, not data at rest.',
+                      'Aktifkan di KEDUA perangkat — yang memegang kunci DAN yang menerimanya; penerima mengabaikan kunci tersinkron selama sakelarnya sendiri mati. Kunci enkripsi diturunkan dari rahasia pairing perangkat — ia melindungi koneksi LAN, bukan data yang tersimpan.',
                       style: TextStyle(
                         color: EmberColors.textDim,
                         fontSize: 11,
@@ -465,12 +455,12 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                 children: [
                   Row(
                     children: [
-                      const Text('Paired devices',
+                      const Text('Perangkat terpasang',
                           style: TextStyle(fontWeight: FontWeight.w600)),
                       const Spacer(),
                       ElevatedButton.icon(
                         icon: const Icon(Icons.qr_code_2, size: 16),
-                        label: const Text('Pair new'),
+                        label: const Text('Pasangkan baru'),
                         onPressed: running
                             ? () => _openPairModal(store)
                             : null,
@@ -482,7 +472,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 12),
                       child: Text(
-                        'No paired devices. Tap "Pair new" to add your phone.',
+                        'Tidak ada perangkat terpasang. Ketuk "Pasangkan baru" untuk menambahkan ponselmu.',
                         style: TextStyle(
                           color: EmberColors.textMid,
                           fontSize: 13,
@@ -507,7 +497,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                                       style: const TextStyle(
                                           fontWeight: FontWeight.w600)),
                                   Text(
-                                    'last seen ${_relative(d.lastSeen)}',
+                                    'terakhir terlihat ${_relative(d.lastSeen)}',
                                     style: TextStyle(
                                         color: EmberColors.textDim,
                                         fontSize: 11),
@@ -517,7 +507,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                             ),
                             TextButton(
                               onPressed: () => _revoke(d),
-                              child: const Text('Revoke',
+                              child: const Text('Cabut',
                                   style:
                                       TextStyle(color: Colors.redAccent)),
                             ),
@@ -532,12 +522,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
-              'About Pyre LAN sync:\n'
-              'When the server is on, paired phones and browser tabs can '
-              'read + write the same characters, chats, personas, and '
-              'lorebooks as this PC. Data stays on your LAN — no cloud, '
-              'no relay, no telemetry. The server only opens its port '
-              'while this toggle is ON.',
+              'Tentang sinkron LAN Pyre:\nSaat server menyala, ponsel dan tab browser yang terpasang bisa membaca + menulis karakter, chat, persona, dan lorebook yang sama dengan PC ini. Data tetap di LAN-mu — tanpa cloud, tanpa relay, tanpa telemetri. Server hanya membuka port-nya selama sakelar ini AKTIF.',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -641,21 +626,21 @@ class _PairModalState extends State<_PairModal> {
                 children: [
                   const Icon(Icons.qr_code_2, size: 22),
                   const SizedBox(width: 8),
-                  const Text('Pair new device',
+                  const Text('Pasangkan perangkat baru',
                       style: TextStyle(
                           fontSize: 17, fontWeight: FontWeight.w600)),
                   const Spacer(),
                   IconButton(
                     icon: const Icon(Icons.close, size: 20),
                     onPressed: () => Navigator.of(context).pop(),
-                    tooltip: 'Close',
+                    tooltip: 'Tutup',
                   ),
                 ],
               ),
               const SizedBox(height: 8),
               if (expired)
                 const Text(
-                  'This token has expired. Close and tap "Pair new" again.',
+                  'Token ini telah kedaluwarsa. Tutup dan ketuk "Pasangkan baru" lagi.',
                   style: TextStyle(color: Colors.orangeAccent),
                 )
               else ...[
@@ -675,10 +660,7 @@ class _PairModalState extends State<_PairModal> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Open Pyre on your phone → More → Connect to LAN → '
-                  'Scan QR. Token expires in '
-                  '${minutes.toString().padLeft(2, '0')}:'
-                  '${seconds.toString().padLeft(2, '0')}.',
+                  'Buka Pyre di ponselmu → Lainnya → Hubungkan ke LAN → Pindai QR. Token kedaluwarsa dalam ${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}.',
                   style: TextStyle(
                     color: EmberColors.textMid,
                     fontSize: 12,
@@ -688,7 +670,7 @@ class _PairModalState extends State<_PairModal> {
                 Divider(color: EmberColors.stroke),
                 const SizedBox(height: 8),
                 Text(
-                  'No camera (web/PWA)? Type these into the manual form:',
+                  'Tidak ada kamera (web/PWA)? Ketik ini ke formulir manual:',
                   style:
                       TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
@@ -732,7 +714,7 @@ class _PairModalState extends State<_PairModal> {
               Clipboard.setData(ClipboardData(text: value));
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                    content: Text('$label copied'),
+                    content: Text('$label disalin'),
                     duration: const Duration(seconds: 1)),
               );
             },

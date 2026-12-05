@@ -64,8 +64,8 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
           // clothing, conditions, possessions, facts; locked facts; per-
           // entity seed; authoritative re-injection every turn).
           const HowItWorksCard(
-            title: 'How the Live Sheet works',
-            subtitle: 'What it is, how it tracks, controls.',
+            title: 'Cara kerja Live Sheet',
+            subtitle: 'Apa itu, cara melacak, kontrol.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -144,20 +144,17 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
                 setState(() => _newChatsEnabled = v);
                 _commit();
               },
-              title: const Text('New chats start with the Live Sheet on'),
+              title: const Text('Chat baru mulai dengan Live Sheet aktif'),
               subtitle: const Text(
-                  'When off, a brand-new chat begins with state-tracking '
-                  'disabled. Existing chats and the per-chat toggle are '
-                  'unaffected; manual "Update state now" always works.'),
+                  'Saat nonaktif, chat baru dimulai dengan pelacakan status dimatikan. Chat yang sudah ada dan sakelar per-chat tidak terpengaruh; "Perbarui status sekarang" manual selalu berfungsi.'),
             ),
           ),
           // ── Auto-update cadence ───────────────────────────────────────
           SliderCard(
-            label: 'Auto-update every',
+            label: 'Perbarui otomatis tiap',
             subtitle: _autoEvery <= 0
-                ? 'Auto-update disabled — use "Update state now" manually.'
-                : 'Pyre updates the sheet every $_autoEvery character turns. '
-                    '0 disables auto-update.',
+                ? 'Pembaruan otomatis nonaktif — pakai "Perbarui status sekarang" secara manual.'
+                : 'Pyre memperbarui sheet tiap $_autoEvery giliran karakter. 0 menonaktifkan pembaruan otomatis.',
             value: _autoEvery.toDouble(),
             min: 0,
             max: 30,

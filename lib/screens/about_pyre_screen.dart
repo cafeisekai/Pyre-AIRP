@@ -69,8 +69,8 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
       SnackBar(
         content: Text(
           _stabilityOn
-              ? 'Stability mode will apply the next time you start Pyre.'
-              : 'Stability mode off — restart Pyre to return to normal.',
+              ? 'Mode stabilitas akan berlaku saat Pyre dimulai ulang.'
+              : 'Mode stabilitas dimatikan — mulai ulang Pyre untuk kembali normal.',
         ),
       ),
     );
@@ -82,7 +82,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open link.')),
+        const SnackBar(content: Text('Tidak bisa membuka tautan.')),
       );
     }
   }
@@ -90,7 +90,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About Pyre')),
+      appBar: AppBar(title: const Text('Tentang Pyre')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
@@ -129,17 +129,13 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                   ),
                   const SizedBox(height: 12),
                   const Text(
-                    'A powerful, private roleplay frontend.',
+                    'Frontend roleplay yang kuat dan privat.',
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 14),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'BYOK: bring your own API key. All characters, '
-                    'chats, presets and lorebooks live on this '
-                    'device. Pyre connects directly to the AI '
-                    'provider you configure — there\'s no Pyre '
-                    'backend in between.',
+                    'BYOK: bawa kunci API sendiri. Semua karakter, chat, preset, dan lorebook tersimpan di perangkat ini. Pyre terhubung langsung ke penyedia AI yang kamu atur — tidak ada server Pyre di antaranya.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -148,8 +144,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Imports SillyTavern v1/v2 cards, presets, and '
-                    'lorebooks. Browses botbooru.com inside the app.',
+                    'Mengimpor kartu, preset, dan lorebook SillyTavern v1/v2. Menjelajah botbooru.com di dalam aplikasi.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -166,7 +161,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
           Padding(
             padding: EdgeInsets.fromLTRB(4, 4, 4, 8),
             child: Text(
-              'Privacy',
+              'Privasi',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -182,7 +177,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Pyre collects nothing',
+                    'Pyre tidak mengumpulkan apa pun',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -190,9 +185,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'No analytics, no telemetry, no crash reports — '
-                    'nothing leaves your device. There\'s no Pyre '
-                    'server and no account.',
+                    'Tanpa analitik, tanpa telemetri, tanpa laporan crash — tidak ada yang keluar dari perangkatmu. Tidak ada server Pyre dan tidak ada akun.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -201,9 +194,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Your characters, chats and keys live only on your '
-                    'device — and, if you turn it on, sync directly to '
-                    'your other devices over your own network.',
+                    'Karakter, chat, dan kuncimu hanya ada di perangkatmu — dan, bila kamu mengaktifkannya, disinkronkan langsung ke perangkat lain lewat jaringanmu sendiri.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -220,7 +211,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
           Padding(
             padding: EdgeInsets.fromLTRB(4, 4, 4, 8),
             child: Text(
-              'Legal & support',
+              'Hukum & dukungan',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -235,9 +226,9 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                 ListTile(
                   leading: Icon(Icons.coffee_outlined,
                       color: EmberColors.primary),
-                  title: const Text('Support Pyre'),
+                  title: const Text('Dukung Pyre'),
                   subtitle: Text(
-                    'Free, obviously. Throw a coffee on the bonfire if you want.',
+                    'Gratis, tentu saja. Lempar secangkir kopi ke api unggun kalau mau.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -250,7 +241,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                 ListTile(
                   leading: Icon(Icons.shield_outlined,
                       color: EmberColors.primary),
-                  title: const Text('Privacy Policy'),
+                  title: const Text('Kebijakan Privasi'),
                   trailing: Icon(Icons.open_in_new,
                       size: 18, color: EmberColors.textDim),
                   onTap: () => _open(_privacyPolicyUrl),
@@ -260,7 +251,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                 ListTile(
                   leading: Icon(Icons.description_outlined,
                       color: EmberColors.primary),
-                  title: const Text('Terms of Use'),
+                  title: const Text('Ketentuan Penggunaan'),
                   trailing: Icon(Icons.open_in_new,
                       size: 18, color: EmberColors.textDim),
                   onTap: () => _open(_termsOfServiceUrl),
@@ -270,7 +261,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                 ListTile(
                   leading: Icon(Icons.help_outline,
                       color: EmberColors.primary),
-                  title: const Text('Help & support'),
+                  title: const Text('Bantuan & dukungan'),
                   trailing: Icon(Icons.open_in_new,
                       size: 18, color: EmberColors.textDim),
                   onTap: () => _open(_supportUrl),
@@ -291,7 +282,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
             Padding(
               padding: EdgeInsets.fromLTRB(4, 4, 4, 8),
               child: Text(
-                'Troubleshooting',
+                'Pemecahan masalah',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -311,12 +302,9 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                       onChanged: _setStability,
                       contentPadding:
                           const EdgeInsets.symmetric(horizontal: 12),
-                      title: const Text('Stability mode'),
+                      title: const Text('Mode stabilitas'),
                       subtitle: Text(
-                        'For rare crashes during heavy use on some NVIDIA '
-                        'setups (often when the GeForce overlay is on). Uses a '
-                        'safer graphics + accessibility path. Takes effect '
-                        'after you restart Pyre.',
+                        'Untuk crash langka saat pemakaian berat di beberapa perangkat NVIDIA (sering saat overlay GeForce aktif). Memakai jalur grafis + aksesibilitas yang lebih aman. Berlaku setelah Pyre dimulai ulang.',
                         style: TextStyle(
                             color: EmberColors.textMid,
                             fontSize: 12,
@@ -326,8 +314,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                     Padding(
                       padding: EdgeInsets.fromLTRB(16, 2, 16, 6),
                       child: Text(
-                        'Tip: if crashes continue, turning off the NVIDIA '
-                        'in-game overlay for Pyre is the most reliable fix.',
+                        'Tips: jika crash berlanjut, mematikan overlay in-game NVIDIA untuk Pyre adalah solusi paling andal.',
                         style: TextStyle(
                             color: EmberColors.textDim,
                             fontSize: 11,

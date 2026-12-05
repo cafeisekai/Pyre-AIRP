@@ -104,14 +104,14 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Customize Chat')),
+      appBar: AppBar(title: const Text('Atur Chat')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How customizing the chat works',
-            subtitle: 'Bubbles, background, and the scene-aware mode.',
+            title: 'Cara kerja pengaturan chat',
+            subtitle: 'Bubble, latar belakang, dan mode sadar-adegan.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -175,12 +175,12 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('Bubble opacity',
+                            const Text('Opasitas bubble',
                                 style: TextStyle(
                                     fontWeight: FontWeight.w600)),
                             const SizedBox(height: 2),
                             Text(
-                              'How visible the message background is over the character art.',
+                              'Seberapa terlihat latar pesan di atas gambar karakter.',
                               style: TextStyle(
                                   color: EmberColors.textMid, fontSize: 12),
                             ),
@@ -228,17 +228,17 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Message bubbles',
+                  const Text('Bubble pesan',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'Tune the look of your bubbles. Leave everything as-is for the default style.',
+                    'Atur tampilan bubble-mu. Biarkan apa adanya untuk gaya default.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
                   const SizedBox(height: 16),
                   // User bubble color
-                  const Text('Your bubble color',
+                  const Text('Warna bubble-mu',
                       style: TextStyle(fontSize: 13)),
                   const SizedBox(height: 6),
                   BubbleColorRow(
@@ -251,7 +251,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   ),
                   const SizedBox(height: 16),
                   // AI bubble color
-                  const Text('Character bubble color',
+                  const Text('Warna bubble karakter',
                       style: TextStyle(fontSize: 13)),
                   const SizedBox(height: 6),
                   BubbleColorRow(
@@ -265,7 +265,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   const SizedBox(height: 16),
                   // Corner radius
                   _SliderRow(
-                    label: 'Corner radius',
+                    label: 'Radius sudut',
                     value: _draft.bubbleCornerRadius,
                     min: 0,
                     max: 24,
@@ -278,7 +278,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   ),
                   // Border width
                   _SliderRow(
-                    label: 'Border width',
+                    label: 'Lebar garis tepi',
                     value: _draft.bubbleBorderWidth,
                     min: 0,
                     max: 3,
@@ -292,7 +292,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   // Border color — only meaningful when a border is drawn.
                   if (_draft.bubbleBorderWidth > 0) ...[
                     const SizedBox(height: 4),
-                    const Text('Border color',
+                    const Text('Warna garis tepi',
                         style: TextStyle(fontSize: 13)),
                     const SizedBox(height: 6),
                     BubbleColorRow(
@@ -307,7 +307,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   ],
                   // Bubble text size
                   _SliderRow(
-                    label: 'Bubble text size',
+                    label: 'Ukuran teks bubble',
                     value: _draft.bubbleTextScale,
                     min: 0.8,
                     max: 1.4,
@@ -323,7 +323,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   // assets, no new deps. Chip labels render IN their family
                   // so the row previews itself.
                   const SizedBox(height: 8),
-                  Text('Bubble font',
+                  Text('Font bubble',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 13)),
                   const SizedBox(height: 6),
@@ -351,7 +351,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   const SizedBox(height: 8),
                   // Background blur (frosted glass behind the bubble)
                   _SliderRow(
-                    label: 'Background blur',
+                    label: 'Blur latar',
                     value: _draft.bubbleBlurSigma,
                     min: 0,
                     max: 12,
@@ -378,11 +378,11 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Chat background',
+                  const Text('Latar belakang chat',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'What image (if any) sits behind the message bubbles.',
+                    'Gambar apa (jika ada) yang berada di belakang bubble pesan.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -468,8 +468,8 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                           icon: const Icon(Icons.upload, size: 16),
                           label: Text(_draft.customBackgroundDataUrl ==
                                   null
-                              ? 'Choose image'
-                              : 'Replace image'),
+                              ? 'Pilih gambar'
+                              : 'Ganti gambar'),
                           onPressed: _pickCustomBackground,
                         ),
                         const SizedBox(width: 8),
@@ -477,7 +477,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                           TextButton.icon(
                             icon: Icon(Icons.delete_outline,
                                 size: 16, color: EmberColors.danger),
-                            label: Text('Clear',
+                            label: Text('Hapus',
                                 style: TextStyle(
                                     color: EmberColors.danger)),
                             onPressed: () {
@@ -496,7 +496,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                     Row(
                       children: [
                         const Expanded(
-                          child: Text('Background opacity',
+                          child: Text('Opasitas latar belakang',
                               style: TextStyle(fontSize: 13)),
                         ),
                         Text(
@@ -529,11 +529,11 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                     ),
                     // Wave CY.18.203: background fit picker.
                     const SizedBox(height: 16),
-                    const Text('Background fit',
+                    const Text('Penyesuaian latar belakang',
                         style: TextStyle(fontSize: 13)),
                     const SizedBox(height: 2),
                     Text(
-                      'Contain shows the whole image — most useful on wide windows with a portrait image.',
+                      'Contain menampilkan seluruh gambar — paling berguna di jendela lebar dengan gambar potret.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 11),
                     ),
@@ -557,11 +557,11 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: SwitchListTile(
               title: const Text(
-                'Hide model reasoning',
+                'Sembunyikan penalaran model',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
-                'Hide <think>…</think> blocks from reasoning models (DeepSeek-R1 etc.) without affecting generation.',
+                'Sembunyikan blok <think>…</think> dari model penalar (DeepSeek-R1 dll.) tanpa memengaruhi pembuatan balasan.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
               value: _draft.hideReasoning,

@@ -47,7 +47,7 @@ Future<void> runStBulkImport(BuildContext context, AppStore store) async {
       withData: true,
     );
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text('Could not open picker: $e')));
+    messenger.showSnackBar(SnackBar(content: Text('Tidak bisa membuka pemilih: $e')));
     return;
   }
   if (result == null || result.files.isEmpty) return;
@@ -121,7 +121,7 @@ Future<void> _runBackupImport(
   final bytes = file.bytes;
   if (bytes == null) {
     messenger.showSnackBar(
-      const SnackBar(content: Text('Could not read the backup file.')),
+      const SnackBar(content: Text('Tidak bisa membaca file cadangan.')),
     );
     return;
   }
@@ -133,7 +133,7 @@ Future<void> _runBackupImport(
   } catch (e) {
     if (!context.mounted) return;
     messenger.showSnackBar(
-      SnackBar(content: Text('Could not read the backup: $e')),
+      SnackBar(content: Text('Tidak bisa membaca cadangan: $e')),
     );
     return;
   }
@@ -390,7 +390,7 @@ Future<void> _showBackupSummary(
         children: [
           Icon(Icons.download_done, color: EmberColors.primary, size: 22),
           SizedBox(width: 10),
-          Expanded(child: Text('SillyTavern backup imported')),
+          Expanded(child: Text('Cadangan SillyTavern diimpor')),
         ],
       ),
       content: SingleChildScrollView(
@@ -419,7 +419,7 @@ Future<void> _showBackupSummary(
       actions: [
         FilledButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Done'),
+          child: const Text('Selesai'),
         ),
       ],
     ),
@@ -550,7 +550,7 @@ Future<void> _showSummary(
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Import from SillyTavern',
+                        'Impor dari SillyTavern',
                         style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w700,
                             ),
@@ -594,7 +594,7 @@ Future<void> _showSummary(
                     width: double.infinity,
                     child: FilledButton(
                       onPressed: () => Navigator.pop(sheet),
-                      child: const Text('Done'),
+                      child: const Text('Selesai'),
                     ),
                   ),
                 ),

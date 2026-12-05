@@ -564,12 +564,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           CreatorMessage(
             role: 'assistant',
             content:
-                'I\'ve loaded **${book.name}** — its ${book.entries.length} '
-                'entr${book.entries.length == 1 ? 'y is' : 'ies are'} on the '
-                'canvas beside this chat. Tell me what to add or change '
-                '("add an entry about the northern war", "make the tavern '
-                'entry also trigger on \'inn\'") — drafts appear for review, '
-                'and Save updates this lorebook in place.',
+                'Aku sudah memuat **${book.name}** — ${book.entries.length} entri-nya ada di kanvas di samping chat ini. Katakan apa yang mau ditambah atau diubah ("tambah entri tentang perang utara", "buat entri kedai juga terpicu oleh \'inn\'") — draf muncul untuk ditinjau, dan Simpan memperbarui lorebook ini di tempat.',
           ),
         ]);
         setState(() {
@@ -645,13 +640,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           CreatorMessage(
             role: 'assistant',
             content:
-                'I\'ve loaded **${character.name}** — every field is in '
-                'the sheet already. Tell me what you want to change '
-                '(examples: "make her younger", "rewrite the scenario to '
-                'be in a fantasy setting", "tone down the NSFW tags", '
-                '"add a sister character to the background"). When you\'re '
-                'ready, just say so (or type **/build**) and I\'ll rebuild '
-                'the sheet with your change applied — everything else stays put.',
+                'Aku sudah memuat **${character.name}** — semua kolom sudah ada di sheet. Katakan apa yang ingin diubah (contoh: "buat dia lebih muda", "tulis ulang skenario di latar fantasi", "kurangi tag NSFW", "tambahkan karakter kakak perempuan di latar belakang"). Setelah siap, katakan saja (atau ketik **/build**) dan aku akan membangun ulang sheet dengan perubahanmu — semua yang lain tetap.',
           ),
         ]);
         setState(() {
@@ -879,7 +868,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         CreatorMessage(
           role: 'assistant',
           content:
-              '$_embeddedLorebookStartMarker for this $targetLabel. Tell me what world facts, places, factions, rules, or NPC lore should become entries. Type /entry when one is ready; I will add it to the Sheet instead of opening another screen.',
+              '$_embeddedLorebookStartMarker untuk $targetLabel ini. Katakan fakta dunia, tempat, faksi, aturan, atau lore NPC apa yang harus jadi entri. Ketik /entry saat satu sudah siap; aku akan menambahkannya ke Sheet, bukan membuka layar lain.',
         ),
       );
     store.updateCreatorSessionMessages(id, messages);
@@ -1913,7 +1902,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       final messenger = ScaffoldMessenger.of(context);
       if (_structuredBuilding || _generating) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Already building the sheet…')),
+          const SnackBar(content: Text('Sheet sedang dibangun…')),
         );
         return;
       }
@@ -1922,8 +1911,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         messenger.showSnackBar(
           const SnackBar(
             content: Text(
-              'Nothing to build yet — start a character, '
-              'scenario, or persona first.',
+              'Belum ada yang dibangun — mulai karakter, skenario, atau persona dulu.',
             ),
           ),
         );
@@ -1936,8 +1924,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         SnackBar(
           content: Text(
             creatorLastBuildFailed(_sessionCanvas(store))
-                ? 'Re-running the full build (the last one failed)…'
-                : 'Building the sheet…',
+                ? 'Menjalankan ulang build penuh (yang terakhir gagal)…'
+                : 'Membangun sheet…',
           ),
         ),
       );
@@ -2230,7 +2218,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (id == null) return;
     if (provider == null) {
       _finishWithError(
-        'No provider configured. Open "More → API Connections".',
+        'Belum ada penyedia yang diatur. Buka "Lainnya → Koneksi API".',
       );
       return;
     }
@@ -2442,7 +2430,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final provider = store.creatorProvider;
     if (provider == null) {
       _finishWithError(
-        'No provider configured. Open "More → API Connections".',
+        'Belum ada penyedia yang diatur. Buka "Lainnya → Koneksi API".',
         reply: reply,
       );
       return;
@@ -2782,27 +2770,27 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               ListTile(
                 leading: Icon(Icons.badge_outlined,
                     color: EmberColors.primary),
-                title: const Text('Character from library'),
+                title: const Text('Karakter dari pustaka'),
                 onTap: () => Navigator.pop(sheet, 'char'),
               ),
             if (hasPersonas)
               ListTile(
                 leading: Icon(Icons.person_outline,
                     color: EmberColors.primary),
-                title: const Text('Persona from library'),
+                title: const Text('Persona dari pustaka'),
                 onTap: () => Navigator.pop(sheet, 'persona'),
               ),
             if (hasLorebooks)
               ListTile(
                 leading: Icon(Icons.menu_book_outlined,
                     color: EmberColors.primary),
-                title: const Text('Lorebook from library'),
+                title: const Text('Lorebook dari pustaka'),
                 onTap: () => Navigator.pop(sheet, 'lorebook'),
               ),
             ListTile(
               leading:
                   Icon(Icons.folder_open_outlined, color: EmberColors.primary),
-              title: const Text('Browse device'),
+              title: const Text('Jelajahi perangkat'),
               onTap: () => Navigator.pop(sheet, 'device'),
             ),
           ],
@@ -2830,8 +2818,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final pickedId = await navigator.push<String>(
       MaterialPageRoute(
         builder: (_) => const PersonaPickerScreen(
-          title: 'Attach a persona',
-          subtitle: 'Pick a persona to hand the Creator as a reference.',
+          title: 'Lampirkan persona',
+          subtitle: 'Pilih persona untuk diberikan ke Creator sebagai referensi.',
           showCurrentSelection: false,
         ),
       ),
@@ -2873,7 +2861,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Attach a lorebook',
+                  'Lampirkan lorebook',
                   style: TextStyle(
                     color: EmberColors.textHigh,
                     fontSize: 16,
@@ -2926,8 +2914,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final pickedId = await navigator.push<String>(
       MaterialPageRoute(
         builder: (_) => const CharacterPickerScreen(
-          title: 'Attach a card',
-          subtitle: 'Pick a character to hand the Creator as a reference.',
+          title: 'Lampirkan kartu',
+          subtitle: 'Pilih karakter untuk diberikan ke Creator sebagai referensi.',
         ),
       ),
     );
@@ -2963,7 +2951,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       final bytes = f.bytes;
       if (bytes == null) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Could not read file bytes.')),
+          const SnackBar(content: Text('Tidak bisa membaca byte file.')),
         );
         return;
       }
@@ -2975,14 +2963,14 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             : parseCharaCardPng(bytes);
       } catch (e) {
         messenger.showSnackBar(
-          SnackBar(content: Text('Not a valid chara_card_v2 file: $e')),
+          SnackBar(content: Text('Bukan file chara_card_v2 yang valid: $e')),
         );
         return;
       }
       final extracted = buildCardReferenceExtract(f.name, card.raw);
       await _stageCardAttachment(filename: f.name, extracted: extracted);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Attach failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Gagal melampirkan: $e')));
     }
   }
 
@@ -2995,14 +2983,11 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (extracted.length > _bigFileThreshold && mounted) {
       final ok = await confirmDelete(
         context,
-        title: 'Big reference card',
+        title: 'Kartu referensi besar',
         message:
-            'This card is ${(extracted.length / 1000).toStringAsFixed(0)}k chars '
-            '(~${(extracted.length / 4 / 1000).toStringAsFixed(0)}k tokens). '
-            'Some models may reject the request. Pyre never truncates — '
-            'the full content will be sent. Continue?',
-        confirmLabel: 'Attach',
-        cancelLabel: 'Cancel',
+            'Kartu ini ${(extracted.length / 1000).toStringAsFixed(0)}k karakter (~${(extracted.length / 4 / 1000).toStringAsFixed(0)}k token). Beberapa model mungkin menolak permintaan. Pyre tidak pernah memotong — seluruh isi akan dikirim. Lanjutkan?',
+        confirmLabel: 'Lampirkan',
+        cancelLabel: 'Batal',
       );
       if (!ok) return;
     }
@@ -3034,7 +3019,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       messenger.showSnackBar(
         const SnackBar(
           content: Text(
-            'No provider configured. Open "More → API Connections".',
+            'Belum ada penyedia yang diatur. Buka "Lainnya → Koneksi API".',
           ),
         ),
       );
@@ -3074,7 +3059,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       setState(() => _pendingAttachments.add(pending));
       // Wave AY: greeting is now static (see _greeting).
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Attach failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Gagal melampirkan: $e')));
     }
   }
 
@@ -3095,7 +3080,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       final bytes = f.bytes;
       if (bytes == null) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('Could not read file bytes.')),
+          const SnackBar(content: Text('Tidak bisa membaca byte file.')),
         );
         return;
       }
@@ -3110,7 +3095,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             messenger.showSnackBar(
               const SnackBar(
                 content: Text(
-                  'PDF appears to be image-only (scanned). Pyre can\'t OCR it — paste the relevant text as a .txt or .md instead.',
+                  'PDF tampaknya hanya berisi gambar (hasil pindai). Pyre tidak bisa OCR — tempel teks yang relevan sebagai .txt atau .md.',
                 ),
                 duration: Duration(seconds: 6),
               ),
@@ -3119,7 +3104,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           }
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('Could not parse the PDF: $e')),
+            SnackBar(content: Text('Tidak bisa mengurai PDF: $e')),
           );
           return;
         }
@@ -3128,7 +3113,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           content = utf8.decode(bytes);
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('File is not valid UTF-8 text: $e')),
+            SnackBar(content: Text('File bukan teks UTF-8 yang valid: $e')),
           );
           return;
         }
@@ -3140,14 +3125,11 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (extracted.length > _bigFileThreshold && mounted) {
         final ok = await confirmDelete(
           context,
-          title: 'Big reference document',
+          title: 'Dokumen referensi besar',
           message:
-              'This file is ${(extracted.length / 1000).toStringAsFixed(0)}k chars '
-              '(~${(extracted.length / 4 / 1000).toStringAsFixed(0)}k tokens). '
-              'Some models may reject the request. Pyre never truncates — '
-              'the full content will be sent. Continue?',
-          confirmLabel: 'Attach',
-          cancelLabel: 'Cancel',
+              'File ini ${(extracted.length / 1000).toStringAsFixed(0)}k karakter (~${(extracted.length / 4 / 1000).toStringAsFixed(0)}k token). Beberapa model mungkin menolak permintaan. Pyre tidak pernah memotong — seluruh isi akan dikirim. Lanjutkan?',
+          confirmLabel: 'Lampirkan',
+          cancelLabel: 'Batal',
         );
         if (!ok) return;
       }
@@ -3163,7 +3145,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       });
       // Wave AY: greeting is now static (see _greeting).
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Attach failed: $e')));
+      messenger.showSnackBar(SnackBar(content: Text('Gagal melampirkan: $e')));
     }
   }
 
@@ -3208,7 +3190,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: Text('Edit ${_humanLabel(key)}'),
+        title: Text('Ubah ${_humanLabel(key)}'),
         content: SizedBox(
           width: double.maxFinite,
           child: Column(
@@ -3219,7 +3201,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 Padding(
                   padding: EdgeInsets.only(bottom: 8),
                   child: Text(
-                    'One item per line.',
+                    'Satu item per baris.',
                     style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                   ),
                 )
@@ -3227,7 +3209,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 Padding(
                   padding: EdgeInsets.only(bottom: 8),
                   child: Text(
-                    'JSON object. Invalid JSON keeps the previous value.',
+                    'Objek JSON. JSON tidak valid mempertahankan nilai sebelumnya.',
                     style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                   ),
                 ),
@@ -3248,11 +3230,11 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctl.text),
-            child: const Text('Save'),
+            child: const Text('Simpan'),
           ),
         ],
       ),
@@ -3326,7 +3308,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           final maxHeight = MediaQuery.of(ctx).size.height * 0.88;
           return AlertDialog(
             backgroundColor: EmberColors.bgPanel,
-            title: Text('Edit lore entry ${index + 1}'),
+            title: Text('Ubah entri lore ${index + 1}'),
             content: SizedBox(
               width: double.maxFinite,
               child: ConstrainedBox(
@@ -3340,8 +3322,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         minLines: 1,
                         maxLines: 3,
                         decoration: const InputDecoration(
-                          labelText: 'Trigger keywords',
-                          helperText: 'Comma-separated',
+                          labelText: 'Kata kunci pemicu',
+                          helperText: 'Dipisah koma',
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -3350,8 +3332,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         minLines: 1,
                         maxLines: 3,
                         decoration: const InputDecoration(
-                          labelText: 'Secondary keywords',
-                          helperText: 'Optional comma-separated filters',
+                          labelText: 'Kata kunci sekunder',
+                          helperText: 'Filter opsional dipisah koma',
                         ),
                         onChanged: (_) => setLocal(() {}),
                       ),
@@ -3359,23 +3341,23 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         const SizedBox(height: 10),
                         DropdownButtonFormField<LoreSelectiveLogic>(
                           initialValue: logic,
-                          decoration: const InputDecoration(labelText: 'Logic'),
+                          decoration: const InputDecoration(labelText: 'Logika'),
                           items: const [
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.andAny,
-                              child: Text('Any of these'),
+                              child: Text('Salah satu dari ini'),
                             ),
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.andAll,
-                              child: Text('All of these'),
+                              child: Text('Semua dari ini'),
                             ),
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.notAny,
-                              child: Text('None of these'),
+                              child: Text('Tidak satu pun dari ini'),
                             ),
                             DropdownMenuItem(
                               value: LoreSelectiveLogic.notAll,
-                              child: Text('Not all of these'),
+                              child: Text('Tidak semua dari ini'),
                             ),
                           ],
                           onChanged: (v) => setLocal(
@@ -3389,27 +3371,27 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         minLines: 5,
                         maxLines: 12,
                         decoration: const InputDecoration(
-                          labelText: 'Content to inject',
+                          labelText: 'Isi yang disuntikkan',
                           border: OutlineInputBorder(),
                         ),
                       ),
                       CheckboxListTile(
                         contentPadding: EdgeInsets.zero,
                         value: constant,
-                        title: const Text('Always inject (constant)'),
+                        title: const Text('Selalu suntikkan (konstan)'),
                         onChanged: (v) => setLocal(() => constant = v ?? false),
                       ),
                       TextField(
                         controller: orderCtl,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
-                          labelText: 'Order',
-                          helperText: 'Higher priority entries inject later',
+                          labelText: 'Urutan',
+                          helperText: 'Entri berprioritas lebih tinggi disuntikkan belakangan',
                         ),
                       ),
                       Row(
                         children: [
-                          const Expanded(child: Text('Case sensitive')),
+                          const Expanded(child: Text('Peka huruf besar-kecil')),
                           TextButton(
                             onPressed: () => setLocal(
                               () => caseSensitive = triNext(caseSensitive),
@@ -3420,7 +3402,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                       ),
                       Row(
                         children: [
-                          const Expanded(child: Text('Match whole words')),
+                          const Expanded(child: Text('Cocokkan kata utuh')),
                           TextButton(
                             onPressed: () => setLocal(
                               () => matchWholeWords = triNext(matchWholeWords),
@@ -3432,7 +3414,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         value: useProbability,
-                        title: const Text('Use trigger chance'),
+                        title: const Text('Pakai peluang pemicu'),
                         onChanged: (v) => setLocal(() => useProbability = v),
                       ),
                       if (useProbability)
@@ -3469,15 +3451,15 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                   delete = true;
                   Navigator.pop(ctx, true);
                 },
-                child: const Text('Delete'),
+                child: const Text('Hapus'),
               ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel'),
+                child: const Text('Batal'),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Save'),
+                child: const Text('Simpan'),
               ),
             ],
           );
@@ -3560,7 +3542,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'Alternative Greetings',
+                          'Salam Alternatif',
                           style: TextStyle(
                             color: EmberColors.textHigh,
                             fontSize: 17,
@@ -3579,9 +3561,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 Padding(
                   padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
                   child: Text(
-                    'Extra opening scenes the runtime can pick between. '
-                    'Each one stands alone — same **bold** / *italic* '
-                    'discipline as the canonical first message.',
+                    'Adegan pembuka tambahan yang bisa dipilih runtime. Masing-masing berdiri sendiri — disiplin **tebal** / *miring* yang sama seperti pesan pertama utama.',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 12,
@@ -3609,7 +3589,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'GREETING ${i + 1}',
+                                  'SALAM ${i + 1}',
                                   style: TextStyle(
                                     color: EmberColors.primary.withValues(
                                       alpha: 0.8,
@@ -3626,7 +3606,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                                   size: 18,
                                 ),
                                 color: EmberColors.textMid,
-                                tooltip: 'Remove this greeting',
+                                tooltip: 'Hapus salam ini',
                                 onPressed: controllers.length > 1
                                     ? () {
                                         setLocal(() {
@@ -3695,7 +3675,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.add, size: 18),
-                      label: const Text('Add greeting'),
+                      label: const Text('Tambah salam'),
                       onPressed: () {
                         setLocal(() {
                           controllers.add(TextEditingController());
@@ -3711,12 +3691,12 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     children: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
-                        child: const Text('Cancel'),
+                        child: const Text('Batal'),
                       ),
                       const SizedBox(width: 4),
                       ElevatedButton(
                         onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('Save'),
+                        child: const Text('Simpan'),
                       ),
                     ],
                   ),
@@ -3894,7 +3874,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             if (canRetry)
               ListTile(
                 leading: Icon(Icons.refresh, color: EmberColors.primary),
-                title: const Text('Retry (regenerate this reply)'),
+                title: const Text('Coba lagi (buat ulang balasan ini)'),
                 onTap: () {
                   Navigator.pop(sheet);
                   _retry();
@@ -3902,21 +3882,21 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               ),
             ListTile(
               leading: const Icon(Icons.copy),
-              title: const Text('Copy text'),
+              title: const Text('Salin teks'),
               onTap: () async {
                 Navigator.pop(sheet);
                 await Clipboard.setData(ClipboardData(text: m.content));
                 messenger.showSnackBar(
-                  const SnackBar(content: Text('Copied.')),
+                  const SnackBar(content: Text('Tersalin.')),
                 );
               },
             ),
             if (isUser)
               ListTile(
                 leading: const Icon(Icons.edit_outlined),
-                title: const Text('Edit + re-run from here'),
+                title: const Text('Ubah + jalankan ulang dari sini'),
                 subtitle: Text(
-                  'Replaces your message and drops everything that came after — the assistant generates a fresh reply.',
+                  'Mengganti pesanmu dan membuang semua yang datang sesudahnya — asisten membuat balasan baru.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                 ),
                 onTap: () {
@@ -3934,12 +3914,12 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     color: EmberColors.danger,
                   ),
                   title: Text(
-                    cascade ? 'Delete this and after' : 'Delete just this',
+                    cascade ? 'Hapus ini dan sesudahnya' : 'Hapus yang ini saja',
                     style: TextStyle(color: EmberColors.danger),
                   ),
                   subtitle: cascade
                       ? Text(
-                          'Chat Settings → Delete behavior is on "This and after".',
+                          'Pengaturan Chat → Perilaku hapus diatur ke "Ini dan sesudahnya".',
                           style: TextStyle(
                             color: EmberColors.textMid,
                             fontSize: 11,
@@ -3951,9 +3931,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     if (cascade) {
                       final ok = await confirmDelete(
                         context,
-                        title: 'Delete this and all messages after?',
+                        title: 'Hapus ini dan semua pesan sesudahnya?',
                         message:
-                            'You\'ll lose this message and every reply that came after it.',
+                            'Kamu akan kehilangan pesan ini dan setiap balasan setelahnya.',
                       );
                       if (!ok) return;
                     }
@@ -3979,7 +3959,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Edit your message'),
+        title: const Text('Ubah pesanmu'),
         content: TextField(
           controller: ctl,
           autofocus: true,
@@ -3990,11 +3970,11 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-            child: const Text('Save & re-run'),
+            child: const Text('Simpan & jalankan ulang'),
           ),
         ],
       ),
@@ -4151,7 +4131,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final visionProv = store.visionProvider;
     if (visionProv == null) {
       _finishWithError(
-        'No vision provider configured. Open More → API Connections.',
+        'Belum ada penyedia vision. Buka Lainnya → Koneksi API.',
       );
       return;
     }
@@ -4159,7 +4139,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     try {
       bytes = base64Decode(imageAttachment.imageDataUrl!.split(',').last);
     } catch (e) {
-      _finishWithError('Could not decode the image bytes for retry: $e');
+      _finishWithError('Tidak bisa mendekode byte gambar untuk dicoba ulang: $e');
       return;
     }
     final placeholder = CreatorMessage(role: 'assistant', content: '');
@@ -4313,7 +4293,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       messenger.showSnackBar(
         const SnackBar(
           content: Text(
-            'Nothing to save yet — build the card first (tell me when you\'re ready, or type /build).',
+            'Belum ada yang disimpan — bangun kartunya dulu (katakan saat siap, atau ketik /build).',
           ),
         ),
       );
@@ -4441,7 +4421,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     final messenger = ScaffoldMessenger.of(context);
     if (entries.isEmpty) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('Add at least one lore entry first.')),
+        const SnackBar(content: Text('Tambahkan setidaknya satu entri lore dulu.')),
       );
       return;
     }
@@ -4460,7 +4440,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Updated ${target.name}.'),
+          content: Text('${target.name} diperbarui.'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -4477,7 +4457,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     if (!mounted) return;
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Saved ${book.name} to Lorebooks.'),
+        content: Text('${book.name} disimpan ke Lorebook.'),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -4538,24 +4518,22 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Save your edits'),
+        title: const Text('Simpan suntinganmu'),
         content: Text(
-          'You\'re editing an existing $noun. Overwrite the original, or '
-          'save your changes as a new copy and leave the original $noun '
-          'untouched?',
+          'Kamu sedang mengubah $noun yang sudah ada. Timpa yang asli, atau simpan perubahanmu sebagai salinan baru dan biarkan $noun asli tak tersentuh?',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, _SaveMode.overwrite),
-            child: const Text('Overwrite original'),
+            child: const Text('Timpa yang asli'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, _SaveMode.copy),
-            child: const Text('Save as a copy'),
+            child: const Text('Simpan sebagai salinan'),
           ),
         ],
       ),
@@ -4639,7 +4617,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       if (mounted) Navigator.of(context).pop();
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Saved $name as a new persona.'),
+          content: Text('$name disimpan sebagai persona baru.'),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 3),
         ),
@@ -4688,8 +4666,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          'Saved ${name.isEmpty ? 'persona' : name} '
-          'to your personas.',
+          '${name.isEmpty ? 'persona' : name} disimpan ke persona-mu.',
         ),
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 3),
@@ -4729,7 +4706,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       c = characterFromCharaCard(cc);
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not build card from canvas: $e')),
+        SnackBar(content: Text('Tidak bisa membangun kartu dari kanvas: $e')),
       );
       return;
     }
@@ -4876,7 +4853,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         if (mounted) Navigator.of(context).pop();
         messenger.showSnackBar(
           SnackBar(
-            content: Text('Saved ${c.name} to your characters.'),
+            content: Text('${c.name} disimpan ke karakter-mu.'),
             behavior: SnackBarBehavior.floating,
             duration: const Duration(seconds: 3),
           ),
@@ -4891,7 +4868,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         if (avatarPng == null) {
           messenger.showSnackBar(
             const SnackBar(
-              content: Text('Pick an avatar before exporting as PNG.'),
+              content: Text('Pilih avatar sebelum mengekspor sebagai PNG.'),
             ),
           );
           return;
@@ -4920,7 +4897,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
             // Web has no filesystem — trigger a real browser download.
             downloadBytesToBrowser(pngBytes, filename, 'image/png');
             messenger.showSnackBar(
-              SnackBar(content: Text('Downloading $filename')),
+              SnackBar(content: Text('Mengunduh $filename')),
             );
           } else {
             final dir = await getApplicationDocumentsDirectory();
@@ -4934,13 +4911,13 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               await Share.shareXFiles(
                 [XFile(file.path, mimeType: 'image/png')],
                 subject: '${c.name} — Pyre card',
-                text: 'Character card exported from Pyre.',
+                text: 'Kartu karakter diekspor dari Pyre.',
               );
             } catch (e) {
               messenger.showSnackBar(
                 SnackBar(
                   content: Text(
-                    'Share failed: $e — file saved to ${file.path}',
+                    'Gagal membagikan: $e — file disimpan di ${file.path}',
                   ),
                 ),
               );
@@ -4948,7 +4925,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           }
         } catch (e) {
           messenger.showSnackBar(
-            SnackBar(content: Text('PNG export failed: $e')),
+            SnackBar(content: Text('Ekspor PNG gagal: $e')),
           );
         }
         break;
@@ -5005,24 +4982,24 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: EmberColors.bgPanel,
-        title: const Text('Rename session'),
+        title: const Text('Ganti nama sesi'),
         content: TextField(
           controller: ctl,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'Session title'),
+          decoration: const InputDecoration(hintText: 'Judul sesi'),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, null),
-            child: const Text('Cancel'),
+            child: const Text('Batal'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, ''),
-            child: const Text('Reset'),
+            child: const Text('Atur ulang'),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
-            child: const Text('Save'),
+            child: const Text('Simpan'),
           ),
         ],
       ),
@@ -5037,10 +5014,10 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
   Future<void> _deleteSessionPrompt(CreatorSession s) async {
     final ok = await confirmDelete(
       context,
-      title: 'Delete session?',
+      title: 'Hapus sesi?',
       message:
-          'This deletes the conversation and the canvas for "${s.derivedTitle()}". Saved characters are NOT removed.',
-      confirmLabel: 'Delete',
+          'Ini menghapus percakapan dan kanvas untuk "${s.derivedTitle()}". Karakter yang sudah disimpan TIDAK dihapus.',
+      confirmLabel: 'Hapus',
     );
     if (!ok) return;
     if (!mounted) return;
@@ -5108,8 +5085,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                 final n = store.creatorSessions.length;
                 return IconButton(
                   tooltip: n > 1
-                      ? 'Saved drafts & past sessions ($n)'
-                      : 'Saved drafts & sessions',
+                      ? 'Draf & sesi lalu tersimpan ($n)'
+                      : 'Draf & sesi tersimpan',
                   icon: const Icon(Icons.menu),
                   onPressed: () => _scaffoldKey.currentState?.openDrawer(),
                 );
@@ -5140,7 +5117,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
               ),
             ),
           IconButton(
-            tooltip: 'Creator help',
+            tooltip: 'Bantuan Creator',
             icon: const Icon(Icons.help_outline, size: 20),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(
@@ -5327,7 +5304,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                                     ),
                                     icon: const Icon(Icons.refresh, size: 14),
                                     label: const Text(
-                                      'Retry',
+                                      'Coba lagi',
                                       style: TextStyle(fontSize: 12),
                                     ),
                                     onPressed: _retry,
@@ -5393,7 +5370,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                             ),
                             SizedBox(width: 6),
                             Text(
-                              'Jump to bottom',
+                              'Lompat ke bawah',
                               style: TextStyle(
                                 color: EmberColors.primary,
                                 fontSize: 12,
@@ -5420,7 +5397,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
           Padding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
             child: Text(
-              'Tell me when to build the sheet, or type /build',
+              'Katakan kapan membangun sheet, atau ketik /build',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 11, color: EmberColors.textDim),
             ),
@@ -5484,7 +5461,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                   child: Padding(
                     padding: EdgeInsets.all(32),
                     child: Text(
-                      'The sheet stays empty while we talk — I write every field in one go once you\'re ready to build (say the word, or type /build). It\'ll fill in here then, ready to review before you save.',
+                      'Sheet tetap kosong selama kita ngobrol — aku menulis setiap kolom sekaligus begitu kamu siap membangun (katakan saja, atau ketik /build). Ia akan terisi di sini, siap ditinjau sebelum kamu menyimpan.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: EmberColors.textMid),
                     ),
@@ -5523,8 +5500,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         Expanded(
                           child: Text(
                             boundLorebooks.isEmpty
-                                ? 'No embedded lorebook linked yet'
-                                : 'Embedded lorebook: ${boundLorebooks.map((b) => b.name).join(', ')}',
+                                ? 'Belum ada lorebook tertanam yang ditautkan'
+                                : 'Lorebook tertanam: ${boundLorebooks.map((b) => b.name).join(', ')}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -5545,8 +5522,8 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                           icon: const Icon(Icons.auto_awesome, size: 14),
                           label: Text(
                             embeddedDrafting || embeddedDraftEntries.isNotEmpty
-                                ? 'Draft'
-                                : 'Add',
+                                ? 'Draf'
+                                : 'Tambah',
                           ),
                           onPressed: () =>
                               _startEmbeddedLorebookDrafting(store),
@@ -5608,7 +5585,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                     Expanded(
                       child: OutlinedButton.icon(
                         icon: const Icon(Icons.chat_bubble_outline, size: 16),
-                        label: const Text('Keep chatting'),
+                        label: const Text('Lanjut ngobrol'),
                         onPressed: () => setState(() => _showCanvas = false),
                       ),
                     ),
@@ -5618,9 +5595,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
                         icon: const Icon(Icons.check, size: 16),
                         label: Text(
                           isLorebookMode
-                              ? 'Save lorebook'
+                              ? 'Simpan lorebook'
                               : store.activeCreatorSession?.mode == 'persona'
-                              ? 'Save persona'
+                              ? 'Simpan persona'
                               : 'Save card',
                         ),
                         onPressed: isLorebookMode
@@ -5698,7 +5675,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                     child: Row(
                       children: [
                         const Text(
-                          'Sessions',
+                          'Sesi',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -5729,7 +5706,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                   ),
                   TextButton.icon(
                     icon: const Icon(Icons.add, size: 16),
-                    label: const Text('New'),
+                    label: const Text('Baru'),
                     onPressed: widget.onNewSession,
                   ),
                 ],
@@ -5742,7 +5719,7 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                 onChanged: (v) => setState(() => _query = v.trim()),
                 style: const TextStyle(fontSize: 13),
                 decoration: InputDecoration(
-                  hintText: 'Search sessions…',
+                  hintText: 'Cari sesi…',
                   hintStyle: const TextStyle(fontSize: 13),
                   prefixIcon: Icon(
                     Icons.search,
@@ -5778,8 +5755,8 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                         padding: const EdgeInsets.all(24),
                         child: Text(
                           _query.isEmpty
-                              ? 'No sessions yet. Start chatting and one will appear here.'
-                              : 'No sessions match "$_query".',
+                              ? 'Belum ada sesi. Mulai ngobrol dan satu akan muncul di sini.'
+                              : 'Tidak ada sesi yang cocok dengan "$_query".',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: EmberColors.textDim),
                         ),
@@ -5815,14 +5792,14 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                             ),
                           ),
                           subtitle: Text(
-                            _relTime(s.updatedAt) + (saved ? ' · saved' : ''),
+                            _relTime(s.updatedAt) + (saved ? '  · tersimpan' : ''),
                             style: TextStyle(
                               color: EmberColors.textDim,
                               fontSize: 11,
                             ),
                           ),
                           trailing: PopupMenuButton<String>(
-                            tooltip: 'Session',
+                            tooltip: 'Sesi',
                             icon: Icon(
                               Icons.more_vert,
                               size: 18,
@@ -5849,17 +5826,17 @@ class _SessionsDrawerState extends State<_SessionsDrawer> {
                                       size: 16,
                                     ),
                                     const SizedBox(width: 8),
-                                    Text(s.pinned ? 'Unpin' : 'Pin to top'),
+                                    Text(s.pinned ? 'Lepas sematan' : 'Sematkan di atas'),
                                   ],
                                 ),
                               ),
                               const PopupMenuItem(
                                 value: 'rename',
-                                child: Text('Rename'),
+                                child: Text('Ganti nama'),
                               ),
                               const PopupMenuItem(
                                 value: 'delete',
-                                child: Text('Delete'),
+                                child: Text('Hapus'),
                               ),
                             ],
                           ),
@@ -5939,10 +5916,10 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
         children: [
           _CanvasField(
             fieldKey: _CharacterAssistantScreenState._canvasLorebookNameKey,
-            label: 'Lorebook name',
+            label: 'Nama lorebook',
             value: name is String && name.trim().isNotEmpty
                 ? name
-                : 'New lorebook',
+                : 'Lorebook baru',
             highlighted: widget.changedKeys.contains(
               _CharacterAssistantScreenState._canvasLorebookNameKey,
             ),
@@ -5954,7 +5931,7 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(
-              'ENTRIES',
+              'ENTRI',
               style: TextStyle(
                 color: EmberColors.primary,
                 fontWeight: FontWeight.w700,
@@ -5972,7 +5949,7 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
                 border: Border.all(color: EmberColors.stroke),
               ),
               child: Text(
-                'No entries yet. Chat about the world, then type /entry when one is ready.',
+                'Belum ada entri. Ngobrollah tentang dunianya, lalu ketik /entry saat satu sudah siap.',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 13),
               ),
             )
@@ -6079,7 +6056,7 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    'ADVANCED SETTINGS',
+                    'PENGATURAN LANJUTAN',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontWeight: FontWeight.w700,
@@ -6276,7 +6253,7 @@ class _CanvasField extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'GREETING ${i + 1}',
+                            'SALAM ${i + 1}',
                             style: TextStyle(
                               color: EmberColors.primary.withValues(alpha: 0.8),
                               fontWeight: FontWeight.w700,
@@ -6474,27 +6451,27 @@ class _LorebookEntryCanvasCard extends StatelessWidget {
                         '${_logicLabel(entry.selectiveLogic)}: ${entry.secondaryKeys.take(4).join(', ')}',
                   ),
                 if (entry.order != 0)
-                  _LoreMetaPill(text: 'order ${entry.order}'),
+                  _LoreMetaPill(text: 'urutan ${entry.order}'),
                 if (entry.useProbability)
-                  _LoreMetaPill(text: 'chance ${entry.probability}%'),
+                  _LoreMetaPill(text: 'peluang ${entry.probability}%'),
                 if (entry.caseSensitive != null)
                   _LoreMetaPill(
                     text: entry.caseSensitive!
-                        ? 'case sensitive'
-                        : 'case insensitive',
+                        ? 'peka huruf besar-kecil'
+                        : 'tak peka huruf besar-kecil',
                   ),
                 if (entry.matchWholeWords != null)
                   _LoreMetaPill(
                     text: entry.matchWholeWords!
-                        ? 'whole words'
-                        : 'substring match',
+                        ? 'kata utuh'
+                        : 'pencocokan substring',
                   ),
               ],
             ),
           ],
           const SizedBox(height: 8),
           SelectableText(
-            entry.content.isEmpty ? 'No content yet.' : entry.content,
+            entry.content.isEmpty ? 'Belum ada isi.' : entry.content,
             style: TextStyle(
               color: entry.content.isEmpty
                   ? EmberColors.textDim
@@ -6559,7 +6536,7 @@ class _ModeChoiceRow extends StatelessWidget {
         children: [
           ElevatedButton.icon(
             icon: const Icon(Icons.person_outline, size: 18),
-            label: const Text('Build a character'),
+            label: const Text('Buat karakter'),
             style: ElevatedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
@@ -6567,7 +6544,7 @@ class _ModeChoiceRow extends StatelessWidget {
           ),
           OutlinedButton.icon(
             icon: const Icon(Icons.menu_book_outlined, size: 18),
-            label: const Text('Build a scenario'),
+            label: const Text('Buat skenario'),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
@@ -6694,7 +6671,7 @@ class _InputBar extends StatelessWidget {
                 // Single `+` button — popup with named attach options. Mirrors
                 // the ChatGPT mobile pattern.
                 PopupMenuButton<String>(
-                  tooltip: 'Attach',
+                  tooltip: 'Lampirkan',
                   icon: Icon(
                     Icons.add_circle_outline,
                     color: EmberColors.textMid,
@@ -6721,7 +6698,7 @@ class _InputBar extends StatelessWidget {
                         children: [
                           Icon(Icons.image_outlined, size: 18),
                           SizedBox(width: 10),
-                          Text('Attach image'),
+                          Text('Lampirkan gambar'),
                         ],
                       ),
                     ),
@@ -6731,7 +6708,7 @@ class _InputBar extends StatelessWidget {
                         children: [
                           Icon(Icons.badge_outlined, size: 18),
                           SizedBox(width: 10),
-                          Text('Attach card / persona / lorebook'),
+                          Text('Lampirkan kartu / persona / lorebook'),
                         ],
                       ),
                     ),
@@ -6741,7 +6718,7 @@ class _InputBar extends StatelessWidget {
                         children: [
                           Icon(Icons.description_outlined, size: 18),
                           SizedBox(width: 10),
-                          Text('Attach document'),
+                          Text('Lampirkan dokumen'),
                         ],
                       ),
                     ),
@@ -6780,8 +6757,8 @@ class _InputBar extends StatelessWidget {
                       textInputAction: TextInputAction.newline,
                       decoration: InputDecoration(
                         hintText: modeLocked
-                            ? 'Pick what to build above to begin…'
-                            : 'Reply to the assistant…',
+                            ? 'Pilih apa yang dibuat di atas untuk memulai…'
+                            : 'Balas ke asisten…',
                         isDense: true,
                       ),
                     ),
@@ -6799,7 +6776,7 @@ class _InputBar extends StatelessWidget {
                       backgroundColor: EmberColors.danger,
                     ),
                     icon: const Icon(Icons.stop, color: Colors.white),
-                    tooltip: 'Stop generating',
+                    tooltip: 'Hentikan pembuatan',
                   )
                 else
                   IconButton.filled(
@@ -6942,7 +6919,7 @@ class _MessageBodyState extends State<_MessageBody> {
                   ),
                   const SizedBox(width: 2),
                   Text(
-                    hideReasoning ? 'Show reasoning' : 'Hide reasoning',
+                    hideReasoning ? 'Tampilkan penalaran' : 'Sembunyikan penalaran',
                     style: TextStyle(
                       color: EmberColors.textMid,
                       fontSize: 11,
@@ -7147,8 +7124,8 @@ class _AttachmentBubbleRowState extends State<_AttachmentBubbleRow> {
                   const SizedBox(width: 2),
                   Text(
                     _expanded
-                        ? 'Hide attachment details'
-                        : 'Show attachment details',
+                        ? 'Sembunyikan detail lampiran'
+                        : 'Tampilkan detail lampiran',
                     style: TextStyle(color: EmberColors.textMid, fontSize: 11),
                   ),
                 ],
@@ -7183,7 +7160,7 @@ class _AttachmentBubbleRowState extends State<_AttachmentBubbleRow> {
                     const SizedBox(height: 4),
                     SelectableText(
                       widget.attachments[i].extracted.trim().isEmpty
-                          ? '(no extracted content)'
+                          ? '(tidak ada isi terekstrak)'
                           : widget.attachments[i].extracted,
                       style: TextStyle(
                         color: EmberColors.textMid,
@@ -7498,7 +7475,7 @@ class _SheetStatusPill extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            name.isEmpty ? 'Untitled' : name,
+                            name.isEmpty ? 'Tanpa judul' : name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -7545,9 +7522,7 @@ class _SheetStatusPill extends StatelessWidget {
                           approxTokensForCanvas(canvas),
                         );
                         return Text(
-                          '$filled/$total fields'
-                          '${tagsCount > 0 ? ' · $tagsCount tags' : ''}'
-                          '${tokenLabel != null ? ' · $tokenLabel' : ''}',
+                          '$filled/$total kolom${tagsCount > 0 ? ' · $tagsCount tag' : ''}${tokenLabel != null ? ' · $tokenLabel' : ''}',
                           style: TextStyle(
                             color: EmberColors.textDim,
                             fontSize: 11,
@@ -7729,7 +7704,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
       setState(() => _avatar = bytes);
     } catch (e) {
       messenger.showSnackBar(
-        SnackBar(content: Text('Could not pick image: $e')),
+        SnackBar(content: Text('Tidak bisa memilih gambar: $e')),
       );
     }
   }
@@ -7852,8 +7827,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                         Text(
                           name.isEmpty
                               ? (widget.personaMode
-                                    ? 'Untitled persona'
-                                    : 'Untitled character')
+                                    ? 'Persona tanpa judul'
+                                    : 'Karakter tanpa judul')
                               : name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -7864,8 +7839,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '$filledFields fields filled'
-                          '${tags.isNotEmpty ? ' · ${tags.length} tags' : ''}',
+                          '$filledFields kolom terisi${tags.isNotEmpty ? ' · ${tags.length} tag' : ''}',
                           style: TextStyle(
                             color: EmberColors.textDim,
                             fontSize: 12,
@@ -7890,8 +7864,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                           ),
                           label: Text(
                             _previewBytes == null
-                                ? 'Pick avatar image'
-                                : 'Change image',
+                                ? 'Pilih gambar avatar'
+                                : 'Ganti gambar',
                             style: TextStyle(
                               color: EmberColors.primary,
                               fontSize: 12,
@@ -7915,11 +7889,10 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
               child: LorebookBindingSection(
                 selectedIds: _lorebookIds,
                 label: widget.personaMode
-                    ? 'Persona lorebooks'
-                    : 'Linked lorebooks',
+                    ? 'Lorebook persona'
+                    : 'Lorebook tertaut',
                 sublabel:
-                    'Bind a world so it travels with this ${widget.personaMode ? 'persona' : 'card'} '
-                    '(optional — you can change this later in the editor).',
+                    'Ikat sebuah dunia agar ikut bersama ${widget.personaMode ? 'persona' : 'kartu'} ini (opsional — bisa diubah nanti di editor).',
                 onChanged: (ids) => setState(() => _lorebookIds = ids),
               ),
             ),
@@ -7938,7 +7911,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                           width: double.infinity,
                           child: ElevatedButton.icon(
                             icon: const Icon(Icons.person_outline, size: 16),
-                            label: const Text('Save persona'),
+                            label: const Text('Simpan persona'),
                             onPressed: _saving
                                 ? null
                                 : () => _submit(action: _SaveAction.library),
@@ -7948,8 +7921,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Text(
-                            'The avatar is optional — you can pick one now '
-                            'or add it later from the Personas list.',
+                            'Avatar bersifat opsional — kamu bisa memilihnya sekarang atau menambahkannya nanti dari daftar Persona.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: EmberColors.textDim,
@@ -7973,7 +7945,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                               Icons.chat_bubble_outline,
                               size: 16,
                             ),
-                            label: const Text('Save & start chat'),
+                            label: const Text('Simpan & mulai chat'),
                             onPressed: _saving
                                 ? null
                                 : () => _submit(action: _SaveAction.startChat),
@@ -7986,8 +7958,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                             icon: const Icon(Icons.ios_share, size: 16),
                             label: Text(
                               !_hasAvatarForExport
-                                  ? 'Save & export PNG (pick image first)'
-                                  : 'Save & export PNG',
+                                  ? 'Simpan & ekspor PNG (pilih gambar dulu)'
+                                  : 'Simpan & ekspor PNG',
                             ),
                             onPressed: (_saving || !_hasAvatarForExport)
                                 ? null
@@ -8007,7 +7979,7 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                             // after finishing the card via Creator is
                             // busywork. New action just saves and goes
                             // back to Characters.
-                            label: const Text('Just save it'),
+                            label: const Text('Simpan saja'),
                             onPressed: _saving
                                 ? null
                                 : () => _submit(action: _SaveAction.library),
@@ -8018,8 +7990,8 @@ class _SaveCardSheetState extends State<_SaveCardSheet> {
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: Text(
                             !_hasAvatarForExport
-                                ? 'PNG export needs an avatar image so the chara_card_v2 metadata can be embedded.'
-                                : 'PNG is saved to PyreExports and opened in your share sheet.',
+                                ? 'Ekspor PNG membutuhkan gambar avatar agar metadata chara_card_v2 bisa disematkan.'
+                                : 'PNG disimpan ke PyreExports dan dibuka di lembar bagikanmu.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               color: EmberColors.textDim,

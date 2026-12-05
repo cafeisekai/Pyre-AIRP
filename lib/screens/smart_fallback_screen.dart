@@ -25,14 +25,14 @@ class SmartFallbackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Smart provider fallback')),
+      appBar: AppBar(title: const Text('Cadangan penyedia otomatis')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
           // ── How it works ──────────────────────────────────────────────
           const HowItWorksCard(
-            title: 'How smart provider fallback works',
-            subtitle: 'What it does, and how to opt out.',
+            title: 'Cara kerja cadangan penyedia otomatis',
+            subtitle: 'Fungsinya, dan cara menonaktifkan.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -71,11 +71,10 @@ class SmartFallbackScreen extends StatelessWidget {
             child: SwitchListTile(
               value: store.uiPrefs.askToSwitchOnFailure,
               onChanged: store.setAskToSwitchOnFailure,
-              title: const Text('Ask to switch providers when one fails',
+              title: const Text('Tanya untuk beralih penyedia saat satu gagal',
                   style: TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'When a provider errors or refuses, Pyre offers to retry '
-                'the reply on another configured provider. Off: never asks.',
+                'Saat penyedia error atau menolak, Pyre menawarkan untuk mencoba ulang balasan di penyedia lain yang sudah diatur. Nonaktif: tidak pernah bertanya.',
                 style: TextStyle(
                     color: EmberColors.textMid, fontSize: 12, height: 1.4),
               ),

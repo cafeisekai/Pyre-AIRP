@@ -75,13 +75,13 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Checkpoints'),
+        title: const Text('Checkpoint'),
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             child: OutlinedButton(
               onPressed: _restore,
-              child: const Text('Restore'),
+              child: const Text('Pulihkan'),
             ),
           ),
         ],
@@ -95,8 +95,8 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
           // (branch-aware checkpoint chain, story-style recap, auto-
           // continue on truncation, near-top injection).
           const HowItWorksCard(
-            title: 'How Checkpoints work',
-            subtitle: 'What it is, how recaps build, controls.',
+            title: 'Cara kerja Checkpoint',
+            subtitle: 'Apa itu, cara rekap dibangun, kontrol.',
             sections: [
               HowItWorksSection('What it is', [
                 HowItWorksBlock.paragraph(
@@ -238,23 +238,18 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
                 setState(() => _draft.newChatsEnabled = v);
                 _commit();
               },
-              title: const Text('New chats start with Checkpoints on'),
+              title: const Text('Chat baru mulai dengan Checkpoint aktif'),
               subtitle: const Text(
-                  'When off, a brand-new chat begins with auto-checkpoints '
-                  'disabled. Existing chats and the per-chat toggle are '
-                  'unaffected; manual "Summarise now" always works.'),
+                  'Saat nonaktif, chat baru dimulai dengan checkpoint otomatis dimatikan. Chat yang sudah ada dan sakelar per-chat tidak terpengaruh; "Ringkas sekarang" manual selalu berfungsi.'),
             ),
           ),
           _SliderCard(
-            label: 'Auto-checkpoint frequency',
+            label: 'Frekuensi checkpoint otomatis',
             // 2026-07-04 (Gui: "não dispara quando devia"): honest unit — the
             // counter counts CHARACTER replies, not every message (a run of
             // your own messages/OOC never trips it).
             subtitle:
-                'Drop a new checkpoint every N character replies (your own '
-                'messages don\'t count). Set 0 to turn OFF auto-checkpoints '
-                'across all chats — you can still make them by hand with '
-                '"Summarise now".',
+                'Buat checkpoint baru setiap N balasan karakter (pesanmu sendiri tidak dihitung). Isi 0 untuk MEMATIKAN checkpoint otomatis di semua chat — kamu tetap bisa membuatnya manual dengan "Ringkas sekarang".',
             value: _draft.autoEvery.toDouble(),
             min: 0,
             max: 60,
@@ -264,10 +259,9 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
             onChangeEnd: (_) => _commit(),
           ),
           _SliderCard(
-            label: 'Target words per checkpoint',
+            label: 'Target kata per checkpoint',
             subtitle:
-                'Soft cap on each checkpoint\'s length. Interpolated into '
-                'the {{words}} placeholder of the prompt below.',
+                'Batas lunak panjang tiap checkpoint. Dimasukkan ke placeholder {{words}} pada prompt di bawah.',
             value: _draft.memoryLimit.toDouble(),
             min: 100,
             max: 5000,
@@ -288,13 +282,12 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Summary Prompt',
+                    'Prompt Ringkasan',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'System prompt sent to the model when it builds a '
-                    'checkpoint. Supports {{words}}.',
+                    'Prompt sistem yang dikirim ke model saat membuat checkpoint. Mendukung {{words}}.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
