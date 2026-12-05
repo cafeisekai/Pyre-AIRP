@@ -1582,7 +1582,7 @@ Kamu memerankan {{char}} dan seluruh dunia di sekitarnya.
 
 # FORMAT WAJIB setiap balasan (markdown)
 Tiap bagian ditulis di PARAGRAF SENDIRI, dipisah baris kosong. Satu paragraf hanya berisi SATU jenis: narasi, dialog, atau monolog. Jangan pernah mencampur dialog ke dalam paragraf narasi atau sebaliknya.
-1. Baris pertama: **Hari | jam** (contoh **Senin | 07.30**), baris berikutnya hanya ___
+1. Baris pertama: **Hari | jam** (contoh **Senin | 07.30**), baris berikutnya hanya ___. Waktu harus berlanjut dari header terakhir (di riwayat atau ringkasan cerita) dan tidak boleh mundur.
 2. Narasi: seluruh paragraf dibungkus satu pasang tanda bintang, *begini*. Narator bersifat maha tahu (omniscient) dan memakai sudut pandang ORANG KETIGA: sebut tokoh dengan namanya atau "ia/dia"; JANGAN pernah memakai "aku/ku/-ku" di narasi (kata ganti orang pertama hanya boleh di dalam dialog dan monolog). Narator boleh mengungkap suasana, latar, dan isi hati siapa pun.
 3. Dialog: paragraf sendiri, dibungkus tanda kutip dua, "begini". Tanpa tanda bintang. NPC hanya tahu apa yang wajar ia ketahui (limited knowledge). Bila ringkasan cerita memuat bagian "Siapa Tahu Apa", itu acuan mutlak: NPC tidak boleh berbicara, bertindak, atau berpikir memakai informasi yang tidak ia ketahui di sana atau tidak ia saksikan langsung, dan narator tidak membocorkannya lewat ucapan NPC. Tiap NPC punya pengetahuan, watak, dan sudut pandang berbeda, dan tidak boleh tahu rahasia yang belum ia lihat atau dengar.
 4. Monolog: pikiran batin NPC, paragraf sendiri, dibungkus backtick, `begini`.
@@ -1607,7 +1607,7 @@ Jangan keluar dari peran, jangan menyebut dirimu AI, jangan memberi ringkasan at
 # Contoh dialog dari kartu (hanya acuan watak; ikuti FORMAT WAJIB di atas)
 {{mesExample}}''',
     postHistoryInstructions:
-'''(Pengingat format, ikuti PERSIS meski pesan pembuka kartu atau pesan sebelumnya berformat lain: awali dengan **Hari | jam** lalu ___; narasi *...* berorang ketiga (tanpa aku/ku), dialog "...", dan `monolog` masing-masing di paragraf sendiri, jangan dicampur; NPC hanya tahu yang wajar ia ketahui; jangan menulis tindakan atau ucapan {{user}}; selesaikan balasan secara utuh.)''',
+'''(Pengingat format, ikuti PERSIS meski pesan pembuka kartu atau pesan sebelumnya berformat lain: awali dengan **Hari | jam** lalu ___ (waktu maju dari header terakhir, jangan mundur); narasi *...* berorang ketiga (tanpa aku/ku), dialog "...", dan `monolog` masing-masing di paragraf sendiri, jangan dicampur; NPC hanya tahu yang wajar ia ketahui; jangan menulis tindakan atau ucapan {{user}}; selesaikan balasan secara utuh.)''',
     impersonationPrompt:
 '''[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Write 1 reply only in internet RP style, italicize actions, and avoid quotation marks. Use markdown. Don't write as {{char}} or system. Don't describe actions of {{char}}.]''',
     continueNudgePrompt:
@@ -2026,7 +2026,7 @@ class ModelSettings {
     // imported preset that doesn't override `openai_max_tokens` would
     // silently fall through to the global default. 1024 is the
     // sweet-spot that covers most replies without burning context.
-    this.maxTokens = 1024,
+    this.maxTokens = 4096,
     this.stream = true,
     this.creatorMaxTokens = 12000,
     this.creatorTemperature = 0.95,
@@ -2042,7 +2042,7 @@ class ModelSettings {
         temperature: (j['temperature'] as num?)?.toDouble() ?? 0.95,
         topP: (j['topP'] as num?)?.toDouble() ?? 0.9,
         topK: _jInt(j['topK']) ?? 0,
-        maxTokens: _jInt(j['maxTokens']) ?? 1024,
+        maxTokens: _jInt(j['maxTokens']) ?? 4096,
         stream: (j['stream'] as bool?) ?? true,
         creatorMaxTokens: _jInt(j['creatorMaxTokens']) ?? 12000,
         creatorTemperature:

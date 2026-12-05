@@ -119,6 +119,35 @@ class ChatText extends StatelessWidget {
     final base = provided.fontSize == null
         ? provided.copyWith(fontSize: 15)
         : provided;
+    // Patch 8: bila penalaran DITAMPILKAN, render sebagai blok redup
+    // terpisah — bukan tag <think> mentah bercampur dengan balasan.
+    if (!hideReasoning && containsReasoning(body)) {
+      final closed = _thinkBlock.firstMatch(body);
+      String reasoning;
+      String rest;
+      if (closed != null) {
+        reasoning = body.substring(closed.start + 7, closed.end - 8).trim();
+        rest = (body.substring(0, closed.start) + body.substring(closed.end))
+            .trim();
+      } else {
+        final open = _thinkOpen.firstMatch(body)!;
+        reasoning = body.substring(open.end).trim();
+        rest = body.substring(0, open.start).trim();
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _ReasoningBlock(text: reasoning, baseSize: base.fontSize ?? 15),
+          if (rest.isNotEmpty)
+            ChatText(
+              rest,
+              baseStyle: baseStyle,
+              hideReasoning: true,
+              isStreaming: isStreaming,
+            ),
+        ],
+      );
+    }
     final visible = _cleaned();
     if (visible.isEmpty) {
       return Text('…', style: TextStyle(color: EmberColors.textDim));
@@ -527,6 +556,48 @@ class _InlineImage extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => Lightbox.show(context, dataUrl: url, fallback: alt),
         child: ConstrainedBox(constraints: constraints, child: inner),
+      ),
+    );
+  }
+}
+
+/// Patch 8: blok penalaran model yang ditampilkan redup dengan garis tepi kiri.
+class _ReasoningBlock extends StatelessWidget {
+  final String text;
+  final double baseSize;
+  const _ReasoningBlock({required this.text, required this.baseSize});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.fromLTRB(10, 6, 8, 6),
+      decoration: BoxDecoration(
+        border: Border(
+          left: BorderSide(color: EmberColors.stroke, width: 2),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Penalaran model',
+            style: TextStyle(
+              color: EmberColors.textDim,
+              fontSize: baseSize - 3,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            text,
+            style: TextStyle(
+              color: EmberColors.textDim,
+              fontSize: baseSize - 3,
+              height: 1.35,
+            ),
+          ),
+        ],
       ),
     );
   }

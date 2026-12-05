@@ -1194,9 +1194,35 @@ String buildRecapBlock(Chat chat) {
     alwaysWholeNewest: _kRecapAlwaysWholeNewest,
   );
   final ledger = newestKnowledgeLedger(valid);
-  if (ledger.isEmpty) return story;
-  return '$story\n\n--- Siapa Tahu Apa (pengetahuan tiap tokoh; patuhi) ---\n'
-      '$ledger';
+  final base = ledger.isEmpty
+      ? story
+      : '$story\n\n--- Siapa Tahu Apa (pengetahuan tiap tokoh; patuhi) ---\n'
+          '$ledger';
+  // Patch 8: setelah checkpoint, riwayat yang tersisa bisa tak memuat header
+  // jam; tanpa ini model menebak waktu sendiri (mis. mundur dari Minggu 00.12
+  // ke Sabtu 22.40). Ambil jam terakhir langsung dari chat.
+  final t = lastStoryTime(chat);
+  if (t == null) return base;
+  return '$base\n\n--- Waktu cerita terakhir (lanjutkan dari sini, '
+      'jangan mundur): $t ---';
+}
+
+final RegExp _kStoryTimeHeader = RegExp(
+  r'\*\*\s*([^|*\n]{2,20}?)\s*\|\s*(\d{1,2}[.:]\d{2})\s*\*\*',
+);
+
+/// PURE. Header `**Hari | jam**` terakhir pada pesan karakter di [chat], atau
+/// null bila belum ada.
+String? lastStoryTime(Chat chat) {
+  for (var i = chat.messages.length - 1; i >= 0; i--) {
+    final m = chat.messages[i];
+    if (m.deleted || m.kind != MessageKind.char) continue;
+    final all = _kStoryTimeHeader.allMatches(m.text).toList();
+    if (all.isNotEmpty) {
+      return '${all.last.group(1)!.trim()} | ${all.last.group(2)}';
+    }
+  }
+  return null;
 }
 
 /// PURE. Joins checkpoint [summaries] (oldest-first, chronological) into the

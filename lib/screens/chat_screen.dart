@@ -420,6 +420,10 @@ class _ChatScreenState extends State<ChatScreen> {
   // turn doesn't inflate the self-learning "tends to censor" signal.
   final Set<String> _refusalCountedKeys = {};
 
+  /// Patch 8: slot yang sudah dicoba ulang otomatis sekali setelah balasan
+  /// kosong. Dibersihkan saat balasan akhirnya terisi.
+  final Set<String> _emptyRetried = {};
+
   // Slice D-3 (2026-07-02): reactive context-recovery loop state, scoped to
   // ONE logical turn (reset in `_clearPendingFallback`, called at the top of
   // every generation entry point — mirrors `_fallbackChain`/`_fallbackIndex`
@@ -1801,6 +1805,25 @@ class _ChatScreenState extends State<ChatScreen> {
     // switch. stripStreamArtifacts removes <think> + both sentinels so an
     // empty/refusal reply is detected correctly.
     final verdict = classifyResponse(stripStreamArtifacts(_streamBuffer));
+    // Patch 8: balasan kosong (sering acak pada model penalar) dicoba ulang
+    // otomatis SEKALI sebelum menyerah; log menunjukkan prompt yang sama
+    // bisa gagal lalu berhasil.
+    if (verdict == ResponseVerdict.ok) {
+      _emptyRetried.remove(assistantId);
+    } else if (verdict == ResponseVerdict.empty &&
+        !_emptyRetried.contains(assistantId)) {
+      _emptyRetried.add(assistantId);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Balasan kosong — mencoba ulang otomatis…'),
+          duration: Duration(seconds: 3),
+        ),
+      );
+      _streamBuffer = '';
+      setState(() => _generating = true);
+      unawaited(_runGenerationInto(assistantId));
+      return;
+    }
     final eligible = store.uiPrefs.askToSwitchOnFailure &&
         hasNext &&
         verdict != ResponseVerdict.ok;
@@ -6074,7 +6097,7 @@ class _MessageBubbleState extends State<_MessageBubble> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Belum ada balasan — generasi terhenti atau gagal.',
+                          'Balasan kosong dari penyedia (sudah dicoba ulang otomatis). Kemungkinan: jatah token habis saat berpikir, penyaringan konten, atau koneksi putus.',
                           style: TextStyle(
                             color: EmberColors.textDim,
                             fontStyle: FontStyle.italic,
