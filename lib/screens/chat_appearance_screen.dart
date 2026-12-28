@@ -19,6 +19,7 @@ import 'package:provider/provider.dart';
 import '../models/models.dart';
 import '../services/attachment_store.dart';
 import '../services/image_pick.dart';
+import '../services/scene_background.dart' show kSceneBackgroundsBundled;
 import '../state/app_store.dart';
 import '../theme.dart';
 import '../widgets/how_it_works_card.dart';
@@ -393,7 +394,12 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                   // layout (icon + subtitle + dense) without the
                   // deprecated RadioListTile.groupValue.
                   RadioGroup<ChatBackgroundSource>(
-                    groupValue: _draft.backgroundSource,
+                    // Pilihan lama "dinamis" tak punya gambar = tampil polos.
+                    groupValue: !kSceneBackgroundsBundled &&
+                            _draft.backgroundSource ==
+                                ChatBackgroundSource.dynamic
+                        ? ChatBackgroundSource.none
+                        : _draft.backgroundSource,
                     onChanged: (v) {
                       if (v == null) return;
                       setState(() => _draft.backgroundSource = v);
@@ -411,7 +417,8 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                           ChatBackgroundSource.characterAvatar,
                           ChatBackgroundSource.personaAvatar,
                           ChatBackgroundSource.custom,
-                          ChatBackgroundSource.dynamic,
+                          if (kSceneBackgroundsBundled)
+                            ChatBackgroundSource.dynamic,
                           ChatBackgroundSource.none,
                         ])
                           ListTile(

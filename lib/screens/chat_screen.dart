@@ -2156,7 +2156,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (effectiveSource != ChatBackgroundSource.dynamic) return;
 
     final manifest = await scenebg.loadSceneManifest();
-    if (manifest == null) return;
+    if (manifest == null || manifest.categories.isEmpty) return;
     if (!mounted) return;
 
     final recentText = _sceneRecentText(chat);

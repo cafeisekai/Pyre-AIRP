@@ -532,7 +532,7 @@ void main() {
       sceneManifestStringLoader = (_) async {
         calls++;
         if (calls == 1) throw Exception('transient failure');
-        return File('assets/scene_bg/manifest.json').readAsStringSync();
+        return File('test/fixtures/scene_manifest.json').readAsStringSync();
       };
       final first = await loadSceneManifest();
       expect(first, isNull, reason: 'first call fails');
@@ -547,7 +547,7 @@ void main() {
       var calls = 0;
       sceneManifestStringLoader = (_) async {
         calls++;
-        return File('assets/scene_bg/manifest.json').readAsStringSync();
+        return File('test/fixtures/scene_manifest.json').readAsStringSync();
       };
       final first = await loadSceneManifest();
       final second = await loadSceneManifest();
@@ -634,5 +634,12 @@ void main() {
       expect(kSceneClassifierPrompt.contains('Tracked: fantasy_tavern (medieval_fantasy)'),
           isTrue);
     });
+  });
+
+  test('menu latar dinamis hanya ada bila gambarnya ikut di APK', () {
+    final bundled = SceneManifest.fromJson(
+        jsonDecode(File('assets/scene_bg/manifest.json').readAsStringSync())
+            as Map<String, dynamic>);
+    expect(kSceneBackgroundsBundled, bundled.categories.isNotEmpty);
   });
 }
