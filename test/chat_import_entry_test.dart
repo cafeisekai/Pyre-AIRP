@@ -42,8 +42,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // Section header + the button that runs the import flow.
-    expect(find.text('Import a chat'), findsOneWidget);
-    final button = find.widgetWithText(OutlinedButton, 'Choose chat file…');
+    expect(find.text('Impor chat'), findsOneWidget);
+    final button = find.widgetWithText(OutlinedButton, 'Pilih file chat…');
     expect(button, findsOneWidget);
     // Tappable without throwing (the picker itself is a no-op in tests).
     await tester.ensureVisible(button);

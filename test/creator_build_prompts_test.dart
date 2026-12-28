@@ -30,9 +30,9 @@ void main() {
                 reason: 'key "$key" missing for $mode batch $i');
           }
 
-          // Output contract: JSON object + English.
+          // Output contract: JSON object + Indonesian.
           expect(all, contains('JSON object'));
-          expect(all, contains('English'));
+          expect(all, contains('Bahasa Indonesia'));
 
           // Quality rules carried forward from the architect.
           expect(all.toLowerCase(), contains('meta'),

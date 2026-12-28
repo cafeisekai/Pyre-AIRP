@@ -5,16 +5,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pyre/models/models.dart';
 import 'package:pyre/services/scene_background.dart';
 
-// Reads the real bundled manifest off disk (test cwd == flutter_app/),
-// mirroring test/example_seed_test.dart.
-SceneManifest _realManifest() {
-  final f = File('assets/scene_bg/manifest.json');
+// Manifest lengkap (200 kategori) dari Pyre 1.2.3 sebagai fixture. APK ini
+// mengirim manifest kosong karena gambarnya dipangkas, tetapi parser, pra-cek
+// kata kunci, dan katalognya tetap perlu diuji dengan data nyata.
+SceneManifest _realManifest() => _manifestAt('test/fixtures/scene_manifest.json');
+
+SceneManifest _manifestAt(String path) {
+  final f = File(path);
   return SceneManifest.fromJson(
       jsonDecode(f.readAsStringSync()) as Map<String, dynamic>);
 }
 
 void main() {
-  group('SceneManifest.fromJson (real bundled manifest)', () {
+  group('SceneManifest.fromJson (full manifest fixture)', () {
     test('parses 200 categories, 18 aesthetics, neutral fallback', () {
       final m = _realManifest();
       expect(m.version, 1);
@@ -49,15 +52,13 @@ void main() {
   });
 
   group('manifest-vs-disk spot-check', () {
-    test('a handful of manifest-referenced image files actually exist', () {
-      final m = _realManifest();
-      // Sample across the category list so a partial copy is caught.
-      for (final idx in [0, 50, 100, 150, 199]) {
-        final c = m.categories[idx];
-        final file = c.images.first.file;
-        final onDisk = File('assets/scene_bg/images/$file');
-        expect(onDisk.existsSync(), isTrue,
-            reason: 'missing bundled asset: $file (category ${c.slug})');
+    test('every image the bundled manifest references exists', () {
+      final m = _manifestAt('assets/scene_bg/manifest.json');
+      for (final c in m.categories) {
+        for (final img in c.images) {
+          expect(File('assets/scene_bg/images/${img.file}').existsSync(), isTrue,
+              reason: 'missing bundled asset: ${img.file} (category ${c.slug})');
+        }
       }
     });
   });

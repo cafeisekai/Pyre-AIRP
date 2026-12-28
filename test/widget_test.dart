@@ -106,7 +106,8 @@ void main() {
       expect(ms.topP, 0.9);
       expect(ms.topK, 0);
       // Wave CY.2: bumped from 500 → 1024 to cover typical RP replies.
-      expect(ms.maxTokens, 1024);
+      // Dinaikkan 1024 → 4096: balasan Indonesia + ruang model penalar.
+      expect(ms.maxTokens, 4096);
       expect(ms.stream, true);
     });
 

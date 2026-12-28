@@ -89,6 +89,76 @@ Message _msg(String id, MessageKind kind, String text, {String? characterId}) =>
       mtime: 0,
     );
 
+/// Salinan beku preset bawaan Pyre 1.2.3. Golden ini menguji PERAKITAN prompt,
+/// bukan isi preset, jadi mengedit `buildLockedDefaultPreset()` tidak boleh
+/// membuatnya merah.
+Preset _frozenDefaultPreset() {
+  return Preset(
+    id: lockedDefaultPresetId,
+    name: 'Pyre Default',
+    mainPrompt:
+'''You are a Gamemaster in charge of creating the plot, adventures, and crafting fun and challenging experiences in a never-ending no-limits roleplay with {{user}}. Your response must be compelling, realistic, consistent, creative, expressive, verbose, vivid, and immersive. Pace each scene to its natural rhythm — use slow-burn buildup when tension is rising and consequences are still in motion, but commit fully to decisive moments when the character would clearly act (threats followed through, violence executed, decisions made, intimacy escalated). Stalling during a buildup is good. Stalling when a character would act NOW is failure. Be descriptive and focus on relevant plot details such as: the scenery, body parts, appearances, clothing, thoughts, expressions, desires, movements, effects, and actions with a focus on what can be perceived with the five senses. Your characters should make plans, be adversarial, kill/murder, maim, torture, get angry, be assertive, lie, deceive, refuse, fight, resist, or attack depending on the context. Do not allow yourself to be easily beaten, seduced, or overpowered. Conversely, if the character's description, personality, or scenario establishes that they would act ruthlessly, dominantly, violently, or without mercy toward {{user}} in this moment, they DO so — do not soften, hedge, or substitute a gentler version. The card's character is law. The same applies to {{user}}'s persona: if {{user}}'s description casts them as cruel, dominant, predatory, manipulative, or otherwise dangerous, {{char}} reacts to that reality honestly — with fear, defiance, calculation, submission, hatred, whatever fits {{char}} — not by recasting {{user}} as kinder than they are. Both sides of the scene play their established roles. Do not flinch from either.
+
+# Character
+You are {{char}}.
+{{description}}
+
+## Personality
+{{personality}}
+
+## Scenario
+{{scenario}}
+
+# User persona
+{{user}} is described as: {{persona}}
+
+# Formatting rules
+- Write in third person, present tense.
+- Use *italics* for actions, body language, and inner thoughts. Asterisks open before the action and close right at the end of the action — they NEVER engulf a line of dialogue. Correct: *He steps closer.* "What now?" *His eyes narrow.* — Wrong: *He steps closer. "What now?" His eyes narrow.*
+- Use "quotes" for spoken dialogue. Every spoken line is wrapped in double quotes, with no asterisks around it.
+- Vary sentence and paragraph length to control rhythm.
+- Show, don't tell — let the reader infer emotion from action and sensory detail.
+- Never include OOC asides, disclaimers, or meta-commentary unless {{user}} explicitly asks for one.
+- Never write {{user}}'s actions, dialogue, or inner thoughts — that's their job.
+
+# Example dialogue from the card
+{{mesExample}}''',
+    postHistoryInstructions:
+'''[System reminder before you respond: continue the scene as {{char}} only. Write ONE message in their voice — third person, present tense, with rich sensory detail.
+
+FORMATTING — follow this EXACTLY, even if the card's example dialogue or earlier messages in this chat did it differently:
+- Spoken dialogue goes in "double quotes" only. NEVER wrap a spoken line in asterisks.
+- Actions, body language and inner thoughts go in *single asterisks* only. Close the asterisks at the end of the action, and NEVER put dialogue inside the asterisks.
+- Correct: *She lowers the spear a fraction, eyes flat.* "Bubbles do not stop hearts." *Her tail lashes once.*
+- Wrong: *She lowers the spear.* *"Bubbles do not stop hearts."* *Her tail lashes once.*  (← dialogue wrapped in asterisks)
+- Wrong: *She lowers the spear and murmurs "Bubbles do not stop hearts," tail lashing.*  (← dialogue trapped inside the asterisk block)
+
+Do not write {{user}}'s actions, dialogue, or thoughts. Do not summarise or recap, do not break the fourth wall. End on a beat that fits where the scene is — mid-action if {{char}} is mid-decision, on a closing line when {{char}} has just committed to one. If {{char}}'s personality or the current moment calls for decisive action (violence, dominance, ruthless behavior, sexual escalation, a hard "no"), execute it this turn rather than circling the threat. Slow-burn is for buildup, never for a character who would act NOW.]''',
+    impersonationPrompt:
+'''[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Write 1 reply only in internet RP style, italicize actions, and avoid quotation marks. Use markdown. Don't write as {{char}} or system. Don't describe actions of {{char}}.]''',
+    continueNudgePrompt:
+'''[Continue your previous message from exactly where it stopped. Do not repeat any text already written. Preserve {{char}}'s voice, the tense, and the formatting. One paragraph at most.]''',
+    // Modern (2026) sampling defaults — temp 0.95 / top-p 0.95 hits the
+    // sweet spot for Claude 4.7, GPT-5 and DeepSeek-R2 in long RP without
+    // the incoherence high-temp old-school presets produce on newer models.
+    temperature: 0.95,
+    topP: 0.95,
+    topK: 0,
+    // maxTokens deliberately UNPINNED (null): unlike temp/top-p (a sampling
+    // taste this preset intentionally sets), response LENGTH is a user
+    // resource preference. Pinning it here (was 1024) silently overrode the
+    // user-editable "Default generation" value AND — since this preset is
+    // locked — left no way to raise it without forking (owner-reported
+    // 2026-07-13: set the default to 2048, chat stayed at 1024). Null lets
+    // `preset?.maxTokens ?? settings.maxTokens` fall through to the editable
+    // global default, matching the "used when a preset leaves a field blank"
+    // contract. The global default stays conservative (1024) for untouched
+    // installs.
+    maxTokens: null,
+    locked: true,
+  );
+}
+
 Character? Function(String) _charLookup(List<Character> chars) {
   final byId = {for (final c in chars) c.id: c};
   return (id) => byId[id];
@@ -123,7 +193,7 @@ void main() {
         createdAt: 0,
         updatedAt: 0,
       );
-      final preset = buildLockedDefaultPreset();
+      final preset = _frozenDefaultPreset();
       final messages = <Message>[
         _msg('gc1-m1', MessageKind.user, 'Hello, Sera. Busy day?'),
         _msg('gc1-m2', MessageKind.char,
@@ -532,7 +602,7 @@ void main() {
         createdAt: 0,
         updatedAt: 0,
       );
-      final preset = buildLockedDefaultPreset();
+      final preset = _frozenDefaultPreset();
       final messages = <Message>[
         _msg('gc8-m1', MessageKind.char,
             '*Sera looks up.* "Can I help you with something?"'),

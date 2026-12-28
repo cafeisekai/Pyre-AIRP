@@ -9,7 +9,7 @@
 //   3. Widget test: tapping "Match theme" clears the accent (null).
 //   4. Unit test: the pure _themeName-equivalent (paletteById) returns the
 //      correct display name for each palette id, including the unknown-id
-//      fallback to Ember.
+//      fallback to Moonlit.
 //
 // Harness follows new_features_ui_test.dart conventions:
 //   • AppStore built with _NoopBackend — no disk / platform channels.
@@ -77,7 +77,8 @@ void main() {
     testWidgets('tapping Moonlit sets activeThemeId to moonlit', (tester) async {
       _useRoomyView(tester);
       final store = AppStore(storage: _NoopBackend());
-      // Starts on Ember (the default).
+      // Moonlit is the default, so start elsewhere or the tap proves nothing.
+      store.setActiveTheme('ember');
       expect(store.uiPrefs.activeThemeId, 'ember');
 
       await tester.pumpWidget(_host(store));
@@ -115,11 +116,11 @@ void main() {
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      // By default Ember is selected → exactly one check_circle_rounded.
+      // By default Moonlit is selected → exactly one check_circle_rounded.
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
 
-      // Select Moonlit → still exactly one check.
-      await tester.tap(find.text('Moonlit'));
+      // Select Hearth → still exactly one check.
+      await tester.tap(find.text('Hearth'));
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
@@ -140,7 +141,7 @@ void main() {
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      expect(find.text('Match theme'), findsOneWidget);
+      expect(find.text('Ikuti tema'), findsOneWidget);
 
       await store.flushPersist();
     });
@@ -181,7 +182,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap the "Match theme" ChoiceChip.
-      await tester.tap(find.text('Match theme'));
+      await tester.tap(find.text('Ikuti tema'));
       await tester.pumpAndSettle();
 
       expect(store.uiPrefs.accentArgb, isNull);
@@ -197,9 +198,9 @@ void main() {
         () => expect(paletteById('moonlit').name, 'Moonlit'));
     test('hearth id → Hearth',
         () => expect(paletteById('hearth').name, 'Hearth'));
-    test('unknown id falls back to Ember',
-        () => expect(paletteById('unknown').name, 'Ember'));
-    test('empty string falls back to Ember',
-        () => expect(paletteById('').name, 'Ember'));
+    test('unknown id falls back to Moonlit',
+        () => expect(paletteById('unknown').name, 'Moonlit'));
+    test('empty string falls back to Moonlit',
+        () => expect(paletteById('').name, 'Moonlit'));
   });
 }
