@@ -456,7 +456,8 @@ Map<String, dynamic> buildRequestBody({
   // default / unknown / localhost / OpenRouter / Venice get the SAME map
   // reference back unchanged, so the body stays byte-identical for them. The
   // universal 400-retry below is the reactive backstop for the long tail.
-  return safeBodyFor(provider, provider.model, body);
+  final safe = safeBodyFor(provider, provider.model, body);
+  return _isOpenRouterClaude(provider) ? withClaudeCacheMarkers(safe) : safe;
 }
 
 // ===========================================================================
@@ -607,6 +608,82 @@ Map<String, dynamic> buildAnthropicBody({
   return body;
 }
 
+const Map<String, dynamic> _kCacheControl = {'type': 'ephemeral'};
+
+/// [content] dengan penanda cache di blok teks terakhirnya, atau null bila
+/// tidak ada teks yang bisa ditandai (blok teks kosong ditolak API).
+List<dynamic>? _contentWithCacheMarker(dynamic content) {
+  if (content is String) {
+    if (content.trim().isEmpty) return null;
+    return [
+      {'type': 'text', 'text': content, 'cache_control': _kCacheControl},
+    ];
+  }
+  if (content is! List) return null;
+  final i = content.lastIndexWhere(
+    (b) =>
+        b is Map &&
+        b['type'] == 'text' &&
+        (b['text'] as String? ?? '').trim().isNotEmpty,
+  );
+  if (i < 0) return null;
+  return [
+    for (var j = 0; j < content.length; j++)
+      if (j == i)
+        {...(content[j] as Map), 'cache_control': _kCacheControl}
+      else
+        content[j],
+  ];
+}
+
+/// Pasang penanda prompt cache Claude pada [body] (tanpa mengubah aslinya).
+/// Berlaku untuk body native Anthropic (`system` di atas) maupun gaya OpenAI
+/// (pesan `system` pertama).
+///
+/// Dua titik: akhir system prompt, dan balasan assistant terakhir SEBELUM
+/// pesan penutup. Bukan pesan paling akhir: di sana menempel catatan yang
+/// hilang/berubah di giliran berikutnya (jam cerita, post-history), jadi cache
+/// yang ditulis di situ tak pernah terbaca lagi.
+///
+/// Tanpa balasan assistant seperti itu = panggilan sekali jalan (ringkasan,
+/// klasifikasi); menulis cache cuma menambah biaya, jadi [body] dikembalikan
+/// apa adanya. Begitu pula bila pengguna menyetel `cache_control` sendiri.
+Map<String, dynamic> withClaudeCacheMarkers(Map<String, dynamic> body) {
+  if (body.containsKey('cache_control')) return body;
+  final messages = body['messages'];
+  if (messages is! List || messages.length < 2) return body;
+  final anchor = messages.lastIndexWhere(
+    (m) => m is Map && m['role'] == 'assistant',
+    messages.length - 2,
+  );
+  if (anchor < 0) return body;
+
+  final out = List<dynamic>.of(messages);
+  void mark(int i) {
+    final m = out[i] as Map;
+    final marked = _contentWithCacheMarker(m['content']);
+    if (marked != null) out[i] = {...m, 'content': marked};
+  }
+
+  mark(anchor);
+  final first = out.first;
+  if (first is Map && first['role'] == 'system') mark(0);
+  final system = _contentWithCacheMarker(body['system']);
+  return {
+    ...body,
+    'system': ?system,
+    'messages': out,
+  };
+}
+
+/// True bila [provider] adalah model Claude lewat OpenRouter, yang meneruskan
+/// `cache_control` ke Anthropic. Provider lain bisa menolak field ini.
+bool _isOpenRouterClaude(ApiProvider provider) {
+  final host = Uri.tryParse(provider.baseUrl)?.host.toLowerCase() ?? '';
+  return (host == 'openrouter.ai' || host.endsWith('.openrouter.ai')) &&
+      provider.model.toLowerCase().contains('anthropic/');
+}
+
 /// Rebuild an Anthropic `/v1/messages` body keeping ONLY the managed keys:
 /// model, max_tokens, system, messages, stream, temperature, top_p, top_k,
 /// stop_sequences. Everything else (custom extraParams, reasoning, etc.) is
@@ -693,9 +770,7 @@ Stream<String> _streamAnthropic({
   int partyMemberCount = 1,
 }) async* {
   final url = Uri.parse(buildChatUrl(provider.baseUrl, 'messages'));
-  // `var` (not `final`) so the retry below can swap in the minimal-safe body,
-  // mirroring the OpenAI streaming path's pattern.
-  var body = buildAnthropicBody(
+  final plainBody = buildAnthropicBody(
     messages: messages,
     settings: settings,
     preset: preset,
@@ -705,6 +780,9 @@ Stream<String> _streamAnthropic({
     extraParams: provider.extraParams.isEmpty ? null : provider.extraParams,
     partyMemberCount: partyMemberCount,
   );
+  // `var` (not `final`) so the retry below can swap in the minimal-safe body,
+  // mirroring the OpenAI streaming path's pattern.
+  var body = withClaudeCacheMarkers(plainBody);
   final client = debugHttpClientFactory?.call() ?? http.Client();
   try {
     // Build a fresh POST for the current `body`. Called twice at most: once
@@ -750,7 +828,8 @@ Stream<String> _streamAnthropic({
       // failure throws. This catches stray extraParams (e.g. frequency_penalty,
       // response_format) that Anthropic /v1/messages rejects as unknown fields.
       if (resp.statusCode < 500 && isUnsupportedParamError(scrubbed)) {
-        body = minimalAnthropicRetryBody(body);
+        // Dari body tanpa penanda cache: proxy tiruan bisa menolaknya.
+        body = minimalAnthropicRetryBody(plainBody);
         resp = await send();
         if (resp.statusCode >= 400) {
           final retryBody = await resp.stream.bytesToString();

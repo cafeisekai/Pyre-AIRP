@@ -1156,6 +1156,21 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
     ));
   }
 
+  // Jam cerita terakhir: berubah hampir tiap balasan, jadi ditaruh SETELAH
+  // riwayat agar prefix (system + riwayat) tetap sama dan cache provider kena.
+  // Hanya saat recap aktif, termasuk recap yang dipasang lewat {{summary}}.
+  final storyTime = recap.isEmpty ? '' : ltm.buildStoryTimeNote(chat);
+  if (storyTime.isNotEmpty) {
+    planSegments.add(PlanSegment(
+      role: 'system',
+      slot: PlanSlot.storyTimeTurn,
+      kind: PromptSegmentKind.ltmRecap,
+      content: storyTime,
+      id: nextId('storyTime'),
+    ));
+    segments.add(PromptSegment(PromptSegmentKind.ltmRecap, storyTime));
+  }
+
   // Wave CY.18.176: Story roadmap — the writer's planned FUTURE beats.
   final roadmapBlock =
       roadmap.buildStoryRoadmapBlock(chat, beatsCap: inputs.beatsCap);
