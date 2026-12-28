@@ -4222,10 +4222,16 @@ class AppStore extends ChangeNotifier {
     _bump();
   }
 
-  /// Wave CY.18.1.3: switch the app-wide color palette. [id] must match a
-  /// key in [kCuratedPalettes]; an unknown id silently falls back to 'ember'.
-  /// Calls [EmberColors.applyTheme] so the change takes effect immediately on
-  /// the next rebuild (no restart required).
+  /// Terapkan ulang tema yang sama (mode terang/gelap sistem berubah).
+  void reapplyTheme() {
+    EmberColors.applyTheme(
+      themeId: uiPrefs.activeThemeId,
+      accentArgb: uiPrefs.accentArgb,
+    );
+    _bump();
+  }
+
+  /// [id] adalah kunci `kThemeModes`.
   void setActiveTheme(String id) {
     if (uiPrefs.activeThemeId == id) return;
     uiPrefs.activeThemeId = id;

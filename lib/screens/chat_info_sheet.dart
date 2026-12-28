@@ -7,6 +7,7 @@
 import 'dart:math' show Random;
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -120,7 +121,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.toll,
+                    Icon(LucideIcons.coins,
                         color: EmberColors.primary, size: 22),
                     const SizedBox(width: 10),
                     Expanded(
@@ -163,27 +164,27 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                   'mainPrompt + post-history',
                   breakdown.preset,
                   breakdown.total,
-                  Icons.tune),
+                  LucideIcons.slidersHorizontal),
               // Wave CY.13: per-character drilldown — tap to expand and
               // see each char's individual token weight. Useful in
               // group chats where one heavy bot can dominate the cost.
               ..._charactersRow(breakdown),
               ..._row(
                   'Persona',
-                  breakdown.personaName ?? '(no persona)',
+                  breakdown.personaName ?? '(tanpa persona)',
                   breakdown.persona,
                   breakdown.total,
-                  Icons.face),
+                  LucideIcons.smile),
               ..._row(
                   breakdown.lorebookNames.length > 1
                       ? 'Lorebooks (${breakdown.lorebookNames.length})'
                       : 'Lorebooks',
                   breakdown.lorebookNames.isEmpty
-                      ? '(none active)'
+                      ? '(tidak ada yang aktif)'
                       : breakdown.lorebookNames.join(', '),
                   breakdown.lorebooks,
                   breakdown.total,
-                  Icons.menu_book_outlined),
+                  LucideIcons.bookOpen),
               // Wave 1.2.1: "which entries are actually firing" diagnostic.
               // Reuses the SAME scanLorebookHits pass the runtime injects
               // with (display-only — never touches the real turn), so the
@@ -197,7 +198,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                     'active state snapshot',
                     breakdown.liveSheet,
                     breakdown.total,
-                    Icons.track_changes_outlined),
+                    LucideIcons.radar),
               // Wave CY.18.190: Script — only when there are active beats.
               if (breakdown.script > 0)
                 ..._row(
@@ -205,19 +206,19 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                     'story beats roadmap',
                     breakdown.script,
                     breakdown.total,
-                    Icons.auto_stories_outlined),
+                    LucideIcons.bookOpenText),
               ..._row(
                   'Memory summary',
                   breakdown.memoryNote,
                   breakdown.memory,
                   breakdown.total,
-                  Icons.psychology),
+                  LucideIcons.brain),
               ..._row(
-                  'Messages',
-                  '${breakdown.messageCount} kept in window',
+                  'Pesan',
+                  '${breakdown.messageCount} pesan dikirim utuh',
                   breakdown.messages,
                   breakdown.total,
-                  Icons.chat_bubble_outline),
+                  LucideIcons.messageCircle),
             ],
           ),
         ),
@@ -232,7 +233,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
   List<Widget> _row(String title, String subtitle, int tokens, int total,
       IconData icon) {
     final pct = total == 0 ? 0.0 : (tokens / total).clamp(0.0, 1.0);
-    final tokenLabel = formatTokenCount(tokens) ?? '~0 tokens';
+    final tokenLabel = formatTokenCount(tokens) ?? '~0 token';
     return [
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -319,7 +320,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.bolt, size: 13, color: EmberColors.textMid),
+            Icon(LucideIcons.zap, size: 13, color: EmberColors.textMid),
             const SizedBox(width: 5),
             Expanded(
               child: Text(
@@ -373,13 +374,13 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
   List<Widget> _charactersRow(_ChatBreakdown breakdown) {
     final names = breakdown.characterNames;
     final hasMany = names.length > 1;
-    final headerTitle = hasMany ? 'Characters (${names.length})' : 'Character';
+    final headerTitle = hasMany ? 'Karakter (${names.length})' : 'Karakter';
     final headerSubtitle = names.join(', ');
     final pct = breakdown.total == 0
         ? 0.0
         : (breakdown.characters / breakdown.total).clamp(0.0, 1.0);
     final tokenLabel =
-        formatTokenCount(breakdown.characters) ?? '~0 tokens';
+        formatTokenCount(breakdown.characters) ?? '~0 token';
     final canExpand = breakdown.characterBreakdown.length > 1;
     final header = InkWell(
       onTap: canExpand
@@ -391,7 +392,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.person,
+            Icon(LucideIcons.userRound,
                 size: 16, color: EmberColors.textMid),
             const SizedBox(width: 10),
             Expanded(
@@ -414,8 +415,8 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
                       const SizedBox(width: 4),
                       Icon(
                         _charsExpanded
-                            ? Icons.expand_less
-                            : Icons.expand_more,
+                            ? LucideIcons.chevronUp
+                            : LucideIcons.chevronDown,
                         size: 16,
                         color: EmberColors.textMid,
                       ),
@@ -480,12 +481,12 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
         final entryPct = breakdown.characters == 0
             ? 0.0
             : (entry.value / breakdown.characters).clamp(0.0, 1.0);
-        final entryLabel = formatTokenCount(entry.value) ?? '~0 tokens';
+        final entryLabel = formatTokenCount(entry.value) ?? '~0 token';
         children.add(Padding(
           padding: const EdgeInsets.fromLTRB(34, 2, 0, 6),
           child: Row(
             children: [
-              Icon(Icons.arrow_right,
+              Icon(LucideIcons.chevronRight,
                   size: 14, color: EmberColors.textMid),
               const SizedBox(width: 4),
               Expanded(
@@ -683,7 +684,7 @@ _ChatBreakdown _buildBreakdown(AppStore store, Chat chat) {
             charName: charNames.isNotEmpty ? charNames.first : null,
             personaName: partyPersonas.length > 1
                 ? partyPersonas.map((p) => p.name).join(', ')
-                : (persona?.name ?? 'You'),
+                : (persona?.name ?? 'Kamu'),
           ),
       // Codex review 2026-07-15: without these the diagnostic could claim a
       // character-filtered / hidden-greeting / regex-removed entry "fired"
@@ -716,7 +717,7 @@ _ChatBreakdown _buildBreakdown(AppStore store, Chat chat) {
     memTokens += approxTokens(c.summary);
   }
   final memNote = validCheckpoints.isEmpty
-      ? '(no checkpoints yet)'
+      ? '(belum ada checkpoint)'
       : '${validCheckpoints.length} checkpoint${validCheckpoints.length == 1 ? "" : "s"}';
 
   // Wave CY.18.190: Live Sheet — count the injected active-snapshot block,
@@ -835,7 +836,7 @@ class _ContextWindowRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.data_usage,
+            Icon(LucideIcons.chartPie,
                 size: 14, color: EmberColors.textMid),
             const SizedBox(width: 6),
             Expanded(

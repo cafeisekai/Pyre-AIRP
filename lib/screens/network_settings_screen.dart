@@ -23,6 +23,7 @@ import 'dart:async';
 import 'dart:io' show NetworkInterface, InternetAddressType;
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -293,7 +294,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.copy, size: 18),
+                          icon: const Icon(LucideIcons.copy, size: 18),
                           tooltip: 'Salin URL',
                           onPressed: () {
                             Clipboard.setData(ClipboardData(
@@ -377,7 +378,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.lock_open,
+                      const Icon(LucideIcons.lockOpen,
                           size: 16, color: Colors.orangeAccent),
                       const SizedBox(width: 8),
                       Expanded(
@@ -459,7 +460,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                           style: TextStyle(fontWeight: FontWeight.w600)),
                       const Spacer(),
                       ElevatedButton.icon(
-                        icon: const Icon(Icons.qr_code_2, size: 16),
+                        icon: const Icon(LucideIcons.qrCode, size: 16),
                         label: const Text('Pasangkan baru'),
                         onPressed: running
                             ? () => _openPairModal(store)
@@ -485,7 +486,7 @@ class _NetworkSettingsScreenState extends State<NetworkSettingsScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 6),
                         child: Row(
                           children: [
-                            Icon(Icons.phone_android,
+                            Icon(LucideIcons.smartphone,
                                 size: 18, color: EmberColors.textMid),
                             const SizedBox(width: 10),
                             Expanded(
@@ -624,14 +625,14 @@ class _PairModalState extends State<_PairModal> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.qr_code_2, size: 22),
+                  const Icon(LucideIcons.qrCode, size: 22),
                   const SizedBox(width: 8),
                   const Text('Pasangkan perangkat baru',
                       style: TextStyle(
                           fontSize: 17, fontWeight: FontWeight.w600)),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: const Icon(LucideIcons.x, size: 20),
                     onPressed: () => Navigator.of(context).pop(),
                     tooltip: 'Tutup',
                   ),
@@ -708,7 +709,7 @@ class _PairModalState extends State<_PairModal> {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.copy, size: 14),
+            icon: const Icon(LucideIcons.copy, size: 14),
             visualDensity: VisualDensity.compact,
             onPressed: () {
               Clipboard.setData(ClipboardData(text: value));

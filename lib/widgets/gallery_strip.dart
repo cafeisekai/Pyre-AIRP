@@ -16,6 +16,7 @@
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../services/attachment_store.dart';
 import '../services/image_export.dart';
@@ -178,7 +179,7 @@ class _Thumb extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: Icon(Icons.fullscreen,
+              leading: Icon(LucideIcons.maximize,
                   color: EmberColors.textMid),
               title: const Text('Lihat layar penuh'),
               onTap: () {
@@ -187,7 +188,7 @@ class _Thumb extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: Icon(Icons.account_circle_outlined,
+              leading: Icon(LucideIcons.circleUserRound,
                   color: EmberColors.textMid),
               title: const Text('Pakai sebagai avatar'),
               onTap: () {
@@ -223,7 +224,7 @@ class _Thumb extends StatelessWidget {
         child: image == null
             ? Center(
                 child: Icon(
-                  Icons.broken_image_outlined,
+                  LucideIcons.imageOff,
                   color: EmberColors.textDim,
                   size: 28,
                 ),
@@ -306,8 +307,8 @@ class _GallerySwipeViewerState extends State<_GallerySwipeViewer> {
       bytes,
       filename,
       shareSubject: widget.ownerName.isEmpty
-          ? 'Image from Pyre'
-          : '${widget.ownerName} — image from Pyre',
+          ? 'Gambar dari Pyre'
+          : '${widget.ownerName}, gambar dari Pyre',
     );
   }
 
@@ -327,7 +328,7 @@ class _GallerySwipeViewerState extends State<_GallerySwipeViewer> {
                 final img = Lightbox.resolveImage(widget.refs[i]);
                 final content = img == null
                     ? const Center(
-                        child: Icon(Icons.broken_image_outlined,
+                        child: Icon(LucideIcons.imageOff,
                             color: Colors.white54, size: 72),
                       )
                     : InteractiveViewer(
@@ -362,12 +363,12 @@ class _GallerySwipeViewerState extends State<_GallerySwipeViewer> {
                 children: [
                   IconButton(
                     tooltip: 'Simpan gambar',
-                    icon: const Icon(Icons.download, color: Colors.white),
+                    icon: const Icon(LucideIcons.download, color: Colors.white),
                     onPressed: _saveCurrent,
                   ),
                   IconButton(
                     tooltip: 'Tutup',
-                    icon: const Icon(Icons.close, color: Colors.white),
+                    icon: const Icon(LucideIcons.x, color: Colors.white),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],

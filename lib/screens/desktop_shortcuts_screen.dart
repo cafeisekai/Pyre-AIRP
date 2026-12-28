@@ -28,6 +28,7 @@
 // kDefaultShortcutBindings.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -53,7 +54,7 @@ class DesktopShortcutsScreen extends StatelessWidget {
             onPressed: store.uiPrefs.desktopShortcuts.isEmpty
                 ? null
                 : () => _confirmRestore(context, store),
-            icon: const Icon(Icons.refresh, size: 18),
+            icon: const Icon(LucideIcons.refreshCw, size: 18),
             label: const Text('Pulihkan default'),
           ),
           const SizedBox(width: 4),
@@ -217,7 +218,7 @@ class _ShortcutRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 6),
-            Icon(Icons.edit, size: 16, color: EmberColors.textDim),
+            Icon(LucideIcons.pencil, size: 16, color: EmberColors.textDim),
           ],
         ),
       ),

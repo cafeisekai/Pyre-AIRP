@@ -101,7 +101,7 @@ Future<void> deliverExport(
       String? savedPath;
       try {
         savedPath = await FilePicker.platform.saveFile(
-          dialogTitle: 'Save $saveFileName',
+          dialogTitle: 'Simpan $saveFileName',
           fileName: saveFileName,
           bytes: saveBytes, // required on Android/iOS — writes via SAF
           type: saveExtensions == null ? FileType.any : FileType.custom,
@@ -114,7 +114,7 @@ Future<void> deliverExport(
       // flow is never a dead end. Both bars are guaranteed to dismiss.
       showExportSnack(
         messenger,
-        savedPath != null ? 'Saved to your device' : 'Not saved — share it?',
+        savedPath != null ? 'Tersimpan di perangkat' : 'Tidak tersimpan. Bagikan?',
         share,
       );
       return;

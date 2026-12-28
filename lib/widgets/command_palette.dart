@@ -8,6 +8,7 @@
 // "Keyboard shortcuts" row in the More screen on desktop.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../services/desktop_shortcuts.dart';
 import '../services/focus_bus.dart';
@@ -38,19 +39,19 @@ class CommandPaletteDialog extends StatelessWidget {
       _PaletteEntry(
         label: 'Buka Pengaturan',
         shortcut: shortcutFor(ShortcutAction.openSettings),
-        icon: Icons.settings_outlined,
+        icon: LucideIcons.settings,
         run: () => store.setActiveTab('more'),
       ),
       _PaletteEntry(
         label: 'Chat baru — pilih karakter',
         shortcut: shortcutFor(ShortcutAction.newChat),
-        icon: Icons.chat_bubble_outline,
+        icon: LucideIcons.messageCircle,
         run: () => store.setActiveTab('characters'),
       ),
       _PaletteEntry(
         label: 'Cari karakter',
         shortcut: shortcutFor(ShortcutAction.searchCharacters),
-        icon: Icons.search,
+        icon: LucideIcons.search,
         run: () {
           store.setActiveTab('characters');
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -61,31 +62,31 @@ class CommandPaletteDialog extends StatelessWidget {
       _PaletteEntry(
         label: 'Buka daftar chat',
         shortcut: null,
-        icon: Icons.forum_outlined,
+        icon: LucideIcons.messagesSquare,
         run: () => store.setActiveTab('chats'),
       ),
       _PaletteEntry(
         label: 'Jelajah (BotBooru)',
         shortcut: null,
-        icon: Icons.explore_outlined,
+        icon: LucideIcons.compass,
         run: () => store.setActiveTab('discover'),
       ),
       _PaletteEntry(
         label: 'Tampilkan palet ini',
         shortcut: shortcutFor(ShortcutAction.commandPalette),
-        icon: Icons.search,
+        icon: LucideIcons.search,
         run: null, // already open
       ),
       _PaletteEntry(
         label: 'Kirim pesan (di input chat)',
         shortcut: 'Enter',
-        icon: Icons.send_outlined,
+        icon: LucideIcons.send,
         run: null,
       ),
       _PaletteEntry(
         label: 'Baris baru (di input chat)',
         shortcut: 'Shift + Enter',
-        icon: Icons.subdirectory_arrow_left,
+        icon: LucideIcons.cornerDownLeft,
         run: null,
       ),
     ];
@@ -102,7 +103,7 @@ class CommandPaletteDialog extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 12, 12, 8),
               child: Row(
                 children: [
-                  const Icon(Icons.search, size: 18),
+                  const Icon(LucideIcons.search, size: 18),
                   const SizedBox(width: 8),
                   Text(
                     'Pyre — perintah',
@@ -110,7 +111,7 @@ class CommandPaletteDialog extends StatelessWidget {
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(LucideIcons.x),
                     iconSize: 18,
                     onPressed: () => Navigator.of(context).pop(),
                     tooltip: 'Tutup',

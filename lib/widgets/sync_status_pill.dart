@@ -32,6 +32,7 @@
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../services/lan_client.dart';
 import '../services/sync_engine.dart';
@@ -53,14 +54,14 @@ import '../theme.dart';
 String relativeSyncTime(DateTime now, DateTime then) {
   final diff = now.difference(then);
   final secs = diff.inSeconds;
-  if (secs < 10) return 'just now';
-  if (secs < 60) return '${secs}s ago';
+  if (secs < 10) return 'baru saja';
+  if (secs < 60) return '$secs dtk lalu';
   final mins = diff.inMinutes;
-  if (mins < 60) return '${mins}m ago';
+  if (mins < 60) return '$mins mnt lalu';
   final hours = diff.inHours;
-  if (hours < 24) return '${hours}h ago';
+  if (hours < 24) return '$hours jam lalu';
   final days = diff.inDays;
-  return '${days}d ago';
+  return '$days hari lalu';
 }
 
 /// A small pill that reflects the live sync state. Drop it anywhere — it hides
@@ -112,26 +113,26 @@ class SyncStatusPill extends StatelessWidget {
       case SyncStatus.success:
       case SyncStatus.idle:
         if (eng.serverIsNewer) {
-          icon = Icons.system_update_alt;
+          icon = LucideIcons.download;
           label = 'Update app';
           color = EmberColors.primary;
           tooltip =
-              'The PC is running a newer Pyre. Update this app to stay in sync.';
+              'PC memakai versi lebih baru. Perbarui aplikasi ini.';
         } else if (eng.lastSuccessAt != null) {
-          icon = Icons.check_circle_outline;
+          icon = LucideIcons.circleCheck;
           label = 'Synced ${relativeSyncTime(DateTime.now(), eng.lastSuccessAt!)}';
           color = EmberColors.success;
         } else {
           // Paired but no successful tick yet (just paired, first tick pending).
-          icon = Icons.schedule;
-          label = 'Waiting to sync';
+          icon = LucideIcons.clock;
+          label = 'Menunggu sinkron';
           color = EmberColors.textMid;
         }
         break;
       case SyncStatus.warning:
       case SyncStatus.offline:
-        icon = Icons.cloud_off;
-        label = 'Offline — will retry';
+        icon = LucideIcons.cloudOff;
+        label = 'Luring, akan dicoba lagi';
         color = EmberColors.textMid;
         tooltip = eng.lastError;
         break;

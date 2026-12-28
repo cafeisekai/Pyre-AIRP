@@ -185,14 +185,13 @@ class ChatApiError implements Exception {
   /// calls.
   factory ChatApiError.offline([String? message]) => ChatApiError(
     message ??
-        'You appear to be offline. Check your connection and try '
-            'again.',
+        'Sepertinya kamu sedang luring. Periksa koneksi lalu coba lagi.',
     kind: ChatApiErrorKind.offline,
   );
 
   /// Convenience factory for "server didn't respond in time".
   factory ChatApiError.timeout([String? message]) => ChatApiError(
-    message ?? 'The request timed out. The server may be busy.',
+    message ?? 'Permintaan melewati batas waktu. Server mungkin sedang sibuk.',
     kind: ChatApiErrorKind.timeout,
   );
 

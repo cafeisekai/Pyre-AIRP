@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -98,32 +99,32 @@ class _StorageScreenState extends State<StorageScreen> {
           ),
           const SizedBox(height: 8),
           _StatTile(
-            icon: Icons.person_outline,
+            icon: LucideIcons.user,
             label: 'Karakter',
             value: store.characters.length.toString(),
           ),
           _StatTile(
-            icon: Icons.face_outlined,
+            icon: LucideIcons.smile,
             label: 'Persona',
             value: store.personas.length.toString(),
           ),
           _StatTile(
-            icon: Icons.chat_bubble_outline,
+            icon: LucideIcons.messageCircle,
             label: 'Chat',
             value: store.chats.length.toString(),
           ),
           _StatTile(
-            icon: Icons.menu_book_outlined,
+            icon: LucideIcons.bookOpen,
             label: 'Lorebook',
             value: store.lorebooks.length.toString(),
           ),
           _StatTile(
-            icon: Icons.layers_outlined,
+            icon: LucideIcons.layers,
             label: 'Preset (terlihat)',
             value: store.visiblePresets.length.toString(),
           ),
           _StatTile(
-            icon: Icons.api,
+            icon: LucideIcons.plug,
             label: 'Penyedia',
             value: store.providers.length.toString(),
           ),
@@ -135,7 +136,7 @@ class _StorageScreenState extends State<StorageScreen> {
           // backup slot in the rotation chain so the just-saved
           // state becomes recoverable from bak.0 on next save.
           OutlinedButton.icon(
-            icon: Icon(Icons.save_outlined,
+            icon: Icon(LucideIcons.save,
                 color: EmberColors.primary),
             label: Text(
               'Simpan snapshot sekarang',
@@ -176,7 +177,7 @@ class _StorageScreenState extends State<StorageScreen> {
                     runSpacing: 8,
                     children: [
                       OutlinedButton.icon(
-                        icon: Icon(Icons.copy_outlined,
+                        icon: Icon(LucideIcons.copy,
                             color: EmberColors.primary, size: 18),
                         label: Text(
                           'Salin log error',
@@ -190,7 +191,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         onPressed: () => _copyErrorLog(context),
                       ),
                       OutlinedButton.icon(
-                        icon: Icon(Icons.ios_share,
+                        icon: Icon(LucideIcons.share,
                             color: EmberColors.primary, size: 18),
                         label: Text(
                           'Bagikan log error',
@@ -204,7 +205,7 @@ class _StorageScreenState extends State<StorageScreen> {
                         onPressed: () => _shareErrorLog(context),
                       ),
                       OutlinedButton.icon(
-                        icon: Icon(Icons.delete_sweep_outlined,
+                        icon: Icon(LucideIcons.brushCleaning,
                             color: EmberColors.textMid, size: 18),
                         label: Text(
                           'Hapus log',
@@ -261,7 +262,7 @@ class _StorageScreenState extends State<StorageScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
-                    icon: Icon(Icons.delete_outline,
+                    icon: Icon(LucideIcons.trash2,
                         color: EmberColors.danger),
                     label: Text(
                       'Kosongkan pustaka',
@@ -346,7 +347,7 @@ class _StorageScreenState extends State<StorageScreen> {
       }
       await Share.shareXFiles(
         [XFile(path)],
-        subject: 'Pyre error log',
+        subject: 'Log galat Pyre',
       );
     } catch (e) {
       if (!mounted) return;
@@ -529,11 +530,11 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
               runSpacing: 8,
               children: [
                 FilledButton.icon(
-                  icon: const Icon(Icons.visibility_outlined, size: 18),
+                  icon: const Icon(LucideIcons.eye, size: 18),
                   label: const Text('Lihat log'),
                   style: FilledButton.styleFrom(
                     backgroundColor: EmberColors.primary,
-                    foregroundColor: Colors.white,
+                    foregroundColor: EmberColors.onPrimary,
                   ),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(
@@ -542,7 +543,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   ),
                 ),
                 OutlinedButton.icon(
-                  icon: Icon(Icons.ios_share,
+                  icon: Icon(LucideIcons.share,
                       color: EmberColors.primary, size: 18),
                   label: Text(
                     'Ekspor log',
@@ -554,7 +555,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   onPressed: () => _export(context),
                 ),
                 OutlinedButton.icon(
-                  icon: Icon(Icons.copy_outlined,
+                  icon: Icon(LucideIcons.copy,
                       color: EmberColors.primary, size: 18),
                   label: Text(
                     'Salin log',
@@ -566,7 +567,7 @@ class _LlmDebugLogCardState extends State<_LlmDebugLogCard> {
                   onPressed: () => _copy(context),
                 ),
                 OutlinedButton.icon(
-                  icon: Icon(Icons.delete_sweep_outlined,
+                  icon: Icon(LucideIcons.brushCleaning,
                       color: EmberColors.textMid, size: 18),
                   label: Text(
                     'Hapus log',
@@ -682,32 +683,32 @@ class _LoadStatusBanner extends StatelessWidget {
         // Reached here means there were per-model errors but the main
         // parse succeeded — render as a warning, not an error.
         return (
-          const Color(0xFFE9A35A),
-          Icons.warning_amber_outlined,
-          'Loaded with warnings',
+          EmberColors.warning,
+          LucideIcons.triangleAlert,
+          'Termuat dengan peringatan',
         );
       case LoadStatus.recoveredFromBackup:
         return (
-          const Color(0xFFE9A35A),
-          Icons.history,
-          'Recovered from backup',
+          EmberColors.warning,
+          LucideIcons.history,
+          'Dipulihkan dari cadangan',
         );
       case LoadStatus.salvagedPartial:
         return (
-          const Color(0xFFE57373),
-          Icons.health_and_safety_outlined,
-          'Partial salvage — some recent data may be lost',
+          EmberColors.danger,
+          LucideIcons.shieldCheck,
+          'Dipulihkan sebagian; data terbaru mungkin hilang',
         );
       case LoadStatus.failed:
         return (
           EmberColors.danger,
-          Icons.error_outline,
-          'Load failed — raw file still on disk',
+          LucideIcons.circleAlert,
+          'Gagal memuat; berkas aslinya masih ada',
         );
       case LoadStatus.freshInstall:
         return (
           EmberColors.textMid,
-          Icons.fiber_new,
+          LucideIcons.badgePlus,
           'Fresh install',
         );
     }
@@ -743,7 +744,7 @@ class _SecureKeyErrorBanner extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.key_off_outlined,
+              Icon(LucideIcons.keyRound,
                   color: color, size: 18),
               const SizedBox(width: 8),
               Expanded(

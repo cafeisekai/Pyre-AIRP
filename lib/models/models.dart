@@ -2813,6 +2813,9 @@ class ChatSettings {
   /// textTheme.apply in _BubbleSurface.
   String? bubbleFontFamily;
 
+  /// Langit di belakang chat mengikuti waktu cerita (`**Hari | jam**`).
+  bool dynamicTime;
+
   ChatSettings({
     this.deleteBehavior = DeleteBehavior.onlyThis,
     this.hideReasoning = true,
@@ -2831,6 +2834,7 @@ class ChatSettings {
     this.bubbleTextScale = 1.0,
     this.systemNoteEnabled = false,
     this.bubbleFontFamily,
+    this.dynamicTime = true,
   });
 
   bool get cascadeDelete => deleteBehavior == DeleteBehavior.thisAndAfter;
@@ -2861,6 +2865,7 @@ class ChatSettings {
     double? bubbleTextScale,
     bool? systemNoteEnabled,
     String? bubbleFontFamily,
+    bool? dynamicTime,
   }) {
     return ChatSettings(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -2881,6 +2886,7 @@ class ChatSettings {
       bubbleTextScale: bubbleTextScale ?? this.bubbleTextScale,
       systemNoteEnabled: systemNoteEnabled ?? this.systemNoteEnabled,
       bubbleFontFamily: bubbleFontFamily ?? this.bubbleFontFamily,
+      dynamicTime: dynamicTime ?? this.dynamicTime,
     );
   }
 
@@ -2920,6 +2926,7 @@ class ChatSettings {
       bubbleTextScale: (j['bubbleTextScale'] as num?)?.toDouble() ?? 1.0,
       systemNoteEnabled: (j['systemNoteEnabled'] as bool?) ?? false,
       bubbleFontFamily: j['bubbleFontFamily'] as String?,
+      dynamicTime: (j['dynamicTime'] as bool?) ?? true,
     );
   }
 
@@ -2979,6 +2986,7 @@ class ChatSettings {
         'bubbleTextScale': bubbleTextScale,
         'systemNoteEnabled': systemNoteEnabled,
         if (bubbleFontFamily != null) 'bubbleFontFamily': bubbleFontFamily,
+        if (!dynamicTime) 'dynamicTime': false,
       };
 }
 
@@ -3088,14 +3096,10 @@ class UiPrefs {
   /// out-of-range value can never blow up layout.
   double uiScale;
 
-  /// Wave CY.18.1.3 (Theme Foundation): id of the active curated palette.
-  /// Default 'ember' renders byte-identical to the previous hard-coded
-  /// colors — existing users see no change on upgrade.
+  /// Id tema di `kThemeModes` (theme.dart). Id lama jatuh ke 'sistem'.
   String activeThemeId;
 
-  /// Wave CY.18.1.3: optional user accent color as a 32-bit ARGB int
-  /// (e.g. 0xFFFF0000 for red). When non-null, replaces `primary` +
-  /// `primaryDim` on top of the active curated palette. null = no override.
+  /// Warna benih pilihan pengguna (ARGB). null = warna wallpaper/bawaan.
   int? accentArgb;
 
   /// 1.2.1: curated in-chat provider quick-swap. The user PINS a few
@@ -3141,7 +3145,7 @@ class UiPrefs {
     this.syncProviderKeys = false,
     this.syncConflictMode = SyncConflictMode.newestWins,
     this.uiScale = 1.0,
-    this.activeThemeId = 'moonlit',
+    this.activeThemeId = 'sistem',
     this.accentArgb,
     List<String>? chatSwapProviderIds,
   })  : desktopShortcuts = desktopShortcuts ?? <String, dynamic>{},
@@ -3189,7 +3193,7 @@ class UiPrefs {
         // an unknown state.
         activeThemeId: j['activeThemeId'] is String
             ? j['activeThemeId'] as String
-            : 'moonlit',
+            : 'sistem',
         // Wave CY.18.1.3: null → no accent override (use palette default).
         // A non-int value also maps to null — fail-safe.
         accentArgb: j['accentArgb'] is int ? j['accentArgb'] as int : null,
@@ -3262,7 +3266,7 @@ class UiPrefs {
         if (uiScale != 1.0) 'uiScale': uiScale,
         // Wave CY.18.1.3: persist only non-default values to keep backups
         // clean for users who never touched the theme (the common case).
-        if (activeThemeId != 'moonlit') 'activeThemeId': activeThemeId,
+        if (activeThemeId != 'sistem') 'activeThemeId': activeThemeId,
         if (accentArgb != null) 'accentArgb': accentArgb,
         // 1.2.1: persist only when the user actually pinned something —
         // keeps backups clean for the common (no pins yet) case.

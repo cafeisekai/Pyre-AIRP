@@ -4,6 +4,7 @@
 // and interaction — one source, no drift.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme.dart';
 
@@ -47,7 +48,7 @@ class BubbleColorRow extends StatelessWidget {
         for (final argb in palette)
           if (argb == null)
             ChoiceChip(
-              label: const Text('Default'),
+              label: const Text('Bawaan'),
               selected: selected == null,
               selectedColor: EmberColors.primary.withValues(alpha: 0.25),
               onSelected: (_) => onPick(null),
@@ -91,7 +92,7 @@ class BubbleColorSwatch extends StatelessWidget {
           ),
         ),
         child: selected
-            ? Icon(Icons.check, size: 16, color: EmberColors.textHigh)
+            ? Icon(LucideIcons.check, size: 16, color: EmberColors.textHigh)
             : null,
       ),
     );

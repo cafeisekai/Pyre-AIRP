@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme.dart';
 
@@ -142,7 +143,7 @@ class CharacterCreatorHelpScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(right: 8, top: 6),
-              child: Icon(Icons.circle, size: 4, color: EmberColors.textMid),
+              child: Icon(LucideIcons.circle, size: 4, color: EmberColors.textMid),
             ),
             Expanded(
               child: Text(

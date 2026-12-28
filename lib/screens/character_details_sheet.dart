@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -139,7 +140,7 @@ class _DetailsSheetBody extends StatelessWidget {
                 if (showStartChat) ...[
                   Expanded(
                     child: ElevatedButton.icon(
-                      icon: const Icon(Icons.chat_bubble_outline, size: 16),
+                      icon: const Icon(LucideIcons.messageCircle, size: 16),
                       label: Text(startChatLabel),
                       onPressed: onStartChat,
                     ),
@@ -152,21 +153,21 @@ class _DetailsSheetBody extends StatelessWidget {
                   if (onStartGroupChat != null) ...[
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
-                      icon: const Icon(Icons.group_add_outlined, size: 16),
+                      icon: const Icon(LucideIcons.userPlus, size: 16),
                       label: const Text('Grup'),
                       onPressed: onStartGroupChat,
                     ),
                   ],
                   const SizedBox(width: 8),
                   OutlinedButton.icon(
-                    icon: const Icon(Icons.edit_outlined, size: 16),
+                    icon: const Icon(LucideIcons.pencil, size: 16),
                     label: Text(editLabel),
                     onPressed: onEdit,
                   ),
                 ] else
                   Expanded(
                     child: OutlinedButton.icon(
-                      icon: const Icon(Icons.edit_outlined, size: 16),
+                      icon: const Icon(LucideIcons.pencil, size: 16),
                       label: Text(editLabel),
                       onPressed: onEdit,
                     ),
@@ -196,8 +197,7 @@ class _DetailsSheetBody extends StatelessWidget {
               LorebookBindingSection(
                 selectedIds: lorebookIds,
                 onChanged: null,
-                sublabel: 'Auto-activate in every chat. '
-                    'Tap Edit at the top to add or remove bindings.',
+                sublabel: 'Aktif otomatis di setiap chat.',
               ),
             ],
           ],
@@ -281,7 +281,7 @@ class CharacterDetailsSheet extends StatelessWidget {
       gallery: c.gallery,
       lorebookIds: c.lorebookIds,
       showStartChat: true,
-      startChatLabel: chatId == null ? 'Start chat' : 'Back to chat',
+      startChatLabel: chatId == null ? 'Start chat' : 'Kembali ke chat',
       onStartChat: () {
         Navigator.of(context).pop();
         if (chatId == null) {
@@ -297,7 +297,7 @@ class CharacterDetailsSheet extends StatelessWidget {
               startNewGroupChat(context, c);
             }
           : null,
-      editLabel: chatId == null ? 'Edit' : 'Edit (this chat)',
+      editLabel: chatId == null ? 'Ubah' : 'Ubah (chat ini)',
       onEdit: () => _onEditPressed(context, c),
       // Per-chat snapshots aren't a great target for repointing the avatar
       // (the edit would be ephemeral) — only offer use-as-avatar on the
@@ -310,13 +310,13 @@ class CharacterDetailsSheet extends StatelessWidget {
               store.updateCharacter(c);
             },
       fields: [
-        _DetailField('Description', c.description),
-        _DetailField('Personality', c.personality),
+        _DetailField('Deskripsi', c.description),
+        _DetailField('Kepribadian', c.personality),
         _DetailField('Scenario', c.scenario),
-        _DetailField('First message', c.firstMes),
+        _DetailField('Pesan pembuka', c.firstMes),
         if (c.alternateGreetings.isNotEmpty)
           _DetailField(
-            'Alternate greetings',
+            'Pembuka alternatif',
             c.alternateGreetings.join('\n\n— — —\n\n'),
           ),
         _DetailField('Example dialogue', c.mesExample),
@@ -374,7 +374,7 @@ class CharacterDetailsSheet extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             ListTile(
-              leading: Icon(Icons.auto_awesome,
+              leading: Icon(LucideIcons.sparkles,
                   color: EmberColors.primary),
               title: const Text('Ubah dengan AI'),
               subtitle: Text(
@@ -392,7 +392,7 @@ class CharacterDetailsSheet extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.edit_outlined),
+              leading: const Icon(LucideIcons.pencil),
               title: const Text('Ubah manual'),
               subtitle: Text(
                 'Buka formulir klasik untuk mengutak-atik kolom langsung.',
@@ -468,7 +468,7 @@ class PersonaDetailsSheet extends StatelessWidget {
       showStartChat: false,
       startChatLabel: '',
       onStartChat: null,
-      editLabel: 'Edit',
+      editLabel: 'Ubah',
       onEdit: () => _onPersonaEditPressed(context, persona),
       onUseAsAvatar: (i) {
         if (i < 0 || i >= persona.gallery.length) return;
@@ -476,7 +476,7 @@ class PersonaDetailsSheet extends StatelessWidget {
         store.updatePersona(persona);
       },
       fields: [
-        _DetailField('Description', persona.description),
+        _DetailField('Deskripsi', persona.description),
         _DetailField('Dialogue examples', persona.dialogueExamples),
       ],
     );
@@ -516,7 +516,7 @@ class PersonaDetailsSheet extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             ListTile(
-              leading: Icon(Icons.auto_awesome,
+              leading: Icon(LucideIcons.sparkles,
                   color: EmberColors.primary),
               title: const Text('Ubah dengan AI'),
               subtitle: Text(
@@ -533,7 +533,7 @@ class PersonaDetailsSheet extends StatelessWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.edit_outlined),
+              leading: const Icon(LucideIcons.pencil),
               title: const Text('Ubah manual'),
               subtitle: Text(
                 'Buka formulir klasik untuk mengutak-atik kolom langsung.',

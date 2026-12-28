@@ -1,179 +1,121 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/material.dart';
 
-// ============================================================================
-// EmberPalette — the 11-color theme model
-// ============================================================================
-
-/// A named color palette that drives the whole-app appearance.
-///
-/// Every color in [EmberColors] reads from [EmberColors.active], so switching
-/// the active palette (via [EmberColors.applyTheme]) recolors the entire app
-/// on the next rebuild.
+/// Satu set warna aplikasi, diturunkan dari satu warna benih (Material 3).
 class EmberPalette {
   final String id;
-  final String name;
-  final Color primary;
-  final Color primaryDim;
+  final ColorScheme scheme;
   final Color bgDeep;
   final Color bgPanel;
   final Color bgElevated;
   final Color stroke;
-  final Color textHigh;
-  final Color textMid;
-  final Color textDim;
-  final Color danger;
-  final Color success;
 
-  const EmberPalette({
+  const EmberPalette._({
     required this.id,
-    required this.name,
-    required this.primary,
-    required this.primaryDim,
+    required this.scheme,
     required this.bgDeep,
     required this.bgPanel,
     required this.bgElevated,
     required this.stroke,
-    required this.textHigh,
-    required this.textMid,
-    required this.textDim,
-    required this.danger,
-    required this.success,
   });
 
-  /// Returns a copy of this palette with [primary] and [primaryDim] replaced
-  /// by [accent] and a derived dim shade (80% brightness of the accent).
-  EmberPalette withAccent(Color accent) {
-    // Derive primaryDim: 80% brightness of the accent value.
-    // We darken by scaling all RGB components to 80% and keeping full alpha.
-    final dimmed = Color.fromARGB(
-      255,
-      (accent.r * 0.80 * 255).round().clamp(0, 255),
-      (accent.g * 0.80 * 255).round().clamp(0, 255),
-      (accent.b * 0.80 * 255).round().clamp(0, 255),
-    );
-    return EmberPalette(
+  factory EmberPalette.fromSeed(
+    Color seed, {
+    required String id,
+    required Brightness brightness,
+    bool oled = false,
+  }) {
+    final s = ColorScheme.fromSeed(seedColor: seed, brightness: brightness);
+    if (!oled) {
+      return EmberPalette._(
+        id: id,
+        scheme: s,
+        bgDeep: s.surface,
+        bgPanel: s.surfaceContainer,
+        bgElevated: s.surfaceContainerHigh,
+        stroke: s.outlineVariant,
+      );
+    }
+    // OLED: latar hitam murni, panel dinaikkan setengah langkah saja.
+    Color dim(Color c, double t) => Color.lerp(Colors.black, c, t)!;
+    final panel = dim(s.surfaceContainer, 0.55);
+    final elevated = dim(s.surfaceContainerHigh, 0.7);
+    return EmberPalette._(
       id: id,
-      name: name,
-      primary: accent,
-      primaryDim: dimmed,
-      bgDeep: bgDeep,
-      bgPanel: bgPanel,
-      bgElevated: bgElevated,
-      stroke: stroke,
-      textHigh: textHigh,
-      textMid: textMid,
-      textDim: textDim,
-      danger: danger,
-      success: success,
+      scheme: s.copyWith(
+        surface: Colors.black,
+        surfaceContainerLowest: Colors.black,
+        surfaceContainerLow: dim(s.surfaceContainerLow, 0.5),
+        surfaceContainer: panel,
+        surfaceContainerHigh: elevated,
+        surfaceContainerHighest: dim(s.surfaceContainerHighest, 0.8),
+      ),
+      bgDeep: Colors.black,
+      bgPanel: panel,
+      bgElevated: elevated,
+      stroke: dim(s.outlineVariant, 0.7),
     );
   }
+
+  Brightness get brightness => scheme.brightness;
+  Color get primary => scheme.primary;
+  Color get onPrimary => scheme.onPrimary;
+  Color get primaryDim => scheme.secondary;
+  Color get textHigh => scheme.onSurface;
+  Color get textMid => scheme.onSurfaceVariant;
+  Color get textDim => scheme.outline;
+  Color get danger => scheme.error;
+  Color get success => brightness == Brightness.dark
+      ? const Color(0xFF7BDA9B)
+      : const Color(0xFF1B6C3E);
 }
 
-// ============================================================================
-// Curated palettes
-// ============================================================================
+/// Pilihan tema di layar Tampilan. Id lama dari v1 jatuh ke [kDefaultThemeId].
+const Map<String, String> kThemeModes = {
+  'sistem': 'Ikuti sistem',
+  'terang': 'Terang',
+  'gelap': 'Gelap',
+  'oled': 'OLED (hitam)',
+};
+const String kDefaultThemeId = 'sistem';
 
-/// **Ember** — the original/default palette. Values are byte-identical to
-/// the previous `static const Color` definitions. Existing users see no
-/// visual change.
-const EmberPalette _kEmber = EmberPalette(
-  id: 'ember',
-  name: 'Ember',
-  primary: Color(0xFFFF6A3D),
-  primaryDim: Color(0xFFE6552B),
-  bgDeep: Color(0xFF0B0B0F),
-  bgPanel: Color(0xFF14141B),
-  bgElevated: Color(0xFF1B1B24),
-  stroke: Color(0xFF26262F),
-  textHigh: Color(0xFFF2EDE6),
-  textMid: Color(0xFFAAA499),
-  textDim: Color(0xFF6E6A60),
-  danger: Color(0xFFE5484D),
-  success: Color(0xFF22C55E),
-);
+/// Warna benih bila pengguna tidak memilih aksen dan perangkat tidak
+/// menyediakan warna dari wallpaper.
+const Color kDefaultSeed = Color(0xFF6750A4);
 
-/// **Moonlit** — cool periwinkle / midnight blue.
-const EmberPalette _kMoonlit = EmberPalette(
-  id: 'moonlit',
-  name: 'Moonlit',
-  primary: Color(0xFF8FA8FF),
-  primaryDim: Color(0xFF6E86E0),
-  bgDeep: Color(0xFF0A0C14),
-  bgPanel: Color(0xFF121624),
-  bgElevated: Color(0xFF1A1F30),
-  stroke: Color(0xFF2A3042),
-  textHigh: Color(0xFFECF0F8),
-  textMid: Color(0xFF9AA3B5),
-  textDim: Color(0xFF636B7D),
-  danger: Color(0xFFE5484D),
-  success: Color(0xFF34D399),
-);
-
-/// **Hearth** — warm sepia / amber dark.
-const EmberPalette _kHearth = EmberPalette(
-  id: 'hearth',
-  name: 'Hearth',
-  primary: Color(0xFFE8A24C),
-  primaryDim: Color(0xFFC9863A),
-  bgDeep: Color(0xFF100C0A),
-  bgPanel: Color(0xFF1A1410),
-  bgElevated: Color(0xFF221A14),
-  stroke: Color(0xFF33271F),
-  textHigh: Color(0xFFF3EADF),
-  textMid: Color(0xFFB3A595),
-  textDim: Color(0xFF75695C),
-  danger: Color(0xFFE5484D),
-  success: Color(0xFF22C55E),
-);
-
-/// Ordered list of all built-in palettes. Wave 2 UI iterates this list to
-/// build the theme picker.
-const List<EmberPalette> kCuratedPalettes = [
-  _kEmber,
-  _kMoonlit,
-  _kHearth,
-];
-
-/// Returns the curated palette with the given [id], falling back to [_kEmber]
-/// for any unknown id (including empty string).
-EmberPalette paletteById(String id) {
-  for (final p in kCuratedPalettes) {
-    if (p.id == id) return p;
-  }
-  return _kMoonlit;
+/// Palet untuk [id]. [platform] hanya dipakai oleh tema "ikuti sistem".
+EmberPalette paletteById(
+  String id, {
+  Color? seed,
+  Brightness platform = Brightness.dark,
+}) {
+  final known = kThemeModes.containsKey(id) ? id : kDefaultThemeId;
+  final brightness = switch (known) {
+    'terang' => Brightness.light,
+    'sistem' => platform,
+    _ => Brightness.dark,
+  };
+  return EmberPalette.fromSeed(
+    seed ?? kDefaultSeed,
+    id: known,
+    brightness: brightness,
+    oled: known == 'oled',
+  );
 }
 
-// ============================================================================
-// EmberColors — runtime getters backed by the active palette
-// ============================================================================
-
-/// App-wide color API. Every widget reads `EmberColors.*`; switching the
-/// active palette (via [applyTheme]) recolors the whole app on the next
-/// rebuild triggered by [AppStore.notifyListeners].
-///
-/// The field names and public API are preserved exactly — the only change
-/// from the original `static const Color` declarations is that these are
-/// now `static Color get` getters. All 1 288 call sites across 62 files
-/// continue to compile unchanged (minus `const` qualifiers — see NOTES below).
-///
-/// NOTES ON const BREAKAGE
-/// -----------------------
-/// Making these getters means they are no longer compile-time constants.
-/// Every `Widget(color: EmberColors.x)` that Flutter previously
-/// considered a const expression now needs the `const` keyword dropped.
-/// The fix is purely mechanical (drop `const`); no layout or color value
-/// is changed. The `emberTheme()` function itself can no longer use `const`
-/// on its inner objects, which is also fixed below.
+/// Warna aplikasi. Setiap widget membaca `EmberColors.*`; [applyTheme]
+/// mengganti seluruhnya pada pembangunan ulang berikutnya.
 class EmberColors {
   EmberColors._();
 
-  /// The currently active palette. Starts as [_kEmber] so the app looks
-  /// identical to the previous hard-coded constants on first run.
-  static EmberPalette active = _kMoonlit;
+  static EmberPalette active = paletteById(kDefaultThemeId);
 
-  // ── Getters ──────────────────────────────────────────────────────────────
+  /// Warna benih dari wallpaper (Android 12+), diisi saat aplikasi dimulai.
+  static Color? systemSeed;
 
   static Color get primary => active.primary;
+  static Color get onPrimary => active.onPrimary;
   static Color get primaryDim => active.primaryDim;
   static Color get bgDeep => active.bgDeep;
   static Color get bgPanel => active.bgPanel;
@@ -184,137 +126,136 @@ class EmberColors {
   static Color get textDim => active.textDim;
   static Color get danger => active.danger;
   static Color get success => active.success;
+  static Color get onDanger => active.scheme.onError;
 
-  // ── applyTheme ───────────────────────────────────────────────────────────
+  /// Peringatan yang bukan galat.
+  static Color get warning => active.brightness == Brightness.dark
+      ? const Color(0xFFE9A35A)
+      : const Color(0xFF8A5100);
 
-  /// Switches the active palette to [themeId] (falls back to Ember for
-  /// unknown ids) and optionally replaces primary + primaryDim with a
-  /// custom [accentArgb] color.
-  ///
-  /// Pure / deterministic: the same (themeId, accentArgb) inputs always
-  /// produce the same [active] state. Call [AppStore.notifyListeners] after
-  /// this to trigger a rebuild of the whole app.
+  /// Latar snackbar galat dan teks di atasnya.
+  static Color get errorBox => active.scheme.errorContainer;
+  static Color get onErrorBox => active.scheme.onErrorContainer;
+
+  @visibleForTesting
+  static Brightness? debugPlatformBrightness;
+
+  /// [accentArgb] menjadi warna benih; null = warna wallpaper atau bawaan.
   static void applyTheme({required String themeId, int? accentArgb}) {
-    EmberPalette palette = paletteById(themeId);
-    if (accentArgb != null) {
-      palette = palette.withAccent(Color(accentArgb));
-    }
-    active = palette;
+    active = paletteById(
+      themeId,
+      seed: accentArgb != null ? Color(accentArgb) : systemSeed,
+      platform: debugPlatformBrightness ??
+          PlatformDispatcher.instance.platformBrightness,
+    );
   }
 }
 
-// ============================================================================
-// Accent-aware foreground
-// ============================================================================
-
-/// Foreground (text/icon) color that stays readable ON [accent] — white for
-/// the app's dark/mid accents, near-black for genuinely light ones
-/// (2026-07-03 review M2: the hardcoded white `onPrimary` washed out on the
-/// Sunflower / Sky / Seafoam accent swatches).
-///
-/// The 0.5 luminance threshold deliberately keeps every BUILT-IN palette
-/// primary on white (Ember ≈0.32, Moonlit ≈0.41, Hearth ≈0.44), so existing
-/// themes render byte-identically — guarded by theme_palette_test.dart.
+/// Warna teks/ikon yang terbaca DI ATAS [accent] sembarang (mis. swatch).
 Color foregroundOnAccent(Color accent) =>
-    accent.computeLuminance() > 0.5 ? Colors.black87 : Colors.white;
+    ThemeData.estimateBrightnessForColor(accent) == Brightness.light
+        ? Colors.black87
+        : Colors.white;
 
-// ============================================================================
-// ThemeData builder — palette-driven, called on every rebuild
-// ============================================================================
-
-/// Builds the app-wide [ThemeData] from the current [EmberColors.active]
-/// palette. Called in the root [MaterialApp] `theme:` parameter on every
-/// rebuild, so a palette switch takes effect immediately.
-///
-/// NOTE: none of the inner objects can be `const` any more because they
-/// reference [EmberColors.*] getters (runtime values). This is intentional.
+/// [ThemeData] dari palet aktif; dipanggil ulang tiap kali tema berubah.
 ThemeData emberTheme() {
-  final base = ThemeData.dark(useMaterial3: true);
-  final scheme = ColorScheme.dark(
-    primary: EmberColors.primary,
-    // Accent-aware (2026-07-03): white on dark/mid accents (all built-ins),
-    // dark on light accent overrides like Sunflower/Sky/Seafoam.
-    onPrimary: foregroundOnAccent(EmberColors.primary),
-    secondary: EmberColors.primaryDim,
-    onSecondary: foregroundOnAccent(EmberColors.primaryDim),
-    surface: EmberColors.bgPanel,
-    onSurface: EmberColors.textHigh,
-    error: EmberColors.danger,
-    onError: Colors.white,
+  final p = EmberColors.active;
+  final s = p.scheme;
+  final base = ThemeData(useMaterial3: true, colorScheme: s);
+  TextStyle style(double size, double line, FontWeight w) =>
+      TextStyle(fontSize: size, height: line / size, fontWeight: w);
+  RoundedRectangleBorder rounded(double r) =>
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(r));
+  OutlineInputBorder field(BorderSide side) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16), borderSide: side);
+  final pill = ElevatedButton.styleFrom(
+    backgroundColor: s.primary,
+    foregroundColor: s.onPrimary,
+    elevation: 0,
+    shape: const StadiumBorder(),
+    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
   );
 
   return base.copyWith(
-    colorScheme: scheme,
-    scaffoldBackgroundColor: EmberColors.bgDeep,
+    scaffoldBackgroundColor: p.bgDeep,
     appBarTheme: AppBarTheme(
-      backgroundColor: EmberColors.bgDeep,
-      foregroundColor: EmberColors.textHigh,
+      backgroundColor: p.bgDeep,
+      foregroundColor: p.textHigh,
+      surfaceTintColor: Colors.transparent,
       elevation: 0,
+      scrolledUnderElevation: 0,
       centerTitle: false,
-      titleTextStyle: TextStyle(
-        color: EmberColors.textHigh,
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-      ),
+      titleTextStyle:
+          style(22, 28, FontWeight.w700).copyWith(color: p.textHigh),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: EmberColors.bgPanel,
-      indicatorColor: EmberColors.primary.withValues(alpha: 0.18),
+      height: 72,
+      backgroundColor: p.bgPanel,
+      indicatorColor: s.secondaryContainer,
       surfaceTintColor: Colors.transparent,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
-        final selected = states.contains(WidgetState.selected);
+        final on = states.contains(WidgetState.selected);
         return TextStyle(
-          fontSize: 11,
-          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-          color: selected ? EmberColors.primary : EmberColors.textMid,
+          fontSize: 12,
+          fontWeight: on ? FontWeight.w700 : FontWeight.w500,
+          color: on ? p.textHigh : p.textMid,
         );
       }),
-      iconTheme: WidgetStateProperty.resolveWith((states) {
-        final selected = states.contains(WidgetState.selected);
-        return IconThemeData(
-          color: selected ? EmberColors.primary : EmberColors.textMid,
-          size: 22,
-        );
-      }),
+      iconTheme: WidgetStateProperty.resolveWith((states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? s.onSecondaryContainer
+                : p.textMid,
+            size: 22,
+          )),
     ),
-    dividerColor: EmberColors.stroke,
+    dividerColor: p.stroke,
+    dividerTheme: DividerThemeData(color: p.stroke, thickness: 1, space: 1),
     cardTheme: CardThemeData(
-      color: EmberColors.bgPanel,
+      color: p.bgPanel,
       elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      shape: rounded(20),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: p.bgPanel,
+      shape: rounded(28),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: p.bgPanel,
+      modalBackgroundColor: p.bgPanel,
+      surfaceTintColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(14)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
     ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: EmberColors.primary,
-        foregroundColor: foregroundOnAccent(EmberColors.primary),
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      ),
+    popupMenuTheme:
+        PopupMenuThemeData(color: p.bgElevated, shape: rounded(16)),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: rounded(16),
     ),
+    elevatedButtonTheme: ElevatedButtonThemeData(style: pill),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: s.primaryContainer,
+      foregroundColor: s.onPrimaryContainer,
+      elevation: 0,
+      shape: rounded(20),
+    ),
+    listTileTheme: ListTileThemeData(iconColor: p.textMid),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: EmberColors.bgElevated,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: EmberColors.stroke),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: EmberColors.stroke),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: EmberColors.primary, width: 1.5),
-      ),
+      fillColor: p.bgElevated,
+      border: field(BorderSide.none),
+      enabledBorder: field(BorderSide.none),
+      focusedBorder: field(BorderSide(color: s.primary, width: 1.5)),
     ),
-    textTheme: base.textTheme.apply(
-      bodyColor: EmberColors.textHigh,
-      displayColor: EmberColors.textHigh,
-    ),
+    textTheme: base.textTheme
+        .copyWith(
+          headlineSmall: style(22, 28, FontWeight.w700),
+          titleLarge: style(19, 24, FontWeight.w700),
+          titleMedium: style(17, 22, FontWeight.w700),
+          titleSmall: style(15, 20, FontWeight.w700),
+        )
+        .apply(bodyColor: p.textHigh, displayColor: p.textHigh),
   );
 }

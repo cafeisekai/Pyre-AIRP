@@ -17,7 +17,7 @@ import 'package:http/http.dart' as http;
 /// Pass [host] (e.g. via [friendlyHostName]) to identify the upstream;
 /// falls back to "the server" if omitted.
 String describeHttpFailure(http.Response r, {String? host}) {
-  final h = host ?? 'the server';
+  final h = host ?? 'server';
   switch (r.statusCode) {
     case 429:
       // Retry-After can be either delta-seconds (integer) or an HTTP-date.
@@ -27,17 +27,17 @@ String describeHttpFailure(http.Response r, {String? host}) {
       // default for rate-limit responses anyway.
       final retry = int.tryParse((r.headers['retry-after'] ?? '').trim());
       if (retry != null && retry > 0) {
-        return '$h is rate-limiting downloads. Try again in ${retry}s.';
+        return '$h membatasi unduhan. Coba lagi dalam $retry detik.';
       }
-      return '$h is rate-limiting downloads. Wait a moment and try again.';
+      return '$h membatasi unduhan. Tunggu sebentar lalu coba lagi.';
     case 503:
-      return '$h is temporarily overloaded. Try again in a minute.';
+      return '$h sedang kelebihan beban. Coba lagi sebentar lagi.';
     case 404:
-      return 'Card not found on $h (404). The link may have been removed.';
+      return 'Kartu tidak ditemukan di $h (404). Mungkin tautannya sudah dihapus.';
     case 403:
-      return '$h refused the request (403). The card may be private.';
+      return '$h menolak permintaan (403). Mungkin kartunya privat.';
     default:
-      return 'HTTP ${r.statusCode} from $h.';
+      return 'HTTP ${r.statusCode} dari $h.';
   }
 }
 

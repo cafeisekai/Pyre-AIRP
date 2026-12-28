@@ -29,6 +29,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -183,7 +184,7 @@ void main() {
     expect(fields, findsWidgets);
     await tester.enterText(fields.first, 'Go on.');
     await tester.pump();
-    final sendIcon = find.byIcon(Icons.arrow_upward);
+    final sendIcon = find.byIcon(LucideIcons.arrowUp);
     expect(sendIcon, findsOneWidget);
     await tester.tap(sendIcon);
     await tester.pump();
@@ -352,7 +353,7 @@ void main() {
     await tester.pump();
     await tester.enterText(find.byType(TextField).first, 'Go on.');
     await tester.pump();
-    await tester.tap(find.byIcon(Icons.arrow_upward));
+    await tester.tap(find.byIcon(LucideIcons.arrowUp));
     await tester.pump(); // starts the turn + subscribes to the stream
 
     // Walk every rendered RichText for a needle (ChatText renders spans, not

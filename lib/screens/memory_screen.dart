@@ -12,6 +12,7 @@
 // disk, so re-visiting the original branch restores its full memory.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -193,7 +194,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.edit_outlined,
+                      Icon(LucideIcons.pencil,
                           size: 18, color: EmberColors.primary),
                       SizedBox(width: 8),
                       Text(
@@ -203,7 +204,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   Text(
                     'Perbaiki salah ketik atau kekeliruan kecil tanpa membuat ulang. Jangkar dan validitas cabang tetap sama.',
                     style: TextStyle(
@@ -235,12 +236,12 @@ class _MemoryScreenState extends State<MemoryScreen> {
                         onPressed: () => Navigator.pop(d),
                         child: const Text('Batal'),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       ElevatedButton(
                         onPressed: () => Navigator.pop(d, ctl.text),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: EmberColors.primary,
-                          foregroundColor: Colors.white,
+                          foregroundColor: EmberColors.onPrimary,
                         ),
                         child: const Text('Simpan'),
                       ),
@@ -325,7 +326,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.edit_note,
+                          Icon(LucideIcons.squarePen,
                               size: 20, color: EmberColors.primary),
                           const SizedBox(width: 8),
                           const Text(
@@ -335,7 +336,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      SizedBox(height: 4),
                       Text(
                         'Ringkasanmu sendiri, tanpa AI. Mencakup cerita sampai pesan yang kamu pilih di bawah.',
                         style: TextStyle(
@@ -395,12 +396,12 @@ class _MemoryScreenState extends State<MemoryScreen> {
                             onPressed: () => Navigator.pop(d),
                             child: const Text('Batal'),
                           ),
-                          const SizedBox(width: 8),
+                          SizedBox(width: 8),
                           ElevatedButton(
                             onPressed: () => Navigator.pop(d, ctl.text),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: EmberColors.primary,
-                              foregroundColor: Colors.white,
+                              foregroundColor: EmberColors.onPrimary,
                             ),
                             child: const Text('Simpan'),
                           ),
@@ -534,10 +535,10 @@ class _MemoryScreenState extends State<MemoryScreen> {
     // Wave CY.18.24: guard against an empty message list — `length - 1`
     // is -1 and `clamp(0, -1)` returns -1 → label says "through
     // message 0" which is nonsense. Bail to a neutral phrase.
-    if (chat.messages.isEmpty) return 'before any message';
-    if (c.anchorMessageIdx < 0) return 'before message 1';
+    if (chat.messages.isEmpty) return 'sebelum pesan apa pun';
+    if (c.anchorMessageIdx < 0) return 'sebelum pesan 1';
     final idx = c.anchorMessageIdx.clamp(0, chat.messages.length - 1);
-    return 'through message ${idx + 1}';
+    return 'sampai pesan ${idx + 1}';
   }
 
   @override
@@ -559,7 +560,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
           if (chat.memoryCheckpoints.isNotEmpty)
             IconButton(
               tooltip: 'Bersihkan semua',
-              icon: const Icon(Icons.delete_sweep_outlined),
+              icon: const Icon(LucideIcons.brushCleaning),
               onPressed: _wipeAll,
             ),
         ],
@@ -627,7 +628,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.call_split,
+                  Icon(LucideIcons.split,
                       size: 15, color: EmberColors.textMid),
                   const SizedBox(width: 8),
                   Expanded(
@@ -647,7 +648,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                 ? Padding(
                     padding: const EdgeInsets.all(24),
                     child: EmptyState(
-                      icon: Icons.psychology_outlined,
+                      icon: LucideIcons.brain,
                       // The orphan case is carried by the persistent banner
                       // above; keep the empty state to the "how it works"
                       // teaching message so the two never duplicate.
@@ -702,13 +703,13 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       // _summarising) so the button visibly disables and shows
                       // "Summarising…" while a per-checkpoint Retry runs too.
                       icon: _anyMemoryWorkInFlight
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 14,
                               height: 14,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                  strokeWidth: 2, color: EmberColors.onPrimary),
                             )
-                          : const Icon(Icons.add, size: 18),
+                          : const Icon(LucideIcons.plus, size: 18),
                       label: Text(
                         _anyMemoryWorkInFlight
                             ? 'Meringkas…'
@@ -716,7 +717,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: EmberColors.primary,
-                        foregroundColor: Colors.white,
+                        foregroundColor: EmberColors.onPrimary,
                       ),
                       onPressed:
                           _anyMemoryWorkInFlight ? null : _runManualSummarise,
@@ -725,7 +726,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   // 2026-07-13 (community request): hand-written checkpoint —
                   // quiet secondary action under the primary one.
                   TextButton.icon(
-                    icon: Icon(Icons.edit_note,
+                    icon: Icon(LucideIcons.squarePen,
                         size: 18, color: EmberColors.textMid),
                     label: Text(
                       'Tulis sendiri',
@@ -787,7 +788,7 @@ class _CheckpointCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.psychology_outlined,
+                  Icon(LucideIcons.brain,
                       size: 16, color: EmberColors.primary),
                   const SizedBox(width: 6),
                   Text(
@@ -810,7 +811,7 @@ class _CheckpointCard extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 checkpoint.summary,
                 maxLines: 4,
@@ -821,7 +822,7 @@ class _CheckpointCard extends StatelessWidget {
                   height: 1.45,
                 ),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: 4),
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
@@ -907,9 +908,9 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
             child: Row(
               children: [
-                Icon(Icons.psychology_outlined,
+                Icon(LucideIcons.brain,
                     size: 14, color: EmberColors.primary),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 Text(
                   widget.anchorLabel,
                   style: TextStyle(
@@ -949,17 +950,17 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                               }
                             },
                       icon: _retrying
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 14,
                               height: 14,
                               child: CircularProgressIndicator(
-                                  strokeWidth: 2, color: Colors.white),
+                                  strokeWidth: 2, color: EmberColors.onPrimary),
                             )
-                          : const Icon(Icons.refresh, size: 16),
+                          : const Icon(LucideIcons.refreshCw, size: 16),
                       label: Text(_retrying ? 'Mencoba lagi…' : 'Coba lagi'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: EmberColors.primary,
-                        foregroundColor: Colors.white,
+                        foregroundColor: EmberColors.onPrimary,
                       ),
                     ),
                   ),
@@ -967,7 +968,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => widget.onEdit(ckpt),
-                      icon: const Icon(Icons.edit_outlined, size: 16),
+                      icon: const Icon(LucideIcons.pencil, size: 16),
                       label: const Text('Ubah'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: EmberColors.primary,
@@ -984,7 +985,7 @@ class _CheckpointDetailScreenState extends State<_CheckpointDetailScreen> {
                           if (!btnCtx.mounted) return;
                           Navigator.of(btnCtx).pop();
                         },
-                        icon: const Icon(Icons.delete_outline, size: 16),
+                        icon: const Icon(LucideIcons.trash2, size: 16),
                         label: const Text('Hapus'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: EmberColors.danger,

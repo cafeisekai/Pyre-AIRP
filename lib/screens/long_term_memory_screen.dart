@@ -98,84 +98,31 @@ class _LongTermMemoryScreenState extends State<LongTermMemoryScreen> {
             title: 'Cara kerja Checkpoint',
             subtitle: 'Apa itu, cara rekap dibangun, kontrol.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'A roleplay can run far longer than the model\'s '
-                    'context window can hold. Instead of re-sending the '
-                    'entire history every turn (slow and expensive), Pyre '
-                    'periodically **summarises the older messages into a '
-                    'running, story-style recap** and injects that recap '
-                    'as memory.'),
+                    'Cerita panjang tidak muat di jendela konteks. Pyre merangkum pesan lama secara berkala dan mengirim rangkuman itu sebagai ingatan, sehingga token tetap hemat.'),
+              ]),
+              HowItWorksSection('Cara kerja', [
+                HowItWorksBlock.bullet(
+                    'Tiap N pesan dibuat satu **checkpoint**: kelanjutan rangkuman, fakta tetap, dan status cerita (yang sudah terjadi, sedang berlangsung, baru rencana, dan barang yang dimiliki).'),
+                HowItWorksBlock.bullet(
+                    'Beberapa pesan terakhir yang sudah dirangkum tetap dikirim utuh, supaya kelanjutannya mulus.'),
+                HowItWorksBlock.bullet(
+                    'Tiap cabang chat punya checkpoint sendiri.'),
+                HowItWorksBlock.bullet(
+                    'Rangkuman yang terpotong otomatis diminta dilanjutkan.'),
+              ]),
+              HowItWorksSection('Pengaturan', [
+                HowItWorksBlock.bullet(
+                    '**Frekuensi**: jumlah pesan baru sebelum checkpoint berikutnya. 0 mematikan yang otomatis.'),
+                HowItWorksBlock.bullet(
+                    '**Target kata**: batas lunak panjang tiap checkpoint.'),
+                HowItWorksBlock.bullet(
+                    '**Prompt ringkasan** mendukung {{words}}.'),
+              ]),
+              HowItWorksSection('Kontrol per chat', [
                 HowItWorksBlock.paragraph(
-                    'The model keeps continuity — who did what, where '
-                    'things stand — while you spend a fraction of the '
-                    'tokens. Checkpoints are **per chat** and can be toggled '
-                    'off for any single conversation.'),
-              ]),
-              HowItWorksSection('How the recap builds', [
-                HowItWorksBlock.paragraph(
-                    'Every N messages a new **checkpoint** is written. '
-                    'Each checkpoint is the NEXT paragraph of one ongoing '
-                    'narrative — not a dry bullet list of events — so the '
-                    'recap reads like the story so far.'),
-                HowItWorksBlock.bullet(
-                    '**Branch-aware** — each conversation branch keeps its '
-                    'own valid checkpoints. Re-roll or branch off a past '
-                    'message and the checkpoints that no longer fit the '
-                    'new path are set aside (they stay on disk, so your '
-                    'old branch keeps its memory when you navigate back '
-                    'via the chat tree).'),
-                HowItWorksBlock.bullet(
-                    '**Injected near the top of the prompt** — the model '
-                    'sees the recap as established backstory before the '
-                    'recent verbatim messages.'),
-                HowItWorksBlock.bullet(
-                    '**Self-healing on truncation** — if a summary comes '
-                    'back cut off mid-sentence, Pyre automatically asks '
-                    'the model to continue it (bounded, so it never loops '
-                    'forever).'),
-              ]),
-              HowItWorksSection('Settings', [
-                HowItWorksBlock.bullet(
-                    '**Auto-checkpoint frequency** — how many new messages '
-                    'accumulate before the next checkpoint fires. Set it '
-                    'to 0 to disable auto-summarising across all chats '
-                    '(you can still summarise manually).'),
-                HowItWorksBlock.bullet(
-                    '**Target words per checkpoint** — a soft cap on each '
-                    'checkpoint\'s length so the recap stays bounded as '
-                    'the chat grows.'),
-                HowItWorksBlock.bullet(
-                    '**Summary Prompt** — the system prompt the summariser '
-                    'runs. Supports the {{words}} placeholder.'),
-              ]),
-              HowItWorksSection('Controls (per chat)', [
-                HowItWorksBlock.paragraph(
-                    'Open a chat\'s menu → Checkpoints to manage that '
-                    'conversation\'s recap:'),
-                HowItWorksBlock.bullet(
-                    '**Edit a checkpoint** inline — fix anything the model '
-                    'got wrong; your edit is what future turns see.'),
-                HowItWorksBlock.bullet(
-                    '**Retry a checkpoint** — regenerate just that one '
-                    'over the same slice of conversation.'),
-                HowItWorksBlock.bullet(
-                    '**Summarise now** — force a checkpoint immediately '
-                    'instead of waiting for the cadence.'),
-                HowItWorksBlock.bullet(
-                    '**Checkpoints on/off** for this chat — when off, no '
-                    'recap is built or injected (but "Summarise now" still '
-                    'works).'),
-              ]),
-              HowItWorksSection('Honest notes', [
-                HowItWorksBlock.bullet(
-                    'It\'s an LLM summary, so it can miss nuance or '
-                    'compress something you cared about. If it does, edit '
-                    'the checkpoint — the corrected text is authoritative.'),
-                HowItWorksBlock.bullet(
-                    'A capable model writes far better recaps. If a '
-                    'reasoning model leaks its thinking or a summary keeps '
-                    'truncating, that\'s the provider, not the feature.'),
+                    'Buka menu chat → Checkpoint untuk mengubah isi, mencoba lagi, merangkum sekarang, atau mematikannya. Teks yang kamu ubah itulah yang dipakai.'),
               ]),
             ],
           ),

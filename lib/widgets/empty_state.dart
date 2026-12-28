@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme.dart';
 
@@ -63,7 +64,7 @@ class EmptyState extends StatelessWidget {
               const SizedBox(height: 16),
               ElevatedButton.icon(
                 onPressed: onCta,
-                icon: Icon(ctaIcon ?? Icons.add, size: 16),
+                icon: Icon(ctaIcon ?? LucideIcons.plus, size: 16),
                 label: Text(ctaLabel!),
               ),
             ],

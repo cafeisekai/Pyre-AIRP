@@ -1,8 +1,11 @@
+import 'dart:async' show unawaited;
 import 'dart:io' show Platform, exit;
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
@@ -10,6 +13,7 @@ import 'package:tray_manager/tray_manager.dart' as tray;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:window_manager/window_manager.dart';
 
+import 'services/android_system.dart';
 import 'services/attachment_store.dart';
 import 'services/card_import.dart';
 import 'services/desktop_shortcuts.dart';
@@ -503,17 +507,17 @@ Future<http.Response> _fetchCardCapped(Uri target) async {
     final request = http.Request('GET', target)..followRedirects = false;
     final streamed = await client.send(request);
     if (streamed.statusCode >= 300 && streamed.statusCode < 400) {
-      throw "Couldn't import — the link redirected to another address.";
+      throw 'Tidak bisa diimpor: tautan itu dialihkan ke alamat lain.';
     }
     final declared = streamed.contentLength;
     if (declared != null && declared > _kMaxImportCardBytes) {
-      throw "Couldn't import — file is too large.";
+      throw 'Tidak bisa diimpor: berkas terlalu besar.';
     }
     final builder = BytesBuilder(copy: false);
     await for (final chunk in streamed.stream) {
       builder.add(chunk);
       if (builder.length > _kMaxImportCardBytes) {
-        throw "Couldn't import — file is too large.";
+        throw 'Tidak bisa diimpor: berkas terlalu besar.';
       }
     }
     return http.Response.bytes(
@@ -557,6 +561,7 @@ class _PyreAppState extends State<PyreApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(_refreshSystemSeed());
     // Mega-audit 2026-06-05 (H-4): give the SyncEngine a way to surface the
     // conflict warning dialog (SyncConflictMode.ask) using the root navigator.
     // If no navigator context is available the engine falls back to keep-this-
@@ -586,7 +591,19 @@ class _PyreAppState extends State<PyreApp>
   }
 
   @override
+  void didChangePlatformBrightness() => widget.store.reapplyTheme();
+
+  /// Wallpaper bisa berganti selama aplikasi di latar belakang.
+  Future<void> _refreshSystemSeed() async {
+    final seed = await readSystemSeed();
+    if (!mounted || seed == EmberColors.systemSeed) return;
+    EmberColors.systemSeed = seed;
+    widget.store.reapplyTheme();
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refreshSystemSeed());
     // The OS can kill the process at any moment after we leave the
     // foreground. Force the debounced persist to flush NOW so the last
     // few hundred ms of state aren't lost on a cold kill.
@@ -611,8 +628,11 @@ class _PyreAppState extends State<PyreApp>
       child: Consumer<AppStore>(
         builder: (context, store, _) {
           return MaterialApp(
-            title: 'Pyre',
+            title: 'Pyre AIRP',
             debugShowCheckedModeBanner: false,
+            locale: const Locale('id'),
+            supportedLocales: const [Locale('id')],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
             // Wave CY.18.1.3: re-evaluated on every rebuild. EmberColors.*
             // are getters backed by EmberColors.active, so calling
             // emberTheme() after applyTheme() yields the updated ThemeData.
@@ -928,10 +948,10 @@ class _RootShellState extends State<RootShell> {
     ];
     const labels = ['Chat', 'Pustaka', 'Jelajah', 'Lainnya'];
     const icons = [
-      Icons.chat_bubble_outline,
-      Icons.people_outline,
-      Icons.explore_outlined,
-      Icons.more_horiz,
+      LucideIcons.messageCircle,
+      LucideIcons.users,
+      LucideIcons.compass,
+      LucideIcons.ellipsis,
     ];
 
     // Wave CY.18.46: layout decision.

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -72,13 +73,13 @@ class LorebookList extends StatelessWidget {
     final hiddenCount = store.lorebooks.length - allVisible.length;
     if (allVisible.isEmpty) {
       return EmptyState(
-        icon: Icons.menu_book_outlined,
+        icon: LucideIcons.bookOpen,
         title: 'Belum ada lorebook',
         subtitle: hiddenCount > 0
             ? 'Kamu punya $hiddenCount lorebook tertanam yang terikat ke karakter (disembunyikan dari daftar ini agar tidak penuh — tetap disuntikkan di chat). Buat atau impor yang baru untuk menambahkannya di sini.'
-            : 'Lorebooks let you attach world info or facts that get injected into the chat when keywords are mentioned — useful for keeping the AI consistent about places, factions, lore, etc.',
+            : 'Lorebook menyimpan info dunia atau fakta yang disisipkan ke chat saat kata kuncinya disebut, supaya AI konsisten soal tempat, golongan, dan aturan.',
         ctaLabel: 'Create',
-        ctaIcon: Icons.add,
+        ctaIcon: LucideIcons.plus,
         onCta: () => editLorebook(context, null),
       );
     }
@@ -147,7 +148,7 @@ class LorebookList extends StatelessWidget {
         Expanded(
           child: items.isEmpty
               ? const EmptyState(
-                  icon: Icons.search_off,
+                  icon: LucideIcons.searchX,
                   title: 'Tidak ada yang cocok',
                   subtitle: 'Tidak ada yang cocok dengan pencarianmu.',
                 )
@@ -168,7 +169,7 @@ class LorebookList extends StatelessWidget {
   Widget _bookCard(BuildContext context, Lorebook l) {
     return Card(
       child: ListTile(
-        leading: Icon(Icons.menu_book_outlined,
+        leading: Icon(LucideIcons.bookOpen,
             color: EmberColors.textMid),
         title: Text(l.name,
             style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -213,7 +214,7 @@ class LorebookList extends StatelessWidget {
           );
         }),
         trailing: IconButton(
-          icon: Icon(Icons.more_vert,
+          icon: Icon(LucideIcons.ellipsisVertical,
               color: EmberColors.textMid),
           tooltip: 'Aksi lorebook',
           onPressed: () => _openLorebookKebab(context, l),
@@ -264,9 +265,9 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
   await showMenuSheet<void>(
     context,
     itemsBuilder: (sheet) => [
-          _menuSectionLabel('Edit'),
+          _menuSectionLabel('Ubah'),
           ListTile(
-            leading: const Icon(Icons.edit_outlined),
+            leading: const Icon(LucideIcons.pencil),
             title: const Text('Ubah entri'),
             onTap: () {
               Navigator.pop(sheet);
@@ -278,7 +279,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           // 2026-07-04 (Gui, granular editing): edit THIS book with the AI
           // Creator — entries pre-loaded, Save updates it in place.
           ListTile(
-            leading: Icon(Icons.auto_awesome, color: EmberColors.primary),
+            leading: Icon(LucideIcons.sparkles, color: EmberColors.primary),
             title: const Text('Ubah dengan AI'),
             onTap: () {
               Navigator.pop(sheet);
@@ -289,7 +290,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.drive_file_rename_outline),
+            leading: const Icon(LucideIcons.penLine),
             title: const Text('Ganti nama / deskripsikan'),
             onTap: () {
               Navigator.pop(sheet);
@@ -297,7 +298,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.copy),
+            leading: const Icon(LucideIcons.copy),
             title: const Text('Salin sebagai baru'),
             onTap: () {
               Navigator.pop(sheet);
@@ -330,9 +331,9 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
               );
             },
           ),
-          _menuSectionLabel('Export'),
+          _menuSectionLabel('Ekspor'),
           ListTile(
-            leading: const Icon(Icons.file_download_outlined),
+            leading: const Icon(LucideIcons.download),
             title: const Text('Ekspor JSON'),
             onTap: () async {
               Navigator.pop(sheet);
@@ -345,7 +346,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
             },
           ),
           ListTile(
-            leading: Icon(Icons.link, color: EmberColors.textMid),
+            leading: Icon(LucideIcons.link, color: EmberColors.textMid),
             title: const Text('Sematkan ke kartu…'),
             onTap: () async {
               Navigator.pop(sheet);
@@ -357,12 +358,12 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           // the same sub-sheet as the character/persona kebabs, over
           // folder.lorebookIds.
           ListTile(
-            leading: const Icon(Icons.folder_open_outlined),
+            leading: const Icon(LucideIcons.folderOpen),
             title: const Text('Tambah ke folder…'),
             subtitle: folderNames.isEmpty
                 ? null
                 : Text(
-                    'In: ${folderNames.join(", ")}',
+                    'Di: ${folderNames.join(", ")}',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                     maxLines: 1,
@@ -384,7 +385,7 @@ Future<void> _openLorebookKebab(BuildContext context, Lorebook l) async {
           ),
           Divider(color: EmberColors.stroke),
           ListTile(
-            leading: Icon(Icons.delete_outline,
+            leading: Icon(LucideIcons.trash2,
                 color: EmberColors.danger),
             title: Text('Hapus',
                 style: TextStyle(color: EmberColors.danger)),
@@ -440,7 +441,7 @@ Future<void> _embedIntoCard(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Row(
                 children: [
-                  Icon(Icons.person, color: EmberColors.primary),
+                  Icon(LucideIcons.userRound, color: EmberColors.primary),
                   const SizedBox(width: 10),
                   const Text(
                     'Sematkan ke kartu mana?',
@@ -448,7 +449,7 @@ Future<void> _embedIntoCard(
                   ),
                   const Spacer(),
                   IconButton(
-                    icon: Icon(Icons.close, color: EmberColors.textMid),
+                    icon: Icon(LucideIcons.x, color: EmberColors.textMid),
                     onPressed: () => Navigator.pop(sheet),
                   ),
                 ],
@@ -468,7 +469,7 @@ Future<void> _embedIntoCard(
                     child: ListTile(
                       enabled: !alreadyBound,
                       leading: Icon(
-                        Icons.person,
+                        LucideIcons.userRound,
                         color: alreadyBound
                             ? EmberColors.textDim
                             : EmberColors.textMid,
@@ -483,7 +484,7 @@ Future<void> _embedIntoCard(
                         ),
                       ),
                       trailing: alreadyBound
-                          ? Icon(Icons.check,
+                          ? Icon(LucideIcons.check,
                               color: EmberColors.textDim, size: 18)
                           : null,
                       onTap: alreadyBound
@@ -530,7 +531,7 @@ Future<void> _embedIntoCard(
       content: Text(
         embedded
             ? '"${l.name}" disematkan ke ${char.name}. Ia akan ikut saat kamu mengekspor kartu itu.'
-            : 'Linked "${l.name}" to ${char.name} as a shared lorebook.',
+            : '"${l.name}" dihubungkan ke ${char.name} sebagai lorebook bersama.',
       ),
     ),
   );
@@ -648,7 +649,7 @@ Future<void> editLorebook(BuildContext context, Lorebook? existing) async {
             onPressed: () {
               final name = nameCtl.text.trim();
               if (name.isEmpty) {
-                setLocal(() => nameError = 'Name is required');
+                setLocal(() => nameError = 'Nama wajib diisi');
                 return;
               }
               if (existing == null) {
@@ -695,7 +696,7 @@ class LorebookEditScreen extends StatelessWidget {
         title: Text(lore.name, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: const Icon(LucideIcons.plus),
             tooltip: 'Entri baru',
             onPressed: () => _addEntry(context, lore),
           ),
@@ -720,7 +721,7 @@ class LorebookEditScreen extends StatelessWidget {
           Expanded(
             child: lore.entries.isEmpty
           ? const EmptyState(
-              icon: Icons.format_list_bulleted,
+              icon: LucideIcons.list,
               title: 'Tidak ada entri',
               subtitle:
                   'Tambahkan entri dengan satu atau lebih kata kunci pemicu dan teks yang disuntikkan.',
@@ -777,13 +778,13 @@ class LorebookEditScreen extends StatelessWidget {
                                   child: ElevatedButton.icon(
                                     onPressed: () =>
                                         _editEntry(context, lore, entry),
-                                    icon: const Icon(Icons.edit, size: 16),
+                                    icon: const Icon(LucideIcons.pencil, size: 16),
                                     label: const Text('Ubah'),
                                   ),
                                 ),
                                 const SizedBox(width: 8),
                                 IconButton(
-                                  icon: Icon(Icons.delete_outline,
+                                  icon: Icon(LucideIcons.trash2,
                                       color: EmberColors.danger),
                                   tooltip: 'Hapus entri',
                                   // Completeness-gaps: confirm like every other
@@ -848,7 +849,7 @@ Future<void> _editEntry(
   bool characterFilterExclude = entry.characterFilterExclude;
 
   // Tri-state (Default / On / Off) value helpers for the override toggles.
-  String triLabel(bool? v) => v == null ? 'Default' : (v ? 'On' : 'Off');
+  String triLabel(bool? v) => v == null ? 'Bawaan' : (v ? 'Aktif' : 'Off');
   bool? triNext(bool? v) => v == null
       ? true
       : (v ? false : null); // Default -> On -> Off -> Default

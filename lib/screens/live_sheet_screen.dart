@@ -7,6 +7,7 @@
 //   • Run a manual LLM update or seed an individual entity from chat.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -203,8 +204,8 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
           // no-op cycle, so the user isn't told "no changes" when the real
           // reason is a collision with another in-flight update.
           final msg = lsheet.isLiveSheetInFlight(chat.id)
-              ? 'A Live Sheet update is already in progress — try again in a moment.'
-              : 'No significant changes detected.';
+              ? 'Live Sheet sedang diperbarui; coba sebentar lagi.'
+              : 'Tidak ada perubahan berarti.';
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(msg)),
           );
@@ -331,8 +332,8 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
         // held (a concurrent auto/manual update or another seed for this
         // chat) rather than a genuine LLM failure — say so when detectable.
         final msg = lsheet.isLiveSheetInFlight(chat.id)
-            ? 'A Live Sheet update is already in progress — try again in a moment.'
-            : 'Could not generate sheet data.';
+            ? 'Live Sheet sedang diperbarui; coba sebentar lagi.'
+            : 'Gagal membuat data.';
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(msg)),
         );
@@ -482,7 +483,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
         title: const Text('Live Sheet'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.tune),
+            icon: const Icon(LucideIcons.slidersHorizontal),
             tooltip: 'Opsi',
             onPressed: _showOptions,
           ),
@@ -521,7 +522,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.checklist_rtl,
+                    Icon(LucideIcons.listChecks,
                         size: 18, color: EmberColors.primary),
                     SizedBox(width: 10),
                     Expanded(
@@ -543,7 +544,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
               margin: const EdgeInsets.symmetric(vertical: 6),
               color: EmberColors.bgElevated,
               child: ListTile(
-                leading: Icon(Icons.info_outline,
+                leading: Icon(LucideIcons.info,
                     color: EmberColors.textMid),
                 title: const Text('Tidak ada snapshot aktif'),
                 subtitle: Text(
@@ -570,7 +571,7 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: OutlinedButton.icon(
-                icon: const Icon(Icons.person_add_outlined),
+                icon: const Icon(LucideIcons.userPlus),
                 label: const Text('+ NPC'),
                 onPressed: () => _showAddNpcDialog(store, chat, active),
               ),
@@ -581,15 +582,15 @@ class _LiveSheetScreenState extends State<LiveSheetScreen> {
               padding: const EdgeInsets.only(top: 8),
               child: FilledButton.icon(
                 icon: _updating
-                    ? const SizedBox(
+                    ? SizedBox(
                         width: 16,
                         height: 16,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: EmberColors.onPrimary,
                         ),
                       )
-                    : const Icon(Icons.sync),
+                    : const Icon(LucideIcons.refreshCw),
                 label: const Text('Perbarui status sekarang'),
                 onPressed: _updating ? null : () => _runUpdate(store, chat),
               ),
@@ -646,10 +647,10 @@ class _EntityCard extends StatelessWidget {
               children: [
                 Icon(
                   entity.kind == LiveSheetEntityKind.user
-                      ? Icons.person
+                      ? LucideIcons.userRound
                       : entity.kind == LiveSheetEntityKind.char
-                          ? Icons.auto_stories_outlined
-                          : Icons.people_outline,
+                          ? LucideIcons.bookOpenText
+                          : LucideIcons.users,
                   size: 16,
                   color: EmberColors.primary,
                 ),
@@ -671,14 +672,14 @@ class _EntityCard extends StatelessWidget {
                 else
                   IconButton(
                     tooltip: 'Buat dari chat',
-                    icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
+                    icon: const Icon(LucideIcons.wandSparkles, size: 18),
                     onPressed: onSeedFromChat,
                     visualDensity: VisualDensity.compact,
                   ),
                 // Remove entity
                 IconButton(
                   tooltip: 'Hapus entitas',
-                  icon: Icon(Icons.remove_circle_outline,
+                  icon: Icon(LucideIcons.circleMinus,
                       size: 18, color: EmberColors.danger),
                   onPressed: onRemoveEntity,
                   visualDensity: VisualDensity.compact,
@@ -815,7 +816,7 @@ class _SectionRowsState extends State<_SectionRows> {
             onDelete: () => _removeFact(i),
           ),
         TextButton.icon(
-          icon: const Icon(Icons.add, size: 14),
+          icon: const Icon(LucideIcons.plus, size: 14),
           label: const Text('tambah fakta'),
           style: TextButton.styleFrom(
             foregroundColor: EmberColors.textMid,
@@ -882,7 +883,7 @@ class _FactRow extends StatelessWidget {
         IconButton(
           tooltip: fact.locked ? 'Buka kunci fakta' : 'Kunci fakta',
           icon: Icon(
-            fact.locked ? Icons.lock : Icons.lock_open_outlined,
+            fact.locked ? LucideIcons.lock : LucideIcons.lockOpen,
             size: 16,
             color: fact.locked ? EmberColors.primary : EmberColors.textMid,
           ),
@@ -892,7 +893,7 @@ class _FactRow extends StatelessWidget {
         // Delete
         IconButton(
           tooltip: 'Hapus fakta',
-          icon: Icon(Icons.close, size: 16, color: EmberColors.textMid),
+          icon: Icon(LucideIcons.x, size: 16, color: EmberColors.textMid),
           onPressed: onDelete,
           visualDensity: VisualDensity.compact,
         ),

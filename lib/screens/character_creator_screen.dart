@@ -40,6 +40,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -232,7 +233,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.recommend_outlined,
+              Icon(LucideIcons.thumbsUp,
                   size: 18, color: EmberColors.primary),
               SizedBox(width: 8),
               Text(
@@ -300,7 +301,7 @@ class _ModelRecommendationsBanner extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline,
+                Icon(LucideIcons.info,
                     size: 13, color: EmberColors.textMid),
                 SizedBox(width: 8),
                 Expanded(
@@ -372,7 +373,7 @@ class _YourAdditionsCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Aturan khusus yang ditambahkan ke prompt arsitek. Contoh: "Selalu jawab dalam bahasa Portugis Brasil.", "Jaga penampilan tetap PG-13 kecuali kukatakan lain.", "Jadikan skenario default bersetting SMA anime."',
+              'Aturan khusus yang ditambahkan ke prompt arsitek. Contoh: "Selalu jawab dalam bahasa Portugis Brasil.", "Jaga penampilan tetap PG-13 kecuali kukatakan lain.", "Jadikan skenario bawaan bersetting SMA anime."',
               style: TextStyle(
                 color: EmberColors.textMid,
                 fontSize: 12,
@@ -450,7 +451,7 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
       child: ExpansionTile(
         tilePadding: const EdgeInsets.symmetric(horizontal: 16),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-        leading: Icon(Icons.tune, color: EmberColors.primary, size: 20),
+        leading: Icon(LucideIcons.slidersHorizontal, color: EmberColors.primary, size: 20),
         title: const Text('Pengaturan generasi',
             style: TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(
@@ -469,7 +470,7 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
                     style: TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
                 Text(
-                  'Seberapa panjang Deskripsi yang ditulis Creator untuk karakter dan persona. Target lunak, bukan batas — Standar sesuai default Pyre.',
+                  'Seberapa panjang Deskripsi yang ditulis Creator untuk karakter dan persona. Target lunak, bukan batas — Standar sesuai bawaan Pyre.',
                   style: TextStyle(color: EmberColors.textMid, fontSize: 12),
                 ),
                 const SizedBox(height: 10),
@@ -503,7 +504,7 @@ class _GenerationSettingsCardState extends State<_GenerationSettingsCard> {
                               : EmberColors.bgElevated),
                       foregroundColor: WidgetStateProperty.resolveWith(
                           (states) => states.contains(WidgetState.selected)
-                              ? Colors.white
+                              ? EmberColors.onPrimary
                               : EmberColors.textMid),
                     ),
                   ),
@@ -590,7 +591,7 @@ class _ArchitectPresetCard extends StatelessWidget {
     final store = context.watch<AppStore>();
     final active = store.activeCreatorPreset;
     final locked = active?.locked ?? true;
-    final name = active?.name ?? 'Pyre Default';
+    final name = active?.name ?? 'Bawaan Pyre';
     final preview = _presetPreview(active);
 
     return Card(
@@ -603,7 +604,7 @@ class _ArchitectPresetCard extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  locked ? Icons.lock_outline : Icons.layers_outlined,
+                  locked ? LucideIcons.lock : LucideIcons.layers,
                   size: 18,
                   color: EmberColors.primary,
                 ),
@@ -628,7 +629,7 @@ class _ArchitectPresetCard extends StatelessWidget {
                               EmberColors.primary.withValues(alpha: 0.5)),
                     ),
                     child: Text(
-                      'DEFAULT',
+                      'BAWAAN',
                       style: TextStyle(
                         color: EmberColors.primary,
                         fontSize: 9,
@@ -680,7 +681,7 @@ class _ArchitectPresetCard extends StatelessWidget {
                   MaterialPageRoute(
                       builder: (_) => const CreatorPresetsScreen()),
                 ),
-                icon: const Icon(Icons.tune, size: 18),
+                icon: const Icon(LucideIcons.slidersHorizontal, size: 18),
                 label: Text(locked ? 'Fork atau ganti preset'
                     : 'Kelola preset prompt'),
                 style: TextButton.styleFrom(
@@ -729,301 +730,44 @@ class _HowItWorksCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const HowItWorksCard(
-      title: 'Cara kerja Character Creator',
+      title: 'Cara kerja Creator',
       subtitle: 'Apa itu, fase, mode, tips, pemecahan masalah.',
       sections: [
-        // 0. Entry-point overview — what the Creator is.
-        HowItWorksSection('What the Character Creator is', [
-          HowItWorksBlock.paragraph(
-              'Open Library tab → tap +. Three ways to build:\n'
-              '  • Build with AI assistant — what this section covers\n'
-              '  • Create from scratch — manual editor, full control\n'
-              '  • Import — PNG / JSON / URL\n\n'
-              'The AI assistant flow is a conversation. You sketch the '
-              'character, the AI asks targeted questions to fill in '
-              'gaps, and when you\'re both happy it writes the full '
-              'card.'),
-        ]),
-
-        // 0b. How a session flows (structured build — the old GREETING/
-        // BUILD-UP/GENERATE/REFINE phase model + "Generate" button were
-        // retired with the deterministic build).
-        HowItWorksSection('How a session flows', [
-          HowItWorksBlock.paragraph(
-              '1) **Talk it out** — tell the AI the vibe (name, species, '
-              'archetype, "broken princess with a sword", anything). Vague '
-              'is fine; it asks a few targeted questions. The sheet stays '
-              'empty while you chat — nothing is written yet.\n\n'
-              '2) **Build** — when the AI proposes building, or any time '
-              'you\'re ready, say the word (or type /build). It then writes '
-              'the WHOLE card in one go, over a few automatic passes.\n\n'
-              '3) **Review** — the finished card appears field-by-field in '
-              'the canvas. Read it, and tap any field to edit it by hand.\n\n'
-              '4) **Refine or save** — keep chatting to ask for changes '
-              '(the AI edits only what you asked and leaves the rest alone), '
-              'or Save it to your library.'),
-        ]),
-
-        // 1. Building modes — what the new-session picker offers.
-        HowItWorksSection('What you can build', [
-          HowItWorksBlock.paragraph(
-              'A new Creator session asks what you\'re making — the choice '
-              'sets which architect runs the show:'),
-          HowItWorksBlock.bullet(
-              '**Character** — a single persona for roleplay. '
-              'Name, look, voice, personality, contradictions, '
-              'kinks. The default and most common.'),
-          HowItWorksBlock.bullet(
-              '**Scenario** — a setting with a narrator that '
-              'voices NPCs and describes scenes. Use when you\'re '
-              'building a world or hub ("haunted mansion", '
-              '"supernatural school", "free-use city"), not a '
-              'single character.'),
-          HowItWorksBlock.bullet(
-              '**Lorebooks** aren\'t a starting choice here anymore — create '
-              'them from the Lorebooks section of your library (Create → '
-              'Build with AI). Character sessions can still draft lorebook '
-              'entries for the card as you go.'),
-          HowItWorksBlock.paragraph(
-              '**Edit with AI** isn\'t a starting choice — it\'s how you '
-              'open an EXISTING character or persona back into the Creator '
-              '(from its "Edit with AI" action). It loads the card on the '
-              'sheet and every message becomes a partial edit ("make her '
-              'younger", "tone down the NSFW tags"), touching only what you '
-              'asked. It works on cards built ANYWHERE (SillyTavern W++, '
-              'Chub prose, JanitorAI XML) and preserves the original '
-              'format unless you ask it to change.'),
-        ]),
-
-        // Wave CY.18.101: guided flow removed — single freeform flow.
-        HowItWorksSection('How the build runs', [
-          HowItWorksBlock.paragraph(
-              'When you say to build, the architect writes the whole sheet '
-              'over a few automatic passes (you\'ll see a "pass X of N" '
-              'counter) — you don\'t confirm anything along the way. It '
-              'usually takes a few minutes depending on your provider, and '
-              'Pyre keeps generating in the background if you minimise the '
-              'app.'),
-        ]),
-
-        // 3. What gets built. (Wave CY.18.112: de-jargoned — the
-        // user-facing help no longer exposes the internal "block"
-        // scaffolding; it just describes the card's contents.)
-        HowItWorksSection('What gets built', [
-          HowItWorksBlock.paragraph(
-              'You don\'t drive any of this — the architect fills the '
-              'whole card for you in order, saving the wrap-up '
-              '(tagline, creator notes, tags) for last so it can '
-              'reference everything that came before. A character '
-              'card covers:'),
-          HowItWorksBlock.bullet(
-              'Appearance — look, build, distinctive features'),
-          HowItWorksBlock.bullet('Personality & psychology'),
-          HowItWorksBlock.bullet('Abilities, lore & world'),
-          HowItWorksBlock.bullet(
-              'The opening — scenario, first message & examples'),
-          HowItWorksBlock.bullet(
-              'Tagline, creator notes & tags (the wrap-up)'),
-          HowItWorksBlock.paragraph(
-              'A scenario card covers the same ground re-aimed at a '
-              'setting: the world and its rules, the cast (NPCs), the '
-              'opening scene, and the same wrap-up.'),
-          HowItWorksBlock.paragraph(
-              'The automatic build doesn\'t write alternate greetings — '
-              'you can add those by hand in the editor after saving '
-              '(Advanced → Alternate greetings).'),
-        ]),
-
-        // 4. Your additions reach the architect.
-        //
-        // Wave CY.18.92: About Me used to feed here as "soft
-        // context" but Wave CY.18.36 demoted it to pure personal
-        // bio on the Profile screen. The architect now ONLY sees
-        // Your additions — keeping the help text in sync.
-        HowItWorksSection('Your additions', [
-          HowItWorksBlock.paragraph(
-              'The text box higher up on this screen is appended to '
-              'every Creator session\'s system prompt as hard '
-              'rules.'),
-          HowItWorksBlock.bullet(
-              'Custom architect behaviour you want enforced — '
-              '"always respond in Brazilian Portuguese", "keep '
-              'appearances PG-13 unless I say otherwise", "default '
-              'scenarios to anime high-school". These override the '
-              'architect\'s defaults.'),
-          HowItWorksBlock.bullet(
-              'Leave it empty and the base prompt runs unchanged.'),
-          HowItWorksBlock.paragraph(
-              'Your Profile "About Me" is NOT sent to the architect '
-              '— it\'s a local bio on the Profile screen, not a '
-              'context input.'),
-        ]),
-
-        // 5. Attach buttons.
-        HowItWorksSection('Attach buttons', [
-          HowItWorksBlock.paragraph(
-              'In the input bar you have three icons before the text '
-              'field:'),
-          HowItWorksBlock.bullet(
-              '**Image** — pick a reference picture. The vision '
-              'model describes what the character (or characters, '
-              'or setting) looks like in clinical detail, then the '
-              'architect uses that profile as authoritative context. '
-              'Requires a vision-capable provider — Qwen 3.6 Plus '
-              'Uncensored on Venice or NanoGPT is the pick.'),
-          HowItWorksBlock.bullet(
-              '**Character card** — pick a chara_card_v2 PNG or '
-              'JSON. The full metadata is injected into the '
-              'conversation so you can edit an existing card or use '
-              'it as a reference ("make me a card like this one but '
-              'darker").'),
-          HowItWorksBlock.bullet(
-              '**Document** — pick a TXT, MD, or PDF. The full '
-              'text is injected (no truncation). Useful for world '
-              'lore, background docs, "here\'s the setting, build me '
-              'an NPC that fits". PDFs that are scanned images '
-              'won\'t work — no OCR yet.'),
-        ]),
-
-        // 6. After the card is built.
-        HowItWorksSection('After the card is built', [
-          HowItWorksBlock.paragraph(
-              'Once the wrap-up lands, the card is shippable. '
-              'A few things you can do at this point:'),
-          HowItWorksBlock.bullet(
-              '**Save card** — commits to your Characters '
-              'library. Default avatar is the reference image you '
-              'attached (or a placeholder). After saving, the '
-              'screen offers to start a chat with the new card.'),
-          HowItWorksBlock.bullet(
-              '**Ask for an image prompt** — "give me an image '
-              'prompt" / "avatar prompt" produces TWO formats in '
-              'one go: natural-language flow (for GPT Image, '
-              'Midjourney, Flux) and danbooru tags (for SDXL / Pony '
-              '/ Illustrious). Recommended dimensions: 768×1280 '
-              'portrait.'),
-          HowItWorksBlock.bullet(
-              '**Add alternate greetings by hand** — the build '
-              'doesn\'t write these, but you can add as many as you '
-              'like in the editor (Advanced → Alternate greetings) '
-              'after saving. Mix POVs, times of day, tones — '
-              'each greeting is its own opening.'),
-          HowItWorksBlock.bullet(
-              '**Continue refining via chat** — any message '
-              'after the wrap-up is interpreted as a partial edit. '
-              'Same shape as Edit-with-AI mode.'),
-        ]),
-
-        // 7. Background generation.
-        HowItWorksSection('Background generation', [
-          HowItWorksBlock.paragraph(
-              'A full build usually takes a few minutes; each pass can '
-              'be 30–90 seconds. Pyre uses a foreground '
-              'service so generation continues when you minimise '
-              'the app or screen-off — just don\'t kill the '
-              'process. A persistent notification appears while '
-              'generation is active.'),
-          HowItWorksBlock.bullet(
-              'Hit **Stop** on the streaming assistant message '
-              'any time to cancel mid-generation. It does '
-              'NOT auto-resume — you\'re in control of when to '
-              'continue.'),
-          HowItWorksBlock.bullet(
-              'Hit **Retry** on the last assistant message to '
-              'regenerate the most recent section. The pre-turn '
-              'canvas snapshot restores so retry starts from a '
-              'clean state — no leftover partial fields.'),
-        ]),
-
-        // 8. Tips.
-        HowItWorksSection('Tips that actually help', [
-          HowItWorksBlock.bullet(
-              'Start with a vibe, not a checklist. "broken '
-              'princess, cold on the outside, soft underneath" '
-              'gives the architect more to work with than '
-              '"name: X, age: 18, hair: blonde".'),
-          HowItWorksBlock.bullet(
-              'If you have a reference image, attach it FIRST — '
-              'before talking. The vision profile becomes context '
-              'for every later question.'),
-          HowItWorksBlock.bullet(
-              'When refining, be specific. "Change her age to '
-              '22" works. "Make her older" makes the model guess.'),
-          HowItWorksBlock.bullet(
-              'If the assistant tries to be vanilla or dodges '
-              'NSFW requests, your provider has refusal patterns. '
-              'The model matters more than the prompt — see the '
-              'recommendations at the top of this screen. DeepSeek '
-              'family models just write what you ask.'),
-          HowItWorksBlock.bullet(
-              'Magic phrases in Freeform mode work in any '
-              'language. "faz a ficha", "build it", "vai", "go", '
-              '"作って" — the architect detects build intent '
-              'semantically, not from a phrase list.'),
-        ]),
-
-        // 9. NSFW reality.
-        HowItWorksSection('Honest section', [
-          HowItWorksBlock.paragraph(
-              'Most people building cards in tools like this are '
-              'doing roleplay that\'s adult, often explicit, often '
-              'weird. That\'s fine — Pyre is built for that. The '
-              'model you pick matters more than the prompt you '
-              'write. Big-name commercial models (Claude, GPT) '
-              'will dance around NSFW no matter how clever your '
-              'prompt; open-weight models and uncensored hosts '
-              '(DeepSeek direct, Venice, NanoGPT, Soji, '
-              'Featherless, Arli, Infermatic) just write what you '
-              'ask. Pyre doesn\'t take a side here — your '
-              'providers, your choice, your tokens.'),
-        ]),
-
-        // 10. Troubleshooting.
-        HowItWorksSection('Troubleshooting', [
-          HowItWorksBlock.bullet(
-              '**"No provider configured"** — Open More → API '
-              'Connections and add a provider. Use the override '
-              'card at the top to set a separate Creator and '
-              'Vision provider if needed.'),
-          HowItWorksBlock.bullet(
-              '**"Image analysis failed"** — your active '
-              'provider doesn\'t support vision. Set a vision-'
-              'specific provider (Qwen 3.6 Plus Uncensored on '
-              'Venice or NanoGPT).'),
-          HowItWorksBlock.bullet(
-              '**"The architect claimed a section was done '
-              'but never wrote the structured card data"** — '
-              'your model is ignoring structured-output discipline. '
-              'Switch to a DeepSeek-family model. Pyre will '
-              'auto-retry up to 3 times before surfacing this '
-              'warning.'),
-          HowItWorksBlock.bullet(
-              '**Card seems lobotomised after a small edit** — '
-              'your model probably ignored the "preserve every '
-              'field" rule and rewrote everything. Same fix: '
-              'switch to a model that follows instructions better.'),
-          HowItWorksBlock.bullet(
-              '**Generating takes forever / hangs silently** — '
-              'long card outputs can hit 4–8k tokens. Increase '
-              '"Creator max tokens" in the Generation settings '
-              'section above. Also check the persistent '
-              'notification — if it disappeared, the OS killed the '
-              'foreground service and you\'ll need to restart the '
-              'generation.'),
-          HowItWorksBlock.bullet(
-              '**Imported card got reformatted unexpectedly** — '
-              'this should NOT happen in Edit-with-AI mode. The '
-              'edit architect explicitly preserves W++ / prose / '
-              'XML / labeled-line conventions in place. If your '
-              'model normalised the format anyway, it\'s ignoring '
-              'the prompt — try a different DeepSeek model.'),
-          HowItWorksBlock.bullet(
-              '**A field already filled but the architect '
-              're-fills it** — confused model loop. Hit Retry once; '
-              'if it persists, tell it explicitly to move on to '
-              'what\'s still missing.'),
-        ]),
-      ],
+              HowItWorksSection('Apa itu', [
+                HowItWorksBlock.paragraph(
+                    'Buka Pustaka → **Buat**. Creator adalah percakapan: kamu menggambarkan idenya, AI bertanya seperlunya, lalu menulis kartu lengkap.'),
+              ]),
+              HowItWorksSection('Alurnya', [
+                HowItWorksBlock.bullet(
+                    '**Obrolkan** idenya. Lembar masih kosong pada tahap ini.'),
+                HowItWorksBlock.bullet(
+                    '**Bangun**: bilang siap atau ketik /build. AI menulis seluruh kartu dalam beberapa tahap otomatis.'),
+                HowItWorksBlock.bullet(
+                    '**Periksa** di tab Lembar; ketuk kolom untuk mengubahnya sendiri.'),
+                HowItWorksBlock.bullet(
+                    '**Simpan**, atau minta perubahan lagi. AI hanya mengubah yang diminta.'),
+              ]),
+              HowItWorksSection('Yang bisa dibuat', [
+                HowItWorksBlock.bullet(
+                    '**Karakter**: satu tokoh.'),
+                HowItWorksBlock.bullet(
+                    '**Skenario**: sebuah latar dengan narator yang memerankan para NPC.'),
+                HowItWorksBlock.bullet(
+                    '**Lorebook** dibuat dari bagian Lorebook di Pustaka.'),
+                HowItWorksBlock.bullet(
+                    '**Ubah dengan AI** membuka karakter atau persona yang sudah ada.'),
+              ]),
+              HowItWorksSection('Instruksi tambahan', [
+                HowItWorksBlock.paragraph(
+                    'Kotak teks di layar ini ditambahkan ke prompt tiap sesi Creator sebagai aturan tetap.'),
+              ]),
+              HowItWorksSection('Bila bermasalah', [
+                HowItWorksBlock.bullet(
+                    'Lembar kosong setelah membangun: ketik /build lagi atau ganti model.'),
+                HowItWorksBlock.bullet(
+                    'Gambar gagal dianalisis: pilih penyedia vision di Koneksi API.'),
+              ]),
+            ],
     );
   }
 }

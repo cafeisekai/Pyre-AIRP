@@ -11,6 +11,7 @@
 //   - All controllers disposed in dispose().
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -176,7 +177,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
         title: const Text('Skrip'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.tune),
+            icon: const Icon(LucideIcons.slidersHorizontal),
             tooltip: 'Opsi',
             onPressed: _showOptions,
           ),
@@ -194,7 +195,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.map_outlined, size: 18, color: EmberColors.primary),
+                  Icon(LucideIcons.map, size: 18, color: EmberColors.primary),
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -279,7 +280,7 @@ class _ScriptScreenState extends State<ScriptScreen> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: FilledButton.icon(
-                      icon: const Icon(Icons.add, size: 16),
+                      icon: const Icon(LucideIcons.plus, size: 16),
                       label: const Text('Tambah'),
                       onPressed: () => _addBeats(store, chat),
                     ),
@@ -369,7 +370,7 @@ class _ActiveBeatRow extends StatelessWidget {
           // Mark done
           IconButton(
             tooltip: 'Tandai selesai',
-            icon: Icon(Icons.check_circle_outline,
+            icon: Icon(LucideIcons.circleCheck,
                 size: 20, color: EmberColors.primary),
             onPressed: onMarkDone,
             visualDensity: VisualDensity.compact,
@@ -377,7 +378,7 @@ class _ActiveBeatRow extends StatelessWidget {
           // Delete
           IconButton(
             tooltip: 'Hapus alur',
-            icon: Icon(Icons.close,
+            icon: Icon(LucideIcons.x,
                 size: 18, color: EmberColors.textMid),
             onPressed: onDelete,
             visualDensity: VisualDensity.compact,
@@ -425,7 +426,7 @@ class _DoneBeatRow extends StatelessWidget {
           // Reactivate
           IconButton(
             tooltip: 'Aktifkan kembali alur',
-            icon: Icon(Icons.undo,
+            icon: Icon(LucideIcons.undo2,
                 size: 18, color: EmberColors.textMid),
             onPressed: onReactivate,
             visualDensity: VisualDensity.compact,
@@ -433,7 +434,7 @@ class _DoneBeatRow extends StatelessWidget {
           // Delete
           IconButton(
             tooltip: 'Hapus alur',
-            icon: Icon(Icons.close,
+            icon: Icon(LucideIcons.x,
                 size: 18, color: EmberColors.textMid),
             onPressed: onDelete,
             visualDensity: VisualDensity.compact,

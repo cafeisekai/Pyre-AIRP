@@ -13,6 +13,7 @@
 // store.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -221,7 +222,7 @@ Future<void> startNewChatFlow(BuildContext context) async {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: Icon(Icons.person_outline, color: EmberColors.primary),
+            leading: Icon(LucideIcons.user, color: EmberColors.primary),
             title: const Text('Chat'),
             subtitle: Text(
               'Pilih satu karakter untuk diajak bicara.',
@@ -230,7 +231,7 @@ Future<void> startNewChatFlow(BuildContext context) async {
             onTap: () => Navigator.pop(sheet, 'solo'),
           ),
           ListTile(
-            leading: Icon(Icons.groups_outlined, color: EmberColors.primary),
+            leading: Icon(LucideIcons.users, color: EmberColors.primary),
             title: const Text('Chat grup'),
             subtitle: Text(
               'Pilih seluruh pemeran sejak awal — semua bergabung ke adegan.',
@@ -413,13 +414,13 @@ class _OrganizedCharacterPickerBodyState
         final count = selectableIn(f);
         rows.add(() => ListTile(
               leading:
-                  Icon(Icons.folder_outlined, color: EmberColors.textMid),
+                  Icon(LucideIcons.folder, color: EmberColors.textMid),
               title: Text(f.name),
               subtitle: Text(
                 '$count karakter',
                 style: TextStyle(color: EmberColors.textMid, fontSize: 12),
               ),
-              trailing: const Icon(Icons.chevron_right, size: 18),
+              trailing: const Icon(LucideIcons.chevronRight, size: 18),
               onTap: () => setState(() => _folderId = f.id),
             ));
       }
@@ -455,7 +456,7 @@ class _OrganizedCharacterPickerBodyState
       listBody = Padding(
         padding: const EdgeInsets.all(32),
         child: EmptyState(
-          icon: liveCount == 0 ? Icons.person_outline : Icons.search_off,
+          icon: liveCount == 0 ? LucideIcons.user : LucideIcons.searchX,
           title: liveCount == 0
               ? 'Belum ada karakter'
               : q.isNotEmpty
@@ -492,7 +493,7 @@ class _OrganizedCharacterPickerBodyState
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: TextField(
             decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search, size: 18),
+              prefixIcon: Icon(LucideIcons.search, size: 18),
               hintText: 'Cari karakter…',
               isDense: true,
             ),
@@ -506,11 +507,11 @@ class _OrganizedCharacterPickerBodyState
               children: [
                 TextButton.icon(
                   onPressed: () => setState(() => _folderId = null),
-                  icon: const Icon(Icons.arrow_back, size: 16),
+                  icon: const Icon(LucideIcons.arrowLeft, size: 16),
                   label: const Text('Semua karakter'),
                 ),
                 const SizedBox(width: 4),
-                Icon(Icons.folder_outlined,
+                Icon(LucideIcons.folder,
                     size: 16, color: EmberColors.textMid),
                 const SizedBox(width: 4),
                 Expanded(
@@ -574,9 +575,7 @@ class _GroupCharacterPickerScreenState
             child: _OrganizedCharacterPickerBody(
               subtitle: widget.primary != null
                   ? 'Pilih anggotanya. ${widget.primary!.name} membuka chat (salamnya memulai); semua bergabung ke adegan.'
-                  : 'Pick the members. The first one you pick opens the '
-                      'chat (their greeting starts it); everyone joins the '
-                      'scene.',
+                  : 'Pilih anggotanya. Yang pertama dipilih membuka chat; semuanya bergabung ke adegan.',
               excludeIds: const {},
               buildRow: (c) {
                 final isLockedPrimary = c.id == widget.primary?.id;
@@ -669,7 +668,7 @@ class _GroupCharacterPickerScreenState
                       FilledButton(
                         style: FilledButton.styleFrom(
                           backgroundColor: EmberColors.primary,
-                          foregroundColor: Colors.white,
+                          foregroundColor: EmberColors.onPrimary,
                         ),
                         onPressed: n == 0
                             ? null
@@ -754,7 +753,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: TextField(
               decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search, size: 18),
+                prefixIcon: Icon(LucideIcons.search, size: 18),
                 hintText: 'Cari persona…',
                 isDense: true,
               ),
@@ -771,7 +770,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
             child: Builder(
               builder: (context) {
                 final noPersonaTile = ListTile(
-                  leading: Icon(Icons.person_off_outlined,
+                  leading: Icon(LucideIcons.userX,
                       color: EmberColors.textDim),
                   title: const Text('Tanpa persona'),
                   subtitle: Text(
@@ -781,7 +780,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                   ),
                   trailing: (widget.showCurrentSelection &&
                           widget.selectedPersonaId == null)
-                      ? Icon(Icons.check, color: EmberColors.primary)
+                      ? Icon(LucideIcons.check, color: EmberColors.primary)
                       : null,
                   onTap: () =>
                       Navigator.pop(context, pickerNoPersonaSentinel),
@@ -794,7 +793,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                   emptyState = const Padding(
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
-                      icon: Icons.face_outlined,
+                      icon: LucideIcons.smile,
                       title: 'Belum ada persona',
                       subtitle:
                           'Buat satu dari tab Persona untuk bermain sebagai identitas tertentu.',
@@ -804,7 +803,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                   emptyState = const Padding(
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
-                      icon: Icons.search_off,
+                      icon: LucideIcons.searchX,
                       title: 'Tidak ada yang cocok',
                       subtitle: 'Tidak ada yang cocok dengan pencarianmu.',
                     ),
@@ -836,7 +835,7 @@ class _PersonaPickerScreenState extends State<PersonaPickerScreen> {
                           : null,
                       trailing: (widget.showCurrentSelection &&
                               p.id == widget.selectedPersonaId)
-                          ? Icon(Icons.check,
+                          ? Icon(LucideIcons.check,
                               color: EmberColors.primary)
                           : null,
                       onTap: () => Navigator.pop(context, p.id),
@@ -909,7 +908,7 @@ class PersonaPartyPickerScreen extends StatefulWidget {
   const PersonaPartyPickerScreen({
     super.key,
     this.initialSelected = const [],
-    this.title = 'Persona for this chat',
+    this.title = 'Persona untuk chat ini',
   });
 
   @override
@@ -933,10 +932,10 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
     );
     final n = _selected.length;
     final status = n == 0
-        ? 'No persona'
+        ? 'Tanpa persona'
         : n == 1
             ? 'Solo — 1 persona'
-            : 'Persona party — $n personas (your messages = the whole group)';
+            : 'Grup persona: $n persona (pesanmu mewakili semuanya)';
 
     Widget row(Persona p) => CheckboxListTile(
           value: _selected.contains(p.id),
@@ -1007,7 +1006,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: TextField(
               decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search, size: 18),
+                prefixIcon: Icon(LucideIcons.search, size: 18),
                 hintText: 'Cari persona…',
                 isDense: true,
               ),
@@ -1020,8 +1019,8 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                     padding: const EdgeInsets.all(32),
                     child: EmptyState(
                       icon: store.personas.where((p) => !p.deleted).isEmpty
-                          ? Icons.face_outlined
-                          : Icons.search_off,
+                          ? LucideIcons.smile
+                          : LucideIcons.searchX,
                       title: store.personas.where((p) => !p.deleted).isEmpty
                           ? 'Belum ada persona'
                           : 'Tidak ada yang cocok',
@@ -1029,7 +1028,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                               .where((p) => !p.deleted)
                               .isEmpty
                           ? 'Buat satu dari tab Persona untuk bermain sebagai identitas tertentu.'
-                          : 'Nothing matches your search.',
+                          : 'Tidak ada yang cocok.',
                     ),
                   )
                 : ListView.builder(
@@ -1059,7 +1058,7 @@ class _PersonaPartyPickerScreenState extends State<PersonaPartyPickerScreen> {
                   FilledButton(
                     style: FilledButton.styleFrom(
                       backgroundColor: EmberColors.primary,
-                      foregroundColor: Colors.white,
+                      foregroundColor: EmberColors.onPrimary,
                     ),
                     onPressed: () =>
                         Navigator.pop(context, List<String>.from(_selected)),
@@ -1140,7 +1139,7 @@ class _LorebookAttachPickerScreenState
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
             child: TextField(
               decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search, size: 18),
+                prefixIcon: Icon(LucideIcons.search, size: 18),
                 hintText: 'Cari lorebook…',
                 isDense: true,
               ),
@@ -1152,7 +1151,7 @@ class _LorebookAttachPickerScreenState
                 ? const Padding(
                     padding: EdgeInsets.all(32),
                     child: EmptyState(
-                      icon: Icons.menu_book_outlined,
+                      icon: LucideIcons.bookOpen,
                       title: 'Tidak ada lorebook',
                       subtitle:
                           'Buat atau impor lorebook dari bagian Lorebook di tab Pustaka.',

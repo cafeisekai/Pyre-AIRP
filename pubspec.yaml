@@ -184,6 +184,9 @@ dependencies:
   # background, or hidden in tray). Skipped entirely while the user
   # is watching the window — no noise.
   local_notifier: ^0.1.6
+  lucide_icons_flutter: ^4.0.5
+  flutter_localizations:
+    sdk: flutter
 
   # Wave CY.18.60 NOTE: tried `super_drag_and_drop: ^0.9.1` as the
   # parking-note-suggested alternative to `desktop_drop` (parked in

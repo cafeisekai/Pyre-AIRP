@@ -67,72 +67,23 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
             title: 'Cara kerja Live Sheet',
             subtitle: 'Apa itu, cara melacak, kontrol.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'The Live Sheet is a **per-chat tracker of each '
-                    'character\'s current state** — their appearance, '
-                    'clothing, conditions, possessions, and notable '
-                    'facts.'),
-                HowItWorksBlock.paragraph(
-                    'It\'s re-injected into context every turn, so the '
-                    'model doesn\'t forget details that **drift over a '
-                    'long RP** — an outfit change three scenes ago, a '
-                    'fresh injury, a new possession, a haircut. The sheet '
-                    'is treated as authoritative: where it and the '
-                    'character card disagree, the sheet wins.'),
+                    'Live Sheet mencatat **keadaan terkini tiap karakter** di satu chat: penampilan, pakaian, kondisi, barang, dan fakta penting. Bila berbeda dengan kartu karakter, catatan inilah yang dipakai.'),
               ]),
-              HowItWorksSection('How it works', [
+              HowItWorksSection('Cara kerja', [
                 HowItWorksBlock.bullet(
-                    '**Enable it per chat** (from a chat\'s menu → Live '
-                    'Sheet) and pick who gets tracked.'),
+                    'Nyalakan per chat lewat menu chat → Live Sheet, lalu pilih siapa yang dilacak.'),
                 HowItWorksBlock.bullet(
-                    '**The AI updates the sheet** every N character turns, '
-                    'reading the conversation since the last update and '
-                    'writing only what actually changed.'),
+                    'AI memperbarui catatan tiap beberapa giliran dan hanya menulis yang berubah.'),
                 HowItWorksBlock.bullet(
-                    '**You can edit facts by hand** at any time — add, '
-                    'reword, or remove anything.'),
+                    'Kamu bisa menambah, mengubah, atau menghapus fakta kapan saja.'),
                 HowItWorksBlock.bullet(
-                    '**Locked facts are never overwritten** by the AI. '
-                    'Lock the things that must stay fixed (a permanent '
-                    'scar, a fixed eye colour) and the auto-updater leaves '
-                    'them alone.'),
-                HowItWorksBlock.bullet(
-                    '**The current sheet is injected into context**, so '
-                    'the model always sees the latest state before it '
-                    'writes.'),
+                    '**Fakta terkunci** tidak pernah diubah AI.'),
               ]),
-              HowItWorksSection('Settings', [
+              HowItWorksSection('Pengaturan', [
                 HowItWorksBlock.bullet(
-                    '**Auto-update every N turns** — how often the AI '
-                    'refreshes the sheet from the conversation. Set it to '
-                    '0 to disable auto-update and refresh only manually. '
-                    'This cadence applies to every chat.'),
-              ]),
-              HowItWorksSection('Controls (per chat)', [
-                HowItWorksBlock.bullet(
-                    '**Add / edit / remove** entities and their facts.'),
-                HowItWorksBlock.bullet(
-                    '**Lock a fact** so the AI can\'t change it.'),
-                HowItWorksBlock.bullet(
-                    '**Seed from chat** — let the AI fill in an entity\'s '
-                    'current state from the conversation so far.'),
-                HowItWorksBlock.bullet(
-                    '**Update state now** — force a refresh immediately '
-                    'instead of waiting for the cadence.'),
-              ]),
-              HowItWorksSection('When to use it', [
-                HowItWorksBlock.paragraph(
-                    'Long roleplays where appearance, clothing, or '
-                    'conditions change and you want the model to stay '
-                    'consistent across scenes.'),
-              ]),
-              HowItWorksSection('Honest note', [
-                HowItWorksBlock.paragraph(
-                    'It tracks **significant, durable changes** — not '
-                    'every micro-detail of every reply. If a specific '
-                    'detail must never slip, write it as a fact and lock '
-                    'it.'),
+                    '**Perbarui otomatis tiap N giliran** berlaku untuk semua chat. Isi 0 untuk memperbarui secara manual saja.'),
               ]),
             ],
           ),

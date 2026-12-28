@@ -1346,8 +1346,10 @@ final RegExp _kStoryTimeHeader = RegExp(
 
 /// PURE. Header `**Hari | jam**` terakhir pada pesan karakter di [chat], atau
 /// null bila belum ada.
-String? lastStoryTime(Chat chat) {
-  for (var i = chat.messages.length - 1; i >= 0; i--) {
+String? lastStoryTime(Chat chat, {int? maxMessages}) {
+  final n = chat.messages.length;
+  final stop = maxMessages == null || n <= maxMessages ? 0 : n - maxMessages;
+  for (var i = n - 1; i >= stop; i--) {
     final m = chat.messages[i];
     if (m.deleted || m.kind != MessageKind.char) continue;
     final all = _kStoryTimeHeader.allMatches(m.text).toList();

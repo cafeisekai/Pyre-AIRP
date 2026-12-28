@@ -13,6 +13,7 @@
 // it at send time.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -240,7 +241,7 @@ void main() {
       // scroll it into view before asserting/interacting.
       final scrollable = find.byType(Scrollable).first;
       await tester.dragUntilVisible(
-        find.byIcon(Icons.close),
+        find.byIcon(LucideIcons.x),
         scrollable,
         const Offset(0, -300),
       );
@@ -250,7 +251,7 @@ void main() {
       expect(find.textContaining('BookA'), findsOneWidget);
 
       // Tap the chip's delete (×) icon to remove book-a from the edited list.
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byIcon(LucideIcons.x));
       await tester.pumpAndSettle();
       expect(find.textContaining('BookA'), findsNothing);
 

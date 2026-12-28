@@ -10,6 +10,7 @@
 // custom preset degrades to the normal cascade error paths.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -31,7 +32,7 @@ class CreatorPresetsScreen extends StatelessWidget {
         title: const Text('Prompt Arsitek'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: const Icon(LucideIcons.plus),
             tooltip: 'Baru dari nol',
             onPressed: () => _editCreatorPreset(context, null),
           ),
@@ -52,7 +53,7 @@ class CreatorPresetsScreen extends StatelessWidget {
                     ? EmberColors.primary.withValues(alpha: 0.22)
                     : EmberColors.bgElevated,
                 child: Icon(
-                  p.locked ? Icons.lock_outline : Icons.layers_outlined,
+                  p.locked ? LucideIcons.lock : LucideIcons.layers,
                   size: 18,
                   color: p.locked
                       ? EmberColors.primary
@@ -72,7 +73,7 @@ class CreatorPresetsScreen extends StatelessWidget {
                   ],
                   if (p.locked) ...[
                     const SizedBox(width: 6),
-                    const _Pill(label: 'DEFAULT'),
+                    const _Pill(label: 'BAWAAN'),
                   ],
                 ],
               ),
@@ -85,7 +86,7 @@ class CreatorPresetsScreen extends StatelessWidget {
                 style: TextStyle(color: EmberColors.textMid),
               ),
               trailing: IconButton(
-                icon: Icon(Icons.more_vert,
+                icon: Icon(LucideIcons.ellipsisVertical,
                     color: EmberColors.textMid),
                 tooltip: 'Aksi preset',
                 onPressed: () => _openCreatorPresetKebab(context, p),
@@ -101,7 +102,7 @@ class CreatorPresetsScreen extends StatelessWidget {
 
 String _previewLine(CreatorPreset p) {
   final src = p.characterPrompt.trim();
-  if (src.isEmpty) return '(no character prompt)';
+  if (src.isEmpty) return '(tanpa prompt karakter)';
   return src.replaceAll(RegExp(r'\s+'), ' ');
 }
 
@@ -139,7 +140,7 @@ Future<void> _openCreatorPresetKebab(
     context,
     itemsBuilder: (sheet) => [
           ListTile(
-            leading: Icon(Icons.check_circle_outline,
+            leading: Icon(LucideIcons.circleCheck,
                 color: EmberColors.primary),
             title: const Text('Pilih (aktifkan sekarang)'),
             onTap: () {
@@ -154,7 +155,7 @@ Future<void> _openCreatorPresetKebab(
           // is clonable so users can fork it. Edit + Delete stay unlocked-only
           // so the original always survives as a known-good reference.
           ListTile(
-            leading: const Icon(Icons.visibility_outlined),
+            leading: const Icon(LucideIcons.eye),
             title: const Text('Lihat detail'),
             onTap: () {
               Navigator.pop(sheet);
@@ -162,7 +163,7 @@ Future<void> _openCreatorPresetKebab(
             },
           ),
           ListTile(
-            leading: const Icon(Icons.copy),
+            leading: const Icon(LucideIcons.copy),
             title: const Text('Salin (bisa diubah)'),
             onTap: () {
               Navigator.pop(sheet);
@@ -182,7 +183,7 @@ Future<void> _openCreatorPresetKebab(
           ),
           if (!p.locked)
             ListTile(
-              leading: const Icon(Icons.edit_outlined),
+              leading: const Icon(LucideIcons.pencil),
               title: const Text('Ubah'),
               onTap: () {
                 Navigator.pop(sheet);
@@ -191,7 +192,7 @@ Future<void> _openCreatorPresetKebab(
             ),
           if (!p.locked)
             ListTile(
-              leading: Icon(Icons.delete_outline,
+              leading: Icon(LucideIcons.trash2,
                   color: EmberColors.danger),
               title: Text('Hapus',
                   style: TextStyle(color: EmberColors.danger)),
@@ -286,7 +287,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.lock_outline,
+                    Icon(LucideIcons.lock,
                         size: 14, color: EmberColors.primary),
                     SizedBox(width: 4),
                     Text(
@@ -325,7 +326,7 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    'DEFAULT',
+                    'BAWAAN',
                     style: TextStyle(
                       color: EmberColors.primary,
                       fontSize: 10,
@@ -348,9 +349,9 @@ class _CreatorPresetDetailsScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 18),
-          _section('Character prompt', live.characterPrompt),
+          _section('Prompt karakter', live.characterPrompt),
           _section('Scenario prompt', live.scenarioPrompt),
-          _section('Edit prompt', live.editPrompt),
+          _section('Prompt ubah', live.editPrompt),
         ],
       ),
     );
@@ -405,16 +406,16 @@ Future<void> _editCreatorPreset(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              sectionHeader('Name'),
+              sectionHeader('Nama'),
               TextField(
                 controller: nameCtl,
                 decoration: const InputDecoration(labelText: 'Nama'),
               ),
-              sectionHeader('Character prompt'),
+              sectionHeader('Prompt karakter'),
               promptField(charCtl),
               sectionHeader('Scenario prompt'),
               promptField(scenCtl),
-              sectionHeader('Edit prompt'),
+              sectionHeader('Prompt ubah'),
               promptField(editCtl),
             ],
           ),

@@ -48,10 +48,10 @@ Color dialogueSpanColor(WidgetTester tester) {
 void main() {
   setUp(() {
     ChatText.debugClearParseCache();
-    EmberColors.active = paletteById('ember');
+    EmberColors.active = paletteById('gelap');
   });
   tearDown(() {
-    EmberColors.active = paletteById('ember');
+    EmberColors.active = paletteById('gelap');
   });
 
   group('ChatText parse memo', () {
@@ -103,26 +103,26 @@ void main() {
       const body = 'The "Sunken Gate" *yawned* open.';
 
       // Parse once under palette A (ember).
-      EmberColors.active = paletteById('ember');
+      EmberColors.active = paletteById('gelap');
       await pumpBody(tester, body, style: fixedStyle);
       final colorA = dialogueSpanColor(tester);
-      expect(colorA, paletteById('ember').textHigh);
+      expect(colorA, paletteById('gelap').textHigh);
 
       // Switch to palette B (moonlit) — same text, same baseStyle — and
       // rebuild. A theme-unaware cache key would still return palette A's
       // memoized spans here.
-      EmberColors.active = paletteById('moonlit');
+      EmberColors.active = paletteById('terang');
       await pumpBody(tester, body, style: fixedStyle);
       final colorB = dialogueSpanColor(tester);
 
-      expect(colorB, paletteById('moonlit').textHigh);
+      expect(colorB, paletteById('terang').textHigh);
       expect(colorB, isNot(colorA));
     });
 
     testWidgets('re-parsing under the same palette still hits the cache',
         (tester) async {
       const body = 'The "Sunken Gate" *yawned* open.';
-      EmberColors.active = paletteById('ember');
+      EmberColors.active = paletteById('gelap');
 
       await pumpBody(tester, body, style: fixedStyle);
       expect(ChatText.debugParseCacheSize, 1);

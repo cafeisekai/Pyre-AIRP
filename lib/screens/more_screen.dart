@@ -2,6 +2,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -28,9 +29,9 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
-    final activeProviderName = store.activeProvider?.name ?? 'Not set';
+    final activeProviderName = store.activeProvider?.name ?? 'Belum diatur';
     final botbooruHandle =
-        store.botbooruUsername.isEmpty ? 'Not set' : store.botbooruUsername;
+        store.botbooruUsername.isEmpty ? 'Belum diatur' : store.botbooruUsername;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Lainnya')),
@@ -39,6 +40,7 @@ class MoreScreen extends StatelessWidget {
         children: [
           _MoreCard(rows: [
             _MoreRow(
+              icon: LucideIcons.plug,
               label: 'Koneksi API',
               trailing: activeProviderName,
               onTap: () => Navigator.of(context).push(
@@ -52,6 +54,7 @@ class MoreScreen extends StatelessWidget {
             // Wave CY.18.31: relabelled to "Profile" — the BotBooru
             // framing was niche, the screen itself explains usage.
             _MoreRow(
+              icon: LucideIcons.circleUserRound,
               label: 'Profil',
               trailing: botbooruHandle,
               onTap: () => Navigator.of(context).push(
@@ -72,6 +75,7 @@ class MoreScreen extends StatelessWidget {
           // now also sync together as one unit.
           _MoreCard(rows: [
             _MoreRow(
+              icon: LucideIcons.palette,
               label: 'Tampilan',
               trailing: _themeName(store.uiPrefs.activeThemeId),
               onTap: () => Navigator.of(context).push(
@@ -97,6 +101,7 @@ class MoreScreen extends StatelessWidget {
             // old read-only base-prompt viewers). One creator-config
             // entry now, not two.
             _MoreRow(
+              icon: LucideIcons.wandSparkles,
               label: 'Pengaturan Creator',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -104,6 +109,7 @@ class MoreScreen extends StatelessWidget {
               ),
             ),
             _MoreRow(
+              icon: LucideIcons.messageCircle,
               label: 'Pengaturan Chat',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -114,12 +120,14 @@ class MoreScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _MoreCard(rows: [
             _MoreRow(
+              icon: LucideIcons.hardDrive,
               label: 'Penyimpanan',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const StorageScreen()),
               ),
             ),
             _MoreRow(
+              icon: LucideIcons.archiveRestore,
               label: 'Cadangan & Pulihkan',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -134,7 +142,8 @@ class MoreScreen extends StatelessWidget {
             // for "what does this app do with my data" would expect to
             // find in one place.
             _MoreRow(
-              label: 'Tentang Pyre',
+              icon: LucideIcons.info,
+              label: 'Tentang aplikasi',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const AboutPyreScreen()),
               ),
@@ -151,7 +160,8 @@ class MoreScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _MoreCard(rows: [
               _MoreRow(
-                label: 'Hubungkan ke LAN',
+                icon: LucideIcons.wifi,
+              label: 'Hubungkan ke LAN',
                 trailing:
                     LanClient.instance.isPaired ? 'Terpasang' : 'Belum terpasang',
                 onTap: () => Navigator.of(context).push(
@@ -178,7 +188,8 @@ class MoreScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _MoreCard(rows: [
               _MoreRow(
-                label: 'Pintasan Desktop',
+                icon: LucideIcons.keyboard,
+              label: 'Pintasan Desktop',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                       builder: (_) => const DesktopShortcutsScreen()),
@@ -188,9 +199,10 @@ class MoreScreen extends StatelessWidget {
               // since the server can't run inside a browser tab or on
               // mobile (which is a client, not a server, in this app).
               _MoreRow(
-                label: 'Jaringan (sinkron LAN)',
+                icon: LucideIcons.network,
+              label: 'Jaringan (sinkron LAN)',
                 trailing:
-                    store.uiPrefs.lanServerEnabled ? 'On' : 'Mati',
+                    store.uiPrefs.lanServerEnabled ? 'Aktif' : 'Mati',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                       builder: (_) => const NetworkSettingsScreen()),
@@ -288,7 +300,7 @@ class _VersionFooterState extends State<_VersionFooter> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.system_update_alt,
+                        Icon(LucideIcons.download,
                             size: 20, color: EmberColors.primary),
                         const SizedBox(width: 10),
                         Flexible(
@@ -329,13 +341,13 @@ class _VersionFooterState extends State<_VersionFooter> {
                           ),
                         ),
                         const SizedBox(width: 10),
-                        Icon(Icons.download_rounded,
+                        Icon(LucideIcons.download,
                             size: 20, color: EmberColors.primary),
                         // Dismiss ✕ — remembers this version so the pill stays
                         // hidden until a newer release ships (tapping it does
                         // NOT open the release page).
                         IconButton(
-                          icon: const Icon(Icons.close, size: 18),
+                          icon: const Icon(LucideIcons.x, size: 18),
                           color: EmberColors.textDim,
                           visualDensity: VisualDensity.compact,
                           tooltip: 'Tutup',
@@ -382,10 +394,12 @@ class _MoreCard extends StatelessWidget {
 }
 
 class _MoreRow extends StatelessWidget {
+  final IconData icon;
   final String label;
   final String? trailing;
   final VoidCallback? onTap;
   const _MoreRow({
+    required this.icon,
     required this.label,
     this.trailing,
     this.onTap,
@@ -399,6 +413,8 @@ class _MoreRow extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
         child: Row(
           children: [
+            Icon(icon, size: 20, color: EmberColors.primary),
+            const SizedBox(width: 14),
             Expanded(
               child: Text(
                 label,
@@ -414,7 +430,7 @@ class _MoreRow extends StatelessWidget {
               ),
               const SizedBox(width: 6),
             ],
-            Icon(Icons.chevron_right,
+            Icon(LucideIcons.chevronRight,
                 color: EmberColors.textDim, size: 22),
           ],
         ),
@@ -430,4 +446,4 @@ class _MoreRow extends StatelessWidget {
 
 /// Returns the display name of the palette with the given [id], for use as
 /// the trailing label on the "Theme" More row.
-String _themeName(String id) => paletteById(id).name;
+String _themeName(String id) => kThemeModes[paletteById(id).id]!;

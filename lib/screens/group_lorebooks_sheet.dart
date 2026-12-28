@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -82,7 +83,7 @@ class GroupAndLorebooksSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: OutlinedButton.icon(
-                  icon: const Icon(Icons.person_add_outlined, size: 16),
+                  icon: const Icon(LucideIcons.userPlus, size: 16),
                   label: const Text('Tambah karakter ke chat'),
                   onPressed: () => _showAddMember(context, chatId),
                 ),
@@ -200,7 +201,7 @@ List<Widget> _buildLorebookSections(
     // Live-first for the display name too (matches the enumeration above).
     final char =
         store.characterById(entry.key) ?? chat.characterSnapshots[entry.key];
-    final charName = char?.name ?? '(unknown character)';
+    final charName = char?.name ?? '(karakter tidak dikenal)';
     for (final b in entry.value) {
       inheritedBooks[b.id] = b;
       (inheritedSources[b.id] ??= []).add(charName);
@@ -241,7 +242,7 @@ List<Widget> _buildLorebookSections(
       ),
     ));
   } else {
-    widgets.add(_subgroupLabel('Per-chat only'));
+    widgets.add(_subgroupLabel('Hanya di chat ini'));
     // Show currently-attached per-chat books inline (small list,
     // useful at-a-glance). Then a button to add/remove from the
     // full library.
@@ -261,7 +262,7 @@ List<Widget> _buildLorebookSections(
         widgets.add(ListTile(
           contentPadding: EdgeInsets.zero,
           dense: true,
-          leading: Icon(Icons.menu_book_outlined,
+          leading: Icon(LucideIcons.bookOpen,
               size: 18, color: EmberColors.primary),
           title: Text(l.name),
           subtitle: Text(
@@ -269,7 +270,7 @@ List<Widget> _buildLorebookSections(
             style: TextStyle(color: EmberColors.textMid, fontSize: 12),
           ),
           trailing: IconButton(
-            icon: Icon(Icons.close,
+            icon: Icon(LucideIcons.x,
                 size: 16, color: EmberColors.textMid),
             tooltip: 'Lepas dari chat ini',
             onPressed: () {
@@ -291,7 +292,7 @@ List<Widget> _buildLorebookSections(
     widgets.add(Padding(
       padding: const EdgeInsets.only(top: 4),
       child: OutlinedButton.icon(
-        icon: const Icon(Icons.add, size: 16),
+        icon: const Icon(LucideIcons.plus, size: 16),
         label: const Text('Kelola lorebook per-chat'),
         onPressed: () {
           Navigator.of(context).push(
@@ -393,7 +394,7 @@ List<Widget> _buildMembers(BuildContext context, AppStore store, Chat chat) {
           : null,
       trailing: chat.characterIds.length > 1
           ? IconButton(
-              icon: Icon(Icons.remove_circle_outline,
+              icon: Icon(LucideIcons.circleMinus,
                   color: EmberColors.danger),
               tooltip: 'Keluarkan dari chat',
               onPressed: () => store.removeCharacterFromChat(chat.id, id),

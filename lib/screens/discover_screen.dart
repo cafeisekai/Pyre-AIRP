@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -622,7 +623,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     // avatars.
     final avatarBytes = await resolveAvatarBytes(c.avatar);
     if (avatarBytes == null) {
-      throw 'no avatar — set one in the editor first';
+      throw 'belum ada avatar; pasang dulu di editor';
     }
     final pngBytes = encodeCharaCardPng(c, avatarBytes);
     final safeName = c.name
@@ -1007,7 +1008,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         final target = resolved?.pngUrl ?? Uri.parse(url);
         if (target.scheme != 'https' ||
             !_trustedDownloadHosts.contains(target.host.toLowerCase())) {
-          throw 'Refused to fetch from untrusted host: ${target.host}';
+          throw 'Alamat tidak tepercaya: ${target.host}';
         }
         setState(() => _status = 'Downloading…');
         // Disable auto-redirect: a 3xx would let a trusted host bounce
@@ -1215,7 +1216,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       final imported = character.gallery.length;
       final requested = imported + gallerySkippedForCap;
       importedMsg.write(
-        ' — imported $imported of $requested gallery images (cap reached)',
+        ' (diimpor $imported dari $requested gambar galeri, batas tercapai)',
       );
     }
     messenger.showSnackBar(
@@ -1343,7 +1344,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 actions: [
                   if (inMobileWebview) ...[
                     IconButton(
-                      icon: const Icon(Icons.arrow_back_ios_new),
+                      icon: const Icon(LucideIcons.chevronLeft),
                       tooltip: 'Kembali',
                       onPressed: () async {
                         if (await _controller!.canGoBack()) {
@@ -1352,12 +1353,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       },
                     ),
                     IconButton(
-                      icon: const Icon(Icons.refresh),
+                      icon: const Icon(LucideIcons.refreshCw),
                       tooltip: 'Muat ulang',
                       onPressed: () => _controller!.reload(),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.more_vert),
+                      icon: const Icon(LucideIcons.ellipsisVertical),
                       tooltip: 'Lainnya',
                       onPressed: _showWebviewMenu,
                     ),
@@ -1460,7 +1461,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       //    to read the bytes cross-origin (bbxCorsOriginFor in pyre_server).
       final proxyTarget = _bbxCrossOriginTarget(downloadBotbooruUrl, bbxOrigin);
       if (proxyTarget == null) {
-        throw 'Could not map the download URL to the bbx endpoint.';
+        throw 'Alamat unduhan tidak dikenali.';
       }
 
       setState(() => _status = 'Downloading…');
@@ -1651,7 +1652,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
-                Icons.explore_outlined,
+                LucideIcons.compass,
                 color: EmberColors.primary,
                 size: 30,
               ),
@@ -1681,19 +1682,19 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
             ),
             const SizedBox(height: 10),
-            _step('1', 'Open botbooru below and find a character you want.'),
-            _step('2', 'Open the character page.'),
+            _step('1', 'Buka botbooru di bawah dan cari karakter yang kamu mau.'),
+            _step('2', 'Buka halaman karakternya.'),
             _step(
                 '3',
-                'Tap "Download PNG". Pyre will catch the click, show you the card description, and ask you to confirm before saving.'),
+                'Ketuk "Download PNG". Pyre menampilkan isi kartu dan meminta persetujuanmu sebelum menyimpan.'),
             _step(
                 '4',
-                'Use the app bar to refresh, navigate back, sign out, or return here.'),
+                'Pakai bilah atas untuk memuat ulang, kembali, keluar akun, atau ke halaman ini.'),
             const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                icon: const Icon(Icons.open_in_new, size: 18),
+                icon: const Icon(LucideIcons.externalLink, size: 18),
                 label: const Padding(
                   padding: EdgeInsets.symmetric(vertical: 10),
                   child: Text('Buka botbooru.com'),
@@ -1720,7 +1721,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.info_outline,
+                  Icon(LucideIcons.info,
                       size: 16, color: EmberColors.textMid),
                   SizedBox(width: 10),
                   Expanded(
@@ -1790,7 +1791,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.arrow_back),
+              leading: const Icon(LucideIcons.arrowLeft),
               title: const Text('Kembali ke petunjuk'),
               onTap: () {
                 Navigator.pop(sheet);
@@ -1798,7 +1799,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.home_outlined),
+              leading: const Icon(LucideIcons.house),
               title: const Text('Beranda Botbooru'),
               onTap: () {
                 Navigator.pop(sheet);
@@ -1806,7 +1807,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               },
             ),
             ListTile(
-              leading: Icon(Icons.cookie_outlined,
+              leading: Icon(LucideIcons.cookie,
                   color: EmberColors.danger),
               title: Text('Keluar / hapus cookie',
                   style: TextStyle(color: EmberColors.danger)),
@@ -1848,7 +1849,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.public, color: EmberColors.primary),
+                    Icon(LucideIcons.globe, color: EmberColors.primary),
                     SizedBox(width: 8),
                     Text(
                       'Botbooru',
@@ -1869,12 +1870,12 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   runSpacing: 8,
                   children: [
                     ElevatedButton.icon(
-                      icon: const Icon(Icons.open_in_new, size: 16),
+                      icon: const Icon(LucideIcons.externalLink, size: 16),
                       label: const Text('Buka Botbooru'),
                       onPressed: () => _openBotbooru(context),
                     ),
                     OutlinedButton.icon(
-                      icon: const Icon(Icons.link, size: 16),
+                      icon: const Icon(LucideIcons.link, size: 16),
                       label: const Text('Impor lewat URL'),
                       onPressed: () => _showUrlDialog(context),
                     ),
@@ -2096,7 +2097,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                   decoration: InputDecoration(
                     isDense: true,
                     prefixIcon:
-                        Icon(Icons.search, size: 18, color: EmberColors.textDim),
+                        Icon(LucideIcons.search, size: 18, color: EmberColors.textDim),
                     hintText: 'Cari berdasarkan nama atau tagline…',
                   ),
                   onChanged: (v) => setState(() => _query = v),
@@ -2184,7 +2185,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                       SizedBox(
                         width: double.infinity,
                         child: ElevatedButton.icon(
-                          icon: const Icon(Icons.upload, size: 16),
+                          icon: const Icon(LucideIcons.upload, size: 16),
                           label: Text('Pakai ${_selected.length} terpilih'),
                           onPressed: () {
                             final picks = widget.characters
@@ -2204,7 +2205,7 @@ class _CharacterPickerSheetState extends State<_CharacterPickerSheet> {
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
-                        icon: const Icon(Icons.folder_open_outlined, size: 16),
+                        icon: const Icon(LucideIcons.folderOpen, size: 16),
                         label: const Text('Jelajahi file lain…'),
                         onPressed: () => Navigator.of(context).pop(
                           const _CharacterPickerPick(
@@ -2295,7 +2296,7 @@ class _CharacterPickerRow extends StatelessWidget {
                   activeColor: EmberColors.primary,
                 )
               else if (!disabled)
-                Icon(Icons.chevron_right,
+                Icon(LucideIcons.chevronRight,
                     color: EmberColors.textDim, size: 20),
             ],
           ),

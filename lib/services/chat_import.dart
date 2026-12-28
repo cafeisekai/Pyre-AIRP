@@ -489,7 +489,7 @@ String _titleFor(Chat chat, String? characterName) {
   final t = chat.title?.trim();
   if (t != null && t.isNotEmpty) return t;
   if (characterName != null && characterName.isNotEmpty) return characterName;
-  return 'Imported chat';
+  return 'Chat impor';
 }
 
 /// Best-effort date → epoch millis. Accepts ISO-8601 (what Pyre exports), a

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -481,13 +482,13 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
               icon: Badge.count(
                 count: draftCount,
                 isLabelVisible: draftCount > 1,
-                child: const Icon(Icons.drafts_outlined),
+                child: const Icon(LucideIcons.mailOpen),
               ),
               tooltip: 'Draf',
               onPressed: _showDraftsSheet,
             ),
           IconButton(
-            icon: const Icon(Icons.save),
+            icon: const Icon(LucideIcons.save),
             tooltip: 'Simpan',
             onPressed: _save,
           ),
@@ -521,7 +522,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                   runSpacing: 4,
                   children: [
                     ElevatedButton.icon(
-                      icon: const Icon(Icons.image_outlined, size: 14),
+                      icon: const Icon(LucideIcons.image, size: 14),
                       label: const Text('Ganti avatar'),
                       onPressed: _pickAndCropAvatar,
                     ),
@@ -581,7 +582,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           // and finally the Advanced collapsible. This way a user who
           // builds with the AI and then opens the manual editor sees
           // the same field flow they just lived through.
-          _sectionHeader('Identity'),
+          _sectionHeader('Identitas'),
           _LabeledField(label: 'Nama', controller: name),
           // Usia dibaca dari kartu pustaka, jadi tak bisa diubah per chat.
           if (!isOverride)
@@ -599,7 +600,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
             ),
 
           // ---- Description & World ----
-          _sectionHeader('Description & World'),
+          _sectionHeader('Deskripsi & dunia'),
           _LabeledField(
               label: 'Deskripsi', controller: description, maxLines: 6),
           _LabeledField(label: 'Skenario', controller: scenario, maxLines: 4),
@@ -608,7 +609,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           // Wave BI: alternate greetings MOVED to Advanced to match
           // the Creator Sheet's grouping. Most cards have 0-1 greetings
           // and the field clutters the main flow.
-          _sectionHeader('Greeting'),
+          _sectionHeader('Pembuka'),
           _LabeledField(
             label: 'Pesan pertama',
             controller: firstMes,
@@ -621,7 +622,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           // Wave BI: tags, tagline, creator_notes grouped together.
           // These three are what surface in card lists / discovery,
           // not in-character content. Order matches Creator Sheet.
-          _sectionHeader('Card metadata'),
+          _sectionHeader('Data kartu'),
           _LabeledField(label: 'Tag (dipisah koma)', controller: tagsCsv),
           _LabeledField(label: 'Tagline', controller: tagline),
           _LabeledField(
@@ -640,13 +641,8 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
             selectedIds: _lorebookIds,
             onChanged: (next) => setState(() => _lorebookIds = next),
             sublabel: isOverride
-                ? 'Adding a book here attaches it to THIS chat only. '
-                    'Removing one only turns it off for this chat — the '
-                    'character\'s own bindings (and other chats) are '
-                    'unaffected.'
-                : 'These books inject in every chat with this character — '
-                    'on top of any books attached per-chat. Use this for '
-                    'world / setting context that travels with the character.',
+                ? 'Lorebook yang ditambahkan di sini hanya berlaku di chat INI. Melepasnya juga hanya untuk chat ini; milik karakter dan chat lain tidak berubah.'
+                : 'Lorebook ini aktif di setiap chat dengan karakter ini, di samping yang dipasang per chat.',
           ),
           const SizedBox(height: 4),
 
@@ -805,8 +801,8 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
                     return ListTile(
                       leading: Icon(
                         isCurrent
-                            ? Icons.edit
-                            : Icons.drafts_outlined,
+                            ? LucideIcons.pencil
+                            : LucideIcons.mailOpen,
                         color: isCurrent
                             ? EmberColors.primary
                             : EmberColors.textMid,
@@ -1011,7 +1007,7 @@ class _GreetingsEditor extends StatelessWidget {
                           ),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.delete_outline, size: 18),
+                          icon: const Icon(LucideIcons.trash2, size: 18),
                           color: EmberColors.textMid,
                           tooltip: 'Hapus salam ini',
                           onPressed: controllers.length > 1
@@ -1048,7 +1044,7 @@ class _GreetingsEditor extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
-              icon: const Icon(Icons.add, size: 18),
+              icon: const Icon(LucideIcons.plus, size: 18),
               label: const Text('Tambah salam'),
               onPressed: () {
                 controllers.add(TextEditingController());

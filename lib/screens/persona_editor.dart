@@ -116,7 +116,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
     final store = context.read<AppStore>();
     final name = _name.text.trim();
     if (name.isEmpty) {
-      setState(() => _nameError = 'Name is required');
+      setState(() => _nameError = 'Nama wajib diisi');
       return;
     }
     Persona persona;
@@ -273,9 +273,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               selectedIds: _lorebookIds,
               onChanged: (next) => setState(() => _lorebookIds = next),
               sublabel:
-                  'These books inject in every chat where this persona is '
-                  'active — on top of the chat\'s own attachments and the '
-                  'character\'s books.',
+                  'Lorebook ini aktif di setiap chat yang memakai persona ini, di samping lorebook chat dan karakternya.',
             ),
             const SizedBox(height: 4),
             // Wave CY.18.128: native gallery for personas (parity with
@@ -304,7 +302,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               onChanged: (v) => setState(() => _isAdult = v),
             ),
             CheckboxListTile(
-              title: const Text('Jadikan persona default'),
+              title: const Text('Jadikan persona bawaan'),
               value: _isDefault,
               activeColor: EmberColors.primary,
               contentPadding: EdgeInsets.zero,

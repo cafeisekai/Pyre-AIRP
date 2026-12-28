@@ -14,6 +14,7 @@
 // inside the "Chat background" card for it.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -74,15 +75,15 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
   String _bgLabel(ChatBackgroundSource s) {
     switch (s) {
       case ChatBackgroundSource.characterAvatar:
-        return 'Character avatar';
+        return 'Avatar karakter';
       case ChatBackgroundSource.personaAvatar:
-        return 'Persona avatar';
+        return 'Avatar persona';
       case ChatBackgroundSource.custom:
-        return 'Custom image';
+        return 'Gambar sendiri';
       case ChatBackgroundSource.none:
-        return 'None — plain dark theme';
+        return 'Tanpa gambar';
       case ChatBackgroundSource.dynamic:
-        return 'Scene-aware (dynamic)';
+        return 'Mengikuti lokasi adegan';
     }
   }
 
@@ -90,15 +91,15 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
   String _bgSubtitle(ChatBackgroundSource s) {
     switch (s) {
       case ChatBackgroundSource.characterAvatar:
-        return 'Default — the primary character\'s portrait sits behind the chat.';
+        return 'Bawaan: potret karakter utama di belakang chat.';
       case ChatBackgroundSource.personaAvatar:
-        return 'Your active persona\'s avatar instead. Falls back to character if no persona is set.';
+        return 'Avatar persona aktifmu. Memakai avatar karakter bila tidak ada persona.';
       case ChatBackgroundSource.custom:
-        return 'Upload your own image (saved with the app data).';
+        return 'Unggah gambarmu sendiri.';
       case ChatBackgroundSource.none:
-        return 'No backdrop — bubbles float over the app background.';
+        return 'Hanya langit waktu cerita atau warna latar aplikasi.';
       case ChatBackgroundSource.dynamic:
-        return 'Background follows the scene automatically as the story moves (uses your model).';
+        return 'Latar mengikuti lokasi cerita (memakai modelmu).';
     }
   }
 
@@ -114,51 +115,19 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
             title: 'Cara kerja pengaturan chat',
             subtitle: 'Bubble, latar belakang, dan mode sadar-adegan.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'These are the **looks** of every chat — how the message '
-                    'bubbles are styled, what sits behind them, and whether a '
-                    'reasoning model\'s thinking is shown. They\'re global '
-                    'defaults; a single chat can override its background from '
-                    'its own menu.'),
+                    'Tampilan semua chat: bubble, latar belakang, dan penalaran model. Tiap chat bisa memakai latarnya sendiri lewat menu chat → **Latar belakang chat**.'),
               ]),
-              HowItWorksSection('Bubbles', [
+              HowItWorksSection('Latar belakang', [
                 HowItWorksBlock.bullet(
-                    '**Bubble opacity** — how visible the message background '
-                    'is over the chat backdrop.'),
+                    '**Waktu dinamis** mewarnai langit di belakang chat sesuai waktu cerita, tanpa token.'),
                 HowItWorksBlock.bullet(
-                    '**Message bubbles** — separate colors for your and the '
-                    'character\'s bubbles, plus corner radius, border, text '
-                    'size, and a frosted-glass **background blur**. Leave it '
-                    'all as-is for the default style.'),
+                    'Di atasnya bisa ada avatar karakter, avatar persona, gambarmu sendiri, atau tanpa gambar.'),
               ]),
-              HowItWorksSection('Background', [
-                HowItWorksBlock.bullet(
-                    'Pick what sits behind the bubbles: the **character '
-                    'avatar** (default), your **persona avatar**, a **custom '
-                    'image** you upload, or **none**. Background opacity and '
-                    'fit tune how it\'s drawn.'),
-                HowItWorksBlock.bullet(
-                    '**Scene-aware (dynamic)** — the background follows the '
-                    'story automatically. As the scene moves, Pyre runs a '
-                    'small model pass to classify the new location and swap '
-                    'the backdrop to match. It uses your configured model, '
-                    'so it adds a little latency on a scene change.'),
-                // Customization audit 2026-07-15: the chat-menu item this
-                // pointed at is labeled "Chat background" — the old
-                // "Customize chat" name no longer exists there (written-paths
-                // debt, the design-study class).
+              HowItWorksSection('Penalaran', [
                 HowItWorksBlock.paragraph(
-                    'To trigger a scene-aware update by hand — or to correct '
-                    'the location — open a chat\'s ⋮ menu → **Chat '
-                    'background** and use **Detect location from chat**.'),
-              ]),
-              HowItWorksSection('Reasoning', [
-                HowItWorksBlock.bullet(
-                    '**Hide model reasoning** — hides a reasoning model\'s '
-                    '<think>…</think> blocks (DeepSeek-R1 and similar) from '
-                    'the chat. It\'s display-only and never changes what the '
-                    'model generates.'),
+                    '**Sembunyikan penalaran model** hanya memengaruhi tampilan, bukan isi balasan.'),
               ]),
             ],
           ),
@@ -233,7 +202,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
-                    'Atur tampilan bubble-mu. Biarkan apa adanya untuk gaya default.',
+                    'Atur tampilan bubble-mu. Biarkan apa adanya untuk gaya bawaan.',
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
@@ -332,7 +301,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                     spacing: 8,
                     children: [
                       for (final opt in const <(String, String?)>[
-                        ('Default', null),
+                        ('Bawaan', null),
                         ('Serif', 'serif'),
                         ('Mono', 'monospace'),
                       ])
@@ -372,6 +341,22 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
           // image, or disable the backdrop entirely. Custom image
           // upload also bumps the source to `custom` so the picker
           // stays consistent.
+          Card(
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            child: SwitchListTile(
+              title: const Text('Waktu dinamis',
+                  style: TextStyle(fontWeight: FontWeight.w600)),
+              subtitle: Text(
+                'Langit di belakang chat mengikuti waktu cerita: pagi, siang, sore, atau malam. Tidak memakai token.',
+                style: TextStyle(color: EmberColors.textMid, fontSize: 12),
+              ),
+              value: _draft.dynamicTime,
+              onChanged: (v) {
+                setState(() => _draft.dynamicTime = v);
+                _commit();
+              },
+            ),
+          ),
           Card(
             margin: const EdgeInsets.symmetric(vertical: 6),
             child: Padding(
@@ -472,7 +457,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                     Row(
                       children: [
                         ElevatedButton.icon(
-                          icon: const Icon(Icons.upload, size: 16),
+                          icon: const Icon(LucideIcons.upload, size: 16),
                           label: Text(_draft.customBackgroundDataUrl ==
                                   null
                               ? 'Pilih gambar'
@@ -482,7 +467,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                         const SizedBox(width: 8),
                         if (_draft.customBackgroundDataUrl != null)
                           TextButton.icon(
-                            icon: Icon(Icons.delete_outline,
+                            icon: Icon(LucideIcons.trash2,
                                 size: 16, color: EmberColors.danger),
                             label: Text('Hapus',
                                 style: TextStyle(
@@ -540,7 +525,7 @@ class _ChatAppearanceScreenState extends State<ChatAppearanceScreen> {
                         style: TextStyle(fontSize: 13)),
                     const SizedBox(height: 2),
                     Text(
-                      'Contain menampilkan seluruh gambar — paling berguna di jendela lebar dengan gambar potret.',
+                      '"Tampilkan utuh" memperlihatkan seluruh gambar, berguna di layar lebar.',
                       style: TextStyle(
                           color: EmberColors.textMid, fontSize: 11),
                     ),
@@ -595,13 +580,13 @@ class _BgFitPicker extends StatelessWidget {
   static String _label(ChatBackgroundFit f) {
     switch (f) {
       case ChatBackgroundFit.cover:
-        return 'Cover';
+        return 'Penuhi layar';
       case ChatBackgroundFit.contain:
-        return 'Contain';
+        return 'Tampilkan utuh';
       case ChatBackgroundFit.fitWidth:
-        return 'Fit width';
+        return 'Selebar layar';
       case ChatBackgroundFit.fill:
-        return 'Stretch';
+        return 'Regangkan';
     }
   }
 

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../services/attachment_store.dart';
 
@@ -115,7 +116,7 @@ class Lightbox extends StatelessWidget {
   static Widget imageWidget(ImageProvider img) => Image(
         image: img,
         errorBuilder: (_, _, _) => const Center(
-          child: Icon(Icons.broken_image_outlined,
+          child: Icon(LucideIcons.imageOff,
               color: Colors.white54, size: 72),
         ),
       );
@@ -158,7 +159,7 @@ class Lightbox extends StatelessWidget {
               top: 8,
               right: 8,
               child: IconButton(
-                icon: const Icon(Icons.close, color: Colors.white),
+                icon: const Icon(LucideIcons.x, color: Colors.white),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ),

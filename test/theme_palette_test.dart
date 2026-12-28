@@ -1,213 +1,98 @@
-// Wave CY.18.1.3 (Theme Foundation): tests for the runtime theme palette
-// system — EmberPalette model, curated palettes, applyTheme accent-override,
-// and the UiPrefs fromJson/toJson round-trip for activeThemeId + accentArgb.
-//
-// All of these are PURE (no Flutter widgets, no disk, no providers) and can
-// run in a bare Dart test runner.
-
-import 'package:flutter/material.dart' show Color, Colors;
+// Tema: mode terang/gelap/OLED/sistem, warna benih, dan simpan/muat pilihan.
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pyre/theme.dart';
 import 'package:pyre/models/models.dart' show UiPrefs;
+import 'package:pyre/theme.dart';
+
+double _contrast(Color a, Color b) {
+  final x = a.computeLuminance() + 0.05, y = b.computeLuminance() + 0.05;
+  return x > y ? x / y : y / x;
+}
 
 void main() {
-  // ─── paletteById ─────────────────────────────────────────────────────────
-
-  group('paletteById', () {
-    test('returns Ember palette for id "ember"', () {
-      final p = paletteById('ember');
-      expect(p.id, 'ember');
-      expect(p.name, isNotEmpty);
-    });
-
-    test('returns Moonlit palette for id "moonlit"', () {
-      final p = paletteById('moonlit');
-      expect(p.id, 'moonlit');
-    });
-
-    test('returns Hearth palette for id "hearth"', () {
-      final p = paletteById('hearth');
-      expect(p.id, 'hearth');
-    });
-
-    test('unknown id falls back to Moonlit', () {
-      final p = paletteById('does-not-exist');
-      expect(p.id, 'moonlit');
-    });
-
-    test('empty string falls back to Moonlit', () {
-      final p = paletteById('');
-      expect(p.id, 'moonlit');
-    });
+  TestWidgetsFlutterBinding.ensureInitialized();
+  tearDown(() {
+    EmberColors.debugPlatformBrightness = null;
+    EmberColors.systemSeed = null;
   });
 
-  // ─── kCuratedPalettes ────────────────────────────────────────────────────
-
-  group('kCuratedPalettes', () {
-    test('contains exactly 3 entries in order: ember, moonlit, hearth', () {
-      expect(kCuratedPalettes.length, 3);
-      expect(kCuratedPalettes[0].id, 'ember');
-      expect(kCuratedPalettes[1].id, 'moonlit');
-      expect(kCuratedPalettes[2].id, 'hearth');
-    });
-
-    test('Ember primary is byte-identical to the old const #FF6A3D', () {
-      final ember = kCuratedPalettes[0];
-      expect(ember.primary.toARGB32(), 0xFFFF6A3D);
-    });
-
-    test('Ember bgDeep is #0B0B0F', () {
-      expect(kCuratedPalettes[0].bgDeep.toARGB32(), 0xFF0B0B0F);
-    });
-
-    test('Moonlit primary is #8FA8FF', () {
-      expect(kCuratedPalettes[1].primary.toARGB32(), 0xFF8FA8FF);
-    });
-
-    test('Hearth primary is #E8A24C', () {
-      expect(kCuratedPalettes[2].primary.toARGB32(), 0xFFE8A24C);
-    });
+  test('id tak dikenal (termasuk tema v1) mengikuti sistem', () {
+    for (final id in ['', 'moonlit', 'ember', 'hearth', 'x']) {
+      expect(paletteById(id).id, 'sistem');
+    }
   });
 
-  // ─── EmberColors.applyTheme ──────────────────────────────────────────────
-
-  group('EmberColors.applyTheme', () {
-    setUp(() {
-      // Always reset to Ember before each test.
-      EmberColors.applyTheme(themeId: 'ember');
-    });
-
-    test('default active palette is Ember', () {
-      expect(EmberColors.primary.toARGB32(), 0xFFFF6A3D);
-      expect(EmberColors.bgDeep.toARGB32(), 0xFF0B0B0F);
-    });
-
-    test('applyTheme("moonlit") switches primary to Moonlit primary', () {
-      EmberColors.applyTheme(themeId: 'moonlit');
-      expect(EmberColors.primary.toARGB32(), 0xFF8FA8FF);
-    });
-
-    test('applyTheme("hearth") switches bgDeep to Hearth bgDeep', () {
-      EmberColors.applyTheme(themeId: 'hearth');
-      expect(EmberColors.bgDeep.toARGB32(), 0xFF100C0A);
-    });
-
-    test('unknown themeId falls back to Moonlit', () {
-      EmberColors.applyTheme(themeId: 'nope');
-      expect(EmberColors.primary.toARGB32(), 0xFF8FA8FF);
-    });
-
-    test('accent override replaces primary when accentArgb != null', () {
-      const kRedArgb = 0xFFFF0000;
-      EmberColors.applyTheme(themeId: 'ember', accentArgb: kRedArgb);
-      expect(EmberColors.primary.toARGB32(), kRedArgb);
-    });
-
-    test('accent override also derives a darker primaryDim', () {
-      const kRedArgb = 0xFFFF0000;
-      EmberColors.applyTheme(themeId: 'ember', accentArgb: kRedArgb);
-      // primaryDim must differ from primary (darkened) and have full alpha.
-      final dim = EmberColors.primaryDim;
-      expect(dim.a, 1.0);
-      // It should be darker — a simple check: the accent is fully saturated
-      // red (r=255, g=0, b=0); the dim version should have r < 255.
-      expect(dim.r, lessThan(1.0)); // r component is 0..1 in flutter Color
-    });
-
-    test('null accent uses theme primaryDim unchanged', () {
-      EmberColors.applyTheme(themeId: 'moonlit');
-      expect(EmberColors.primaryDim.toARGB32(), 0xFF6E86E0);
-    });
-
-    test('non-primary colors are not affected by accent override', () {
-      EmberColors.applyTheme(themeId: 'ember', accentArgb: 0xFFFF0000);
-      // bgDeep stays Ember
-      expect(EmberColors.bgDeep.toARGB32(), 0xFF0B0B0F);
-      expect(EmberColors.danger.toARGB32(), 0xFFE5484D);
-    });
-
-    test('applyTheme is deterministic — calling twice gives same result', () {
-      EmberColors.applyTheme(themeId: 'moonlit', accentArgb: 0xFF00FF00);
-      final p1 = EmberColors.primary.toARGB32();
-      EmberColors.applyTheme(themeId: 'moonlit', accentArgb: 0xFF00FF00);
-      expect(EmberColors.primary.toARGB32(), p1);
-    });
+  test('"sistem" mengikuti mode perangkat, yang lain tetap', () {
+    Brightness b(String id, Brightness p) =>
+        paletteById(id, platform: p).brightness;
+    for (final p in Brightness.values) {
+      expect(b('sistem', p), p);
+      expect(b('terang', p), Brightness.light);
+      expect(b('gelap', p), Brightness.dark);
+      expect(b('oled', p), Brightness.dark);
+    }
   });
 
-  // ─── UiPrefs fromJson / toJson round-trip ────────────────────────────────
-
-  group('UiPrefs theme fields — fromJson/toJson', () {
-    test('defaults: activeThemeId="moonlit", accentArgb=null', () {
-      final prefs = UiPrefs.fromJson(const <String, dynamic>{});
-      expect(prefs.activeThemeId, 'moonlit');
-      expect(prefs.accentArgb, isNull);
-    });
-
-    test('round-trips a non-default themeId', () {
-      final prefs = UiPrefs(activeThemeId: 'moonlit');
-      final json = prefs.toJson();
-      final restored = UiPrefs.fromJson(json);
-      expect(restored.activeThemeId, 'moonlit');
-    });
-
-    test('toJson omits activeThemeId when it is the default "moonlit"', () {
-      final prefs = UiPrefs(activeThemeId: 'moonlit');
-      final json = prefs.toJson();
-      // Keep backups clean: no key for the default.
-      expect(json.containsKey('activeThemeId'), isFalse);
-    });
-
-    test('toJson includes activeThemeId when non-default', () {
-      final prefs = UiPrefs(activeThemeId: 'hearth');
-      expect(prefs.toJson()['activeThemeId'], 'hearth');
-    });
-
-    test('round-trips a non-null accentArgb', () {
-      final prefs = UiPrefs(accentArgb: 0xFFABCDEF);
-      final json = prefs.toJson();
-      final restored = UiPrefs.fromJson(json);
-      expect(restored.accentArgb, 0xFFABCDEF);
-    });
-
-    test('toJson omits accentArgb when null', () {
-      final prefs = UiPrefs();
-      expect(prefs.toJson().containsKey('accentArgb'), isFalse);
-    });
-
-    test('fromJson tolerates bad activeThemeId type (non-string → default)', () {
-      final prefs = UiPrefs.fromJson({'activeThemeId': 42});
-      expect(prefs.activeThemeId, 'moonlit');
-    });
-
-    test('fromJson tolerates bad accentArgb type (non-int → null)', () {
-      final prefs = UiPrefs.fromJson({'accentArgb': 'red'});
-      expect(prefs.accentArgb, isNull);
-    });
+  test('OLED berlatar hitam murni dan panelnya tetap terbedakan', () {
+    final p = paletteById('oled');
+    expect(p.bgDeep, Colors.black);
+    expect(p.scheme.surface, Colors.black);
+    expect(p.bgPanel, isNot(Colors.black));
+    expect(p.bgElevated, isNot(p.bgPanel));
   });
 
-  // ─── foregroundOnAccent ──────────────────────────────────────────────────
-  // 2026-07-03 review (M2): the theme hardcoded WHITE for onPrimary and
-  // button foregrounds, which washes out on the light accent swatches
-  // (Sunflower / Sky / Seafoam). The luminance-aware picker flips those to a
-  // dark foreground while keeping every BUILT-IN palette byte-identical.
-
-  group('foregroundOnAccent', () {
-    test('every built-in palette primary/primaryDim keeps WHITE '
-        '(byte-identity with the pre-fix look)', () {
-      for (final p in kCuratedPalettes) {
-        expect(foregroundOnAccent(p.primary), Colors.white,
-            reason: '${p.id} primary must not change appearance');
-        expect(foregroundOnAccent(p.primaryDim), Colors.white,
-            reason: '${p.id} primaryDim must not change appearance');
+  test('teks terbaca di setiap tema dan benih', () {
+    for (final id in kThemeModes.keys) {
+      for (final seed in [kDefaultSeed, const Color(0xFFB8860B), Colors.red]) {
+        final p = paletteById(id, seed: seed);
+        for (final bg in [p.bgDeep, p.bgPanel, p.bgElevated]) {
+          expect(_contrast(p.textHigh, bg), greaterThan(7), reason: id);
+          expect(_contrast(p.textMid, bg), greaterThan(4.5), reason: id);
+          expect(_contrast(p.success, bg), greaterThan(4.5), reason: id);
+          expect(_contrast(p.textDim, bg), greaterThan(3), reason: id);
+        }
+        expect(_contrast(p.onPrimary, p.primary), greaterThan(4.5));
       }
-    });
+    }
+  });
 
-    test('light accent swatches flip to a dark foreground', () {
-      for (final argb in [0xFFFFC84A, 0xFF6EC6FF, 0xFF80CBC4]) {
-        expect(foregroundOnAccent(Color(argb)), isNot(Colors.white),
-            reason:
-                '0x${argb.toRadixString(16)} is light — white text washes out');
-      }
-    });
+  test('aksen mengalahkan warna wallpaper, wallpaper mengalahkan bawaan', () {
+    Color primary({int? accent}) {
+      EmberColors.applyTheme(themeId: 'gelap', accentArgb: accent);
+      return EmberColors.primary;
+    }
+
+    final bawaan = primary();
+    EmberColors.systemSeed = const Color(0xFF00897B);
+    final wallpaper = primary();
+    expect(wallpaper, isNot(bawaan));
+    expect(primary(accent: 0xFFC94A4A), isNot(wallpaper));
+    expect(primary(accent: kDefaultSeed.toARGB32()), bawaan);
+  });
+
+  test('perubahan mode sistem langsung berlaku', () {
+    EmberColors.debugPlatformBrightness = Brightness.light;
+    EmberColors.applyTheme(themeId: 'sistem');
+    expect(EmberColors.active.brightness, Brightness.light);
+    EmberColors.debugPlatformBrightness = Brightness.dark;
+    EmberColors.applyTheme(themeId: 'sistem');
+    expect(EmberColors.active.brightness, Brightness.dark);
+  });
+
+  test('UiPrefs: bawaan, simpan-muat, dan nilai rusak', () {
+    final d = UiPrefs.fromJson(const {});
+    expect((d.activeThemeId, d.accentArgb), ('sistem', null));
+    expect(d.toJson().containsKey('activeThemeId'), isFalse);
+    expect(d.toJson().containsKey('accentArgb'), isFalse);
+    final r = UiPrefs.fromJson(
+        UiPrefs(activeThemeId: 'oled', accentArgb: 0xFFABCDEF).toJson());
+    expect((r.activeThemeId, r.accentArgb), ('oled', 0xFFABCDEF));
+    final bad = UiPrefs.fromJson({'activeThemeId': 42, 'accentArgb': 'red'});
+    expect((bad.activeThemeId, bad.accentArgb), ('sistem', null));
+  });
+
+  test('foregroundOnAccent: gelap di warna terang, putih di warna gelap', () {
+    expect(foregroundOnAccent(const Color(0xFFFFC84A)), Colors.black87);
+    expect(foregroundOnAccent(const Color(0xFF6750A4)), Colors.white);
   });
 }

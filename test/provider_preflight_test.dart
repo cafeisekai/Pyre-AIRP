@@ -14,6 +14,7 @@ library;
 //      "go to More → API Connections" path instruction.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -92,7 +93,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField).first, 'Hello there Sera');
     await tester.pump();
-    await tester.tap(find.byIcon(Icons.arrow_upward));
+    await tester.tap(find.byIcon(LucideIcons.arrowUp));
     await tester.pump(); // preflight runs synchronously
     await tester.pump(const Duration(milliseconds: 300)); // snackbar animates in
 

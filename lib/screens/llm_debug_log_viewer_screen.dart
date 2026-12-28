@@ -9,6 +9,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import '../services/llm_debug_log.dart';
@@ -102,18 +103,18 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
         actions: [
           IconButton(
             tooltip: 'Muat ulang',
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(LucideIcons.refreshCw),
             onPressed: _loading ? null : _load,
           ),
           if (_entries.isNotEmpty) ...[
             IconButton(
               tooltip: 'Salin semua',
-              icon: const Icon(Icons.copy_all_outlined),
+              icon: const Icon(LucideIcons.copy),
               onPressed: _copyAll,
             ),
             IconButton(
               tooltip: 'Hapus',
-              icon: const Icon(Icons.delete_sweep_outlined),
+              icon: const Icon(LucideIcons.brushCleaning),
               onPressed: _clear,
             ),
           ],
@@ -125,7 +126,7 @@ class _LlmDebugLogViewerScreenState extends State<LlmDebugLogViewerScreen> {
               ? Padding(
                   padding: const EdgeInsets.all(24),
                   child: EmptyState(
-                    icon: Icons.bug_report_outlined,
+                    icon: LucideIcons.bug,
                     title: 'Belum ada diagnostik',
                     subtitle:
                         'Aktifkan "Catat panggilan LLM mentah" di Penyimpanan → Developer, ulangi masalahnya, lalu kembali ke sini untuk melihat persis apa yang dikirim dan diterima Pyre.',
@@ -194,7 +195,7 @@ class _TraceRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.chevron_right, size: 16, color: EmberColors.textMid),
+          Icon(LucideIcons.chevronRight, size: 16, color: EmberColors.textMid),
           const SizedBox(width: 6),
           Expanded(
             child: Text(
@@ -311,7 +312,7 @@ class _CallTile extends StatelessWidget {
                       c.finishReason!,
                       style: TextStyle(
                         color: c.finishReason == 'length'
-                            ? const Color(0xFFE0A54B)
+                            ? EmberColors.warning
                             : EmberColors.textMid.withValues(alpha: 0.7),
                         fontSize: 10,
                       ),
@@ -375,7 +376,7 @@ class _CallDetailScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: 'Salin semua',
-            icon: const Icon(Icons.copy_all_outlined),
+            icon: const Icon(LucideIcons.copy),
             onPressed: () {
               Clipboard.setData(ClipboardData(text: _fullText));
               ScaffoldMessenger.of(context).showSnackBar(
@@ -409,7 +410,7 @@ class _CallDetailScreen extends StatelessWidget {
                 _MetaChip(
                     label: 'selesai: ${record.finishReason}',
                     color: record.finishReason == 'length'
-                        ? const Color(0xFFE0A54B)
+                        ? EmberColors.warning
                         : EmberColors.textMid),
             ],
           ),
@@ -488,7 +489,7 @@ class _Section extends StatelessWidget {
             IconButton(
               tooltip: 'Salin',
               visualDensity: VisualDensity.compact,
-              icon: Icon(Icons.copy_outlined,
+              icon: Icon(LucideIcons.copy,
                   size: 16, color: EmberColors.textMid),
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: body));

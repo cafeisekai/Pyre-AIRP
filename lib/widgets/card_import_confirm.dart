@@ -33,17 +33,17 @@ Future<CardImportChoice> confirmCardImport(
     preview.writeln('Tagline:\n${c.tagline}\n');
   }
   if (c.description.isNotEmpty) {
-    preview.writeln('Description:\n${c.description}\n');
+    preview.writeln('Deskripsi:\n${c.description}\n');
   }
   if (c.personality.isNotEmpty) {
-    preview.writeln('Personality:\n${c.personality}\n');
+    preview.writeln('Kepribadian:\n${c.personality}\n');
   }
   if (c.scenario.isNotEmpty) {
     preview.writeln('Scenario:\n${c.scenario}\n');
   }
   if (c.systemPrompt.isNotEmpty) {
     preview.writeln(
-        'System prompt (added to every reply):\n${c.systemPrompt}\n');
+        'Prompt sistem (ikut di setiap balasan):\n${c.systemPrompt}\n');
   }
   if (c.postHistoryInstructions.isNotEmpty) {
     preview.writeln(

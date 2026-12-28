@@ -36,6 +36,7 @@ library;
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -234,7 +235,7 @@ void main() {
     expect(fields, findsWidgets, reason: 'no TextField found at all');
     await tester.enterText(fields.first, text);
     await tester.pump();
-    final sendIcon = find.byIcon(Icons.arrow_upward);
+    final sendIcon = find.byIcon(LucideIcons.arrowUp);
     expect(sendIcon, findsOneWidget,
         reason: 'the send button (arrow_upward icon) was not found');
     await tester.tap(sendIcon);

@@ -26,8 +26,8 @@ String? formatApproxTokens(String? text) {
 /// strings (a character's fields, a lorebook's entries, etc).
 String? formatTokenCount(int n) {
   if (n == 0) return null;
-  if (n < 1000) return '~$n tokens';
-  return '~${(n / 1000).toStringAsFixed(n < 10000 ? 1 : 0)}k tokens';
+  if (n < 1000) return '~$n token';
+  return '~${(n / 1000).toStringAsFixed(n < 10000 ? 1 : 0)}k token';
 }
 
 /// Wave CM: total token weight of a character — sum of every field
