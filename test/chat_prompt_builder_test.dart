@@ -163,6 +163,7 @@ void main() {
         PromptSegmentKind.character,
         PromptSegmentKind.persona,
         PromptSegmentKind.lorebookBefore,
+        PromptSegmentKind.systemPrompt, // aturan usia, selalu ada
         PromptSegmentKind.ltmRecap,
         PromptSegmentKind.liveSheet,
         // no groupRoster (single char)

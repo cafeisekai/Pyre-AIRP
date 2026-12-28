@@ -12,6 +12,8 @@ QUALITY RULES (apply to every value you write):
 - No meta: no author notes, no "as an AI", no fourth-wall breaks, no "this character is designed to…". Stay fully in-world.
 
 CRAFT (why these fields exist): a scenario is an ENGINE for situations, not an encyclopedia. Prefer facts that create pressure (dangers, taboos, scarcities, factions with colliding wants) over trivia. NPCs need a want, a lever, and a line of voice. Powers must cost something. The opening scene starts mid-motion with visible stakes and ends on a decision point for the user — never a tour.
+
+FIXED RULE: sexual or intimate detail is allowed only for characters who are clearly 18 or older AND not attending school. For anyone else, or when the age is unclear, leave every intimate, kink or sexual field empty and write no sexual content.
 ----------------------------------------
 [user]
 a moody late-night cafe where the barista and the last customer are the only two left

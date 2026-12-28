@@ -25,6 +25,18 @@ String _norm(String s) {
   return lines.join('\n').replaceAll(RegExp(r'\n+$'), '').trimLeft();
 }
 
+/// Kartu contoh berlabel Inggris; penulisan ulang memakai judul Indonesia.
+String _idLabels(String s) {
+  final names = {
+    for (final f in schemaFor(CreatorMode.character)) f.label: cardLabel(f),
+  };
+  return s.split('\n').map((l) {
+    final i = l.indexOf(':');
+    final id = i < 0 ? null : names[l.substring(0, i)];
+    return id == null ? l : '$id${l.substring(i)}';
+  }).join('\n');
+}
+
 Map<String, dynamic> _readAsset(String relPath) {
   final file = File('assets/examples/$relPath');
   expect(file.existsSync(), isTrue, reason: 'missing asset: ${file.path}');
@@ -49,24 +61,24 @@ void main() {
       final out = renderCard(fields, CreatorMode.character);
       final desc = out['description'] as String;
 
-      const expected = 'Full Name: Aimi Taniguchi\n'
+      const expected = 'Nama Lengkap: Aimi Taniguchi\n'
           '\n'
-          'Apparent Age, Height & Weight: 22yo — 158 cm / 47 kg\n'
+          'Usia, Tinggi & Berat: 22yo — 158 cm / 47 kg\n'
           '\n'
-          'Detailed Features:\n'
+          'Ciri Fisik:\n'
           '  * Face: Round, soft.\n'
           '  * Hair: Black, long.\n'
           '\n'
-          'Core Traits: Warm, stubborn, sly.\n'
+          'Sifat Utama: Warm, stubborn, sly.\n'
           '\n'
-          'Background: She grew up by the sea.';
+          'Latar Belakang: She grew up by the sea.';
       expect(desc, expected);
 
       // 4 blank-line separators for 5 top-level topics.
       expect(_blankLineCount(desc), 4);
       // No blank line INSIDE Detailed Features (tight bullets).
-      final dfStart = desc.indexOf('Detailed Features:');
-      final dfEnd = desc.indexOf('\n\nCore Traits:');
+      final dfStart = desc.indexOf('Ciri Fisik:');
+      final dfEnd = desc.indexOf('\n\nSifat Utama:');
       expect(desc.substring(dfStart, dfEnd).contains('\n\n'), isFalse);
 
       // name carried up to the canvas.
@@ -89,7 +101,7 @@ void main() {
       final desc = out['description'] as String;
       expect(
           desc,
-          startsWith('Full Name: Akemi Tanaka — goes by Akemi alone; the '
+          startsWith('Nama Lengkap: Akemi Tanaka — goes by Akemi alone; the '
               'family name is a ghost. Clients call her "Morte".'));
     });
 
@@ -154,9 +166,9 @@ void main() {
       };
       final desc = renderCard(fields, CreatorMode.character)['description']
           as String;
-      expect(desc.contains('Race:'), isFalse);
+      expect(desc.contains('Ras:'), isFalse);
       expect(desc.contains('—'), isFalse);
-      expect(desc, 'Full Name: Solo\n\nCore Traits: Quiet.');
+      expect(desc, 'Nama Lengkap: Solo\n\nSifat Utama: Quiet.');
     });
   });
 
@@ -246,11 +258,11 @@ void main() {
       final desc =
           renderCard(fields, CreatorMode.character)['description'] as String;
       // Parent label on its own line, each person a tight bullet.
-      expect(desc, contains('Inner Circle:'));
+      expect(desc, contains('Orang Terdekat:'));
       expect(desc, contains('  * Kaito Mori: 34, her handler — clipped, loyal.'));
       expect(desc, contains('  * Sora: 19, a runaway she shelters.'));
       // No blank line inside the bullet list (tight).
-      final icStart = desc.indexOf('Inner Circle:');
+      final icStart = desc.indexOf('Orang Terdekat:');
       expect(desc.substring(icStart).contains('\n\n'), isFalse);
     });
   });
@@ -264,16 +276,16 @@ void main() {
       };
       final desc =
           renderCard(fields, CreatorMode.character)['description'] as String;
-      const expected = 'Full Name: L. Brigade\n'
+      const expected = 'Nama Lengkap: L. Brigade\n'
           '\n'
-          'Core Traits:\n'
+          'Sifat Utama:\n'
           '  * Warm\n'
           '  * Stubborn\n'
           '  * Sly\n'
           '  * Anxious';
       expect(desc, expected);
       // No blank line inside the bullet block (tight, matching nestedBullets).
-      final ctStart = desc.indexOf('Core Traits:');
+      final ctStart = desc.indexOf('Sifat Utama:');
       expect(desc.substring(ctStart).contains('\n\n'), isFalse);
     });
 
@@ -285,7 +297,7 @@ void main() {
       };
       final desc =
           renderCard(fields, CreatorMode.character)['description'] as String;
-      expect(desc, 'Full Name: Solo\n\nCore Traits: Warm, stubborn, sly.');
+      expect(desc, 'Nama Lengkap: Solo\n\nSifat Utama: Warm, stubborn, sly.');
     });
 
     test('tolerates a newline/`*`-delimited String value (splits to bullets)',
@@ -296,7 +308,7 @@ void main() {
       };
       final desc =
           renderCard(fields, CreatorMode.character)['description'] as String;
-      expect(desc, contains('Abilities:\n  * Telekinesis\n  * Foresight\n  * Mending'));
+      expect(desc, contains('Kemampuan:\n  * Telekinesis\n  * Foresight\n  * Mending'));
     });
 
     test('decompose→render round-trip is stable for a bulletList', () {
@@ -313,7 +325,7 @@ void main() {
       expect(_norm(desc2), _norm(desc),
           reason: 'bulletList must round-trip decompose→render unchanged');
       // The Interests block survived as bullets through the round-trip.
-      expect(desc2, contains('Interests:\n  * Maps\n  * Trivia\n  * Old radios'));
+      expect(desc2, contains('Minat:\n  * Maps\n  * Trivia\n  * Old radios'));
     });
   });
 
@@ -329,9 +341,9 @@ void main() {
       };
       final desc =
           renderCard(fields, CreatorMode.character)['description'] as String;
-      const expected = 'Full Name: Two-Sided\n'
+      const expected = 'Nama Lengkap: Two-Sided\n'
           '\n'
-          'Likes & Dislikes:\n'
+          'Kesukaan & Ketidaksukaan:\n'
           '  * Likes: Quiet mornings and praise.\n'
           '  * Dislikes: Loud rooms; being perceived.';
       expect(desc, expected);
@@ -348,11 +360,11 @@ void main() {
       };
       final desc =
           renderCard(fields, CreatorMode.character)['description'] as String;
-      expect(desc, contains('Behavioral Modes:'));
+      expect(desc, contains('Mode Perilaku:'));
       expect(desc, contains('  * Spiral Mode: Anxious, fast, joking.'));
       expect(desc, contains('  * Calm Mode: Rare, warm, sharp.'));
       // Tight — no blank line inside the block.
-      final bmStart = desc.indexOf('Behavioral Modes:');
+      final bmStart = desc.indexOf('Mode Perilaku:');
       expect(desc.substring(bmStart).contains('\n\n'), isFalse);
     });
 
@@ -364,7 +376,7 @@ void main() {
       final desc =
           renderCard(fields, CreatorMode.character)['description'] as String;
       expect(desc,
-          'Full Name: Legacy\n\nFetishes & Kinks: Validation, praise, soft submission.');
+          'Nama Lengkap: Legacy\n\nFetis & Kink: Validation, praise, soft submission.');
     });
 
     test('decompose→render round-trip is stable for a variable nestedBullets',
@@ -400,8 +412,8 @@ void main() {
       };
       final desc =
           renderCard(fields, CreatorMode.persona)['description'] as String;
-      expect(desc, contains('Core Traits:\n  * Curious\n  * Bold'));
-      expect(desc, contains('Likes & Dislikes:\n  * Likes: Adventure.\n  * Dislikes: Boredom.'));
+      expect(desc, contains('Sifat Utama:\n  * Curious\n  * Bold'));
+      expect(desc, contains('Kesukaan & Ketidaksukaan:\n  * Likes: Adventure.\n  * Dislikes: Boredom.'));
     });
   });
 
@@ -723,7 +735,7 @@ void main() {
 
       final rendered =
           renderCard(fields, CreatorMode.character)['description'] as String;
-      expect(_norm(rendered), _norm(original),
+      expect(_norm(rendered), _norm(_idLabels(original)),
           reason: 'Ren did not round-trip — schema/label mismatch to flag');
     });
 
@@ -733,7 +745,7 @@ void main() {
       final fields = decomposeDescription(original, CreatorMode.character);
       final rendered =
           renderCard(fields, CreatorMode.character)['description'] as String;
-      expect(_norm(rendered), _norm(original),
+      expect(_norm(rendered), _norm(_idLabels(original)),
           reason: 'Vesna did not round-trip — schema/label mismatch to flag');
     });
 

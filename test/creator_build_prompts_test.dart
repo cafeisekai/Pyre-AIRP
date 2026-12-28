@@ -134,9 +134,9 @@ void main() {
       );
       final all = _allContent(turns);
       // The canonical detailedFeatures children must be listed as sub-points.
-      expect(all, contains('Face'));
-      expect(all, contains('Hair'));
-      expect(all, contains('Eyes'));
+      expect(all, contains('Wajah'));
+      expect(all, contains('Rambut'));
+      expect(all, contains('Mata'));
       expect(all, contains('sub-point'));
     });
 

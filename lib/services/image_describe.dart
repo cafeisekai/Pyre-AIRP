@@ -11,6 +11,7 @@ import 'dart:typed_data';
 
 import '../models/models.dart';
 import 'card_assist_prompts.dart';
+import 'prompt_overrides.dart';
 import 'chat_api.dart';
 
 /// Encode the raw bytes of an image into a data URL the multimodal
@@ -112,7 +113,7 @@ Future<String> describeCharacterImage({
           'what to ask about in NEXT). Always produce the full structured '
           'profile.';
   final turns = <ChatTurn>[
-    ChatTurn('system', kImageAnalysisPrompt),
+    ChatTurn('system', promptText('kartu.gambar', kImageAnalysisPrompt)),
     ChatTurn('user', userText, imageDataUrls: [dataUrl]),
   ];
   // Wave CY.18.118: vision is a CLOSED CIRCUIT — deliberately NO preset.

@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 import '../models/models.dart';
 import '../state/app_store.dart';
 import '../theme.dart';
+import 'prompt_center_screen.dart';
 import '../widgets/confirm_dialog.dart';
 import '../widgets/menu_sheet.dart';
 
@@ -53,7 +54,7 @@ class CreatorPresetsScreen extends StatelessWidget {
                     ? EmberColors.primary.withValues(alpha: 0.22)
                     : EmberColors.bgElevated,
                 child: Icon(
-                  p.locked ? LucideIcons.lock : LucideIcons.layers,
+                  p.locked ? LucideIcons.sparkles : LucideIcons.layers,
                   size: 18,
                   color: p.locked
                       ? EmberColors.primary
@@ -181,12 +182,16 @@ Future<void> _openCreatorPresetKebab(
               );
             },
           ),
-          if (!p.locked)
-            ListTile(
+          ListTile(
               leading: const Icon(LucideIcons.pencil),
-              title: const Text('Ubah'),
+              title: Text(p.locked ? 'Ubah di Pusat Prompt' : 'Ubah'),
               onTap: () {
                 Navigator.pop(sheet);
+                if (p.locked) {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const PromptCenterScreen()));
+                  return;
+                }
                 _editCreatorPreset(context, p);
               },
             ),

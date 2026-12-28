@@ -11,6 +11,7 @@ import '../services/image_pick.dart';
 import '../services/token_estimate.dart';
 import '../state/app_store.dart';
 import '../theme.dart';
+import '../widgets/adult_switch.dart';
 import '../widgets/avatar.dart';
 import '../widgets/bubble_color_row.dart';
 import '../widgets/gallery_editor_section.dart';
@@ -586,13 +587,13 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           _LabeledField(label: 'Nama', controller: name),
           // Usia dibaca dari kartu pustaka, jadi tak bisa diubah per chat.
           if (!isOverride)
-            SwitchListTile(
-              title: const Text('Tokoh ini berusia 18+'),
-              subtitle: const Text(
-                  'Mode adegan dewasa di preset bawaan hanya aktif bila semua tokoh dan persona di chat ditandai 18+.'),
+            AdultSwitch(
+              title: 'Tokoh ini berusia 18+',
               value: _isAdult,
-              contentPadding: EdgeInsets.zero,
-              dense: true,
+              fields: [
+                name, description, personality, scenario, firstMes, //
+                mesExample, systemPrompt,
+              ],
               onChanged: (v) {
                 setState(() => _isAdult = v);
                 _scheduleDraftSave();

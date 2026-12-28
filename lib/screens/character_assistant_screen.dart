@@ -27,7 +27,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart'
@@ -58,7 +58,9 @@ import '../services/creator_json.dart'
     show extractJsonObject, extractJsonAfterReasoning;
 import '../services/card_import.dart';
 import '../services/image_describe.dart';
+import '../services/age_guard.dart';
 import '../services/image_resize.dart';
+import '../services/prompt_overrides.dart';
 import '../services/generation_keepalive.dart';
 import '../services/lorebook_architect_prompts.dart'
     show
@@ -218,10 +220,7 @@ class CharacterAssistantScreen extends StatefulWidget {
 ///
 /// Kept top-level (not a `_CharacterAssistantScreenState` method) and public
 /// so a plain unit test can exercise this pure seam directly — the enclosing
-/// State class is library-private. `@visibleForTesting`: production code
-/// should go through the State class's private `_sheetChatSettings` sibling,
-/// which just delegates here.
-@visibleForTesting
+/// State class is library-private.
 ModelSettings sheetChatSettingsFor(ModelSettings base) {
   return ModelSettings.fromJson(base.toJson())
     ..temperature = base.sheetTemperature
@@ -2255,7 +2254,9 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
     }
     final add = addendum.trim();
     final prompt =
-        StringBuffer(systemPromptOverride ?? kLorebookEntryArchitectPrompt)
+        StringBuffer(systemPromptOverride ??
+            withCardAgeGuard(promptText(
+                'kartu.lorebook', kLorebookEntryArchitectPrompt)))
           ..writeln()
           ..writeln()
           ..writeln(
@@ -6008,14 +6009,11 @@ class _CanvasFieldsViewState extends State<_CanvasFieldsView> {
   /// with visual breathing room. The on-disk content is unchanged —
   /// this is purely presentational.
   static const _descriptionSectionHeaders = <String>[
-    'Detailed Features:',
-    'Clothing:',
-    'Alternative Clothing:',
-    'Intimate Details:',
-    'General Appearance:',
-    'Core Traits:',
-    'Abilities:',
-    'Background:',
+    'Detailed Features:', 'Ciri Fisik:', //
+    'Clothing:', 'Pakaian:', 'Alternative Clothing:', 'Pakaian Lain:',
+    'Intimate Details:', 'Detail Intim:',
+    'General Appearance:', 'Kesan Umum:', 'Core Traits:', 'Sifat Utama:',
+    'Abilities:', 'Kemampuan:', 'Background:', 'Latar Belakang:',
   ];
 
   dynamic _renderValueForKey(String key, dynamic raw) {

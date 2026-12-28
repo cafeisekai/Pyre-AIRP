@@ -18,6 +18,7 @@ import '../services/live_sheet.dart'
     show ensureLiveSheetSeed, syncLiveSheetEntities;
 import '../services/lan_client.dart';
 import '../services/generation_keepalive.dart';
+import '../services/prompt_overrides.dart';
 import '../services/provider_fallback.dart';
 import '../services/regex_rules.dart';
 import '../services/secure_keys.dart';
@@ -566,7 +567,24 @@ class AppStore extends ChangeNotifier {
   List<RegexRule> regexRules = [];
 
   ModelSettings modelSettings = ModelSettings();
-  ChatSettings chatSettings = ChatSettings();
+  ChatSettings _chatSettings = ChatSettings();
+  ChatSettings get chatSettings => _chatSettings;
+  set chatSettings(ChatSettings v) {
+    _chatSettings = v;
+    _applyPromptOverrides();
+  }
+
+  /// Prompt bawaan dibangun ulang supaya perubahan di Pusat Prompt langsung
+  /// berlaku di preset bawaan.
+  void _applyPromptOverrides() {
+    promptOverrides = _chatSettings.promptOverrides;
+    final p = presets.indexWhere((e) => e.id == lockedDefaultPresetId);
+    if (p >= 0) presets[p] = buildLockedDefaultPreset();
+    final c =
+        creatorPresets.indexWhere((e) => e.id == lockedDefaultCreatorPresetId);
+    if (c >= 0) creatorPresets[c] = buildLockedDefaultCreatorPreset();
+  }
+
   MemorySettings memorySettings = MemorySettings();
   LiveSheetSettings liveSheetSettings = LiveSheetSettings();
   ScriptSettings scriptSettings = ScriptSettings();
@@ -4133,6 +4151,44 @@ class AppStore extends ChangeNotifier {
 
   void updateChatSettings(ChatSettings cs) {
     chatSettings = cs;
+    _touchSettings();
+    _bump();
+  }
+
+  /// Teks prompt [id] yang diubah pengguna, atau null bila masih bawaan.
+  /// Tiga prompt ingatan sudah punya tempat simpan sendiri dan tetap di sana.
+  String? customPrompt(String id) {
+    String? unless(String text, String builtIn) =>
+        text.trim().isEmpty || text == builtIn ? null : text;
+    return switch (id) {
+      'memori.ringkasan' => unless(
+          memorySettings.summaryPrompt, MemorySettings.defaultSummaryPrompt),
+      'memori.sheet' => unless(liveSheetSettings.updatePrompt,
+          LiveSheetSettings.defaultUpdatePrompt),
+      'memori.sheet.awal' => unless(
+          liveSheetSettings.seedPrompt, LiveSheetSettings.defaultSeedPrompt),
+      _ => chatSettings.promptOverrides[id],
+    };
+  }
+
+  /// Simpan teks prompt [id]; null atau kosong mengembalikan bawaannya.
+  void setPrompt(String id, String? text) {
+    final t = text == null || text.trim().isEmpty ? null : text;
+    switch (id) {
+      case 'memori.ringkasan':
+        memorySettings.summaryPrompt = t ?? MemorySettings.defaultSummaryPrompt;
+      case 'memori.sheet':
+        liveSheetSettings.updatePrompt =
+            t ?? LiveSheetSettings.defaultUpdatePrompt;
+      case 'memori.sheet.awal':
+        liveSheetSettings.seedPrompt = t ?? LiveSheetSettings.defaultSeedPrompt;
+      default:
+        chatSettings = chatSettings.copyWith(promptOverrides: {
+          for (final e in chatSettings.promptOverrides.entries)
+            if (e.key != id) e.key: e.value,
+          id: ?t,
+        });
+    }
     _touchSettings();
     _bump();
   }

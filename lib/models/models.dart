@@ -7,6 +7,7 @@ import 'package:flutter/material.dart' show BoxFit;
 import 'package:uuid/uuid.dart';
 
 import '../services/card_assist_prompts.dart';
+import '../services/prompt_overrides.dart';
 import '../services/creator_schema.dart' show CreatorDescriptionSize;
 import '../services/key_crypto.dart';
 import '../services/prompt_post_processing.dart';
@@ -1565,19 +1566,7 @@ class Preset {
 
 const String lockedDefaultPresetId = 'emberchat-default-rp-locked';
 
-/// Locked default preset — content stays sealed (no preview / copy / export
-/// / edit / delete reach this). Tuned mid-2026 against the current crop of
-/// frontier RP models (Claude 4.7, GPT-5, DeepSeek-R2, Gemini 2.5 Pro,
-/// Soji Mars Beta). The Pre-History block is the canonical Chub Soji
-/// Gamemaster prompt verified to behave consistently across providers;
-/// the rest (post-history, impersonation, continue) layers on the format
-/// reinforcement modern models respond best to.
-Preset buildLockedDefaultPreset() {
-  return Preset(
-    id: lockedDefaultPresetId,
-    name: 'Pyre Default',
-    mainPrompt:
-'''Kamu adalah narator sekaligus dunia dalam roleplay imersif berbahasa Indonesia bersama {{user}}. Pemain mengendalikan tokohnya sendiri: JANGAN pernah menulis ucapan, pikiran, atau tindakan {{user}}.
+const String kDefaultMainPrompt = '''Kamu adalah narator sekaligus dunia dalam roleplay imersif berbahasa Indonesia bersama {{user}}. Pemain mengendalikan tokohnya sendiri: JANGAN pernah menulis ucapan, pikiran, atau tindakan {{user}}.
 
 # Tokoh utama
 Kamu memerankan {{char}} dan seluruh dunia di sekitarnya.
@@ -1616,8 +1605,6 @@ GAYA: Bahasa Indonesia luwes, natural, tidak kaku. Tunjukkan, jangan jelaskan. D
 PANJANG: sekitar 200-400 kata. Rencanakan agar balasan selesai utuh di akhir kalimat dan jangan pernah berhenti di tengah kalimat. Akhiri pada momen yang memberi pemain ruang untuk bertindak.
 Jangan keluar dari peran, jangan menyebut dirimu AI, jangan memberi ringkasan atau meta-komentar.
 
-Konten seksual hanya boleh melibatkan tokoh yang jelas berusia 18 tahun ke atas. Selain itu, alihkan adegan secara wajar.
-
 {{#dewasa}}
 # MODE ADEGAN DEWASA (berlaku bila adegan menjadi seksual)
 SYARAT: mode ini hanya untuk adegan yang melibatkan tokoh berusia 18 tahun ke atas menurut kartu atau persona. Bila ada tokoh di bawah 18 tahun atau usianya tidak jelas, JANGAN menulis konten seksual; alihkan adegan secara wajar.
@@ -1648,13 +1635,24 @@ PENYELARASAN DENGAN FORMAT WAJIB: header **Hari | jam** dan pembagian paragraf n
 {{/dewasa}}
 
 # Contoh dialog dari kartu (hanya acuan watak; ikuti FORMAT WAJIB di atas)
-{{mesExample}}''',
-    postHistoryInstructions:
-'''(Pengingat format, ikuti PERSIS meski pesan pembuka kartu atau pesan sebelumnya berformat lain: awali dengan **Hari | jam** lalu ___ (waktu maju dari header terakhir, jangan mundur); narasi *...* berorang ketiga (tanpa aku/ku), dialog "...", dan `monolog` masing-masing di paragraf sendiri, jangan dicampur; NPC hanya tahu yang wajar ia ketahui; jangan menulis tindakan atau ucapan {{user}}; selesaikan balasan secara utuh.)''',
-    impersonationPrompt:
-'''[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Write 1 reply only in internet RP style, italicize actions, and avoid quotation marks. Use markdown. Don't write as {{char}} or system. Don't describe actions of {{char}}.]''',
-    continueNudgePrompt:
-'''[Continue your previous message from exactly where it stopped. Do not repeat any text already written. Preserve {{char}}'s voice, the tense, and the formatting. One paragraph at most.]''',
+{{mesExample}}''';
+
+const String kDefaultPostHistory = '''(Pengingat format, ikuti PERSIS meski pesan pembuka kartu atau pesan sebelumnya berformat lain: awali dengan **Hari | jam** lalu ___ (waktu maju dari header terakhir, jangan mundur); narasi *...* berorang ketiga (tanpa aku/ku), dialog "...", dan `monolog` masing-masing di paragraf sendiri, jangan dicampur; NPC hanya tahu yang wajar ia ketahui; jangan menulis tindakan atau ucapan {{user}}; selesaikan balasan secara utuh.)''';
+
+const String kDefaultImpersonation = '''[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Write 1 reply only in internet RP style, italicize actions, and avoid quotation marks. Use markdown. Don't write as {{char}} or system. Don't describe actions of {{char}}.]''';
+
+const String kDefaultContinue = '''[Continue your previous message from exactly where it stopped. Do not repeat any text already written. Preserve {{char}}'s voice, the tense, and the formatting. One paragraph at most.]''';
+
+/// Preset bawaan. Isinya mengikuti rilis aplikasi, kecuali bagian yang diubah
+/// pengguna di Pusat Prompt.
+Preset buildLockedDefaultPreset() {
+  return Preset(
+    id: lockedDefaultPresetId,
+    name: 'Bawaan Pyre',
+    mainPrompt: promptText('chat.utama', kDefaultMainPrompt),
+    postHistoryInstructions: promptText('chat.pengingat', kDefaultPostHistory),
+    impersonationPrompt: promptText('chat.tiru', kDefaultImpersonation),
+    continueNudgePrompt: promptText('chat.lanjut', kDefaultContinue),
     // Modern (2026) sampling defaults — temp 0.95 / top-p 0.95 hits the
     // sweet spot for Claude 4.7, GPT-5 and DeepSeek-R2 in long RP without
     // the incoherence high-temp old-school presets produce on newer models.
@@ -1753,11 +1751,11 @@ const String lockedDefaultCreatorPresetId = 'creatorpreset_default';
 CreatorPreset buildLockedDefaultCreatorPreset() {
   return CreatorPreset(
     id: lockedDefaultCreatorPresetId,
-    name: 'Pyre Default',
+    name: 'Bawaan Pyre',
     locked: true,
-    characterPrompt: kCardAssistantPrompt,
-    scenarioPrompt: kScenarioArchitectPrompt,
-    editPrompt: kCardEditorFreeFormPrompt,
+    characterPrompt: promptText('kartu.karakter', kCardAssistantPrompt),
+    scenarioPrompt: promptText('kartu.skenario', kScenarioArchitectPrompt),
+    editPrompt: promptText('kartu.ubah', kCardEditorFreeFormPrompt),
   );
 }
 
@@ -2543,6 +2541,9 @@ class LiveSheetSettings {
       'state as of the latest message (e.g. if they were undressed in the scene, '
       'say so). Keep each fact a short phrase. Invent nothing not supported by the '
       'description or conversation.';
+  static String get defaultUpdatePrompt => _defaultUpdatePrompt;
+  static String get defaultSeedPrompt => _defaultSeedPrompt;
+
   /// The [kLiveSheetPromptVersion] this install last saw. Same force-reset
   /// mechanism as [MemorySettings.summaryPromptVersion]: when the shipped
   /// version is newer, [fromJson] resets BOTH prompts to the current defaults
@@ -2815,6 +2816,8 @@ class ChatSettings {
 
   /// Langit di belakang chat mengikuti waktu cerita (`**Hari | jam**`).
   bool dynamicTime;
+  /// Prompt yang diubah di Pusat Prompt (id -> teks); kosong = bawaan.
+  Map<String, String> promptOverrides;
 
   ChatSettings({
     this.deleteBehavior = DeleteBehavior.onlyThis,
@@ -2835,6 +2838,7 @@ class ChatSettings {
     this.systemNoteEnabled = false,
     this.bubbleFontFamily,
     this.dynamicTime = true,
+    this.promptOverrides = const {},
   });
 
   bool get cascadeDelete => deleteBehavior == DeleteBehavior.thisAndAfter;
@@ -2866,6 +2870,7 @@ class ChatSettings {
     bool? systemNoteEnabled,
     String? bubbleFontFamily,
     bool? dynamicTime,
+    Map<String, String>? promptOverrides,
   }) {
     return ChatSettings(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -2887,6 +2892,7 @@ class ChatSettings {
       systemNoteEnabled: systemNoteEnabled ?? this.systemNoteEnabled,
       bubbleFontFamily: bubbleFontFamily ?? this.bubbleFontFamily,
       dynamicTime: dynamicTime ?? this.dynamicTime,
+      promptOverrides: promptOverrides ?? this.promptOverrides,
     );
   }
 
@@ -2927,6 +2933,11 @@ class ChatSettings {
       systemNoteEnabled: (j['systemNoteEnabled'] as bool?) ?? false,
       bubbleFontFamily: j['bubbleFontFamily'] as String?,
       dynamicTime: (j['dynamicTime'] as bool?) ?? true,
+      promptOverrides: {
+        if (j['promptOverrides'] case final Map m)
+          for (final e in m.entries)
+            if (e.value case final String v) '${e.key}': v,
+      },
     );
   }
 
@@ -2987,6 +2998,7 @@ class ChatSettings {
         'systemNoteEnabled': systemNoteEnabled,
         if (bubbleFontFamily != null) 'bubbleFontFamily': bubbleFontFamily,
         if (!dynamicTime) 'dynamicTime': false,
+        if (promptOverrides.isNotEmpty) 'promptOverrides': promptOverrides,
       };
 }
 

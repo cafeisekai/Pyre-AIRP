@@ -1211,7 +1211,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
     // ref, not inline base64.
     await externalizeCharacterImages(character);
     store.addCharacter(character);
-    final importedMsg = StringBuffer('Imported ${character.name}');
+    final importedMsg = StringBuffer('${character.name} diimpor');
     if (gallerySkippedForCap > 0) {
       final imported = character.gallery.length;
       final requested = imported + gallerySkippedForCap;

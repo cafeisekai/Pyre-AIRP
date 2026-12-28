@@ -252,8 +252,8 @@ String? _renderLabeledField(CardField f, dynamic value) {
     final blockLines = childBlock.split('\n');
     final isSingleProse = blockLines.length == 1 &&
         !RegExp(r'^\s*[*\-•]').hasMatch(blockLines.first);
-    if (isSingleProse) return '${f.label}: ${blockLines.first.trim()}';
-    return '${f.label}:\n$childBlock';
+    if (isSingleProse) return '${cardLabel(f)}: ${blockLines.first.trim()}';
+    return '${cardLabel(f)}:\n$childBlock';
   }
   if (f.kind == CardFieldKind.bulletList) {
     final block = _renderBulletList(value);
@@ -265,8 +265,8 @@ String? _renderLabeledField(CardField f, dynamic value) {
     final lines = block.split('\n');
     final isSingleProse =
         lines.length == 1 && !RegExp(r'^\s*[*\-•]').hasMatch(lines.first);
-    if (isSingleProse) return '${f.label}: ${lines.first.trim()}';
-    return '${f.label}:\n$block';
+    if (isSingleProse) return '${cardLabel(f)}: ${lines.first.trim()}';
+    return '${cardLabel(f)}:\n$block';
   }
   // prose
   final text = _asString(value).trimRight();
@@ -274,8 +274,8 @@ String? _renderLabeledField(CardField f, dynamic value) {
   // A value that begins on the next line (e.g. an Inner Circle whose body is a
   // bullet list) is emitted as `Label:\n<value>`; an inline value as
   // `Label: <value>`.
-  if (text.startsWith('\n')) return '${f.label}:$text';
-  return '${f.label}: $text';
+  if (text.startsWith('\n')) return '${cardLabel(f)}:$text';
+  return '${cardLabel(f)}: $text';
 }
 
 /// Render the tight `  * Sub: …` children block for a nestedBullets parent.
@@ -431,6 +431,7 @@ Map<String, String> _decomposeLabeled(String text, CreatorMode mode) {
   final nestedParents = <String>{};
   for (final f in schema) {
     labelToKey[f.label] = f.key;
+    labelToKey[cardLabel(f)] = f.key;
     keyToKind[f.key] = f.kind;
     if (f.kind == CardFieldKind.nestedBullets) nestedParents.add(f.key);
   }

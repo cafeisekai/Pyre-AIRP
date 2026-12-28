@@ -9,6 +9,7 @@ import '../services/attachment_store.dart';
 import '../services/image_pick.dart';
 import '../state/app_store.dart';
 import '../theme.dart';
+import '../widgets/adult_switch.dart';
 import '../widgets/avatar.dart';
 import '../widgets/gallery_editor_section.dart';
 import '../widgets/lorebook_binding_section.dart';
@@ -292,13 +293,10 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               },
             ),
             const SizedBox(height: 8),
-            SwitchListTile(
-              title: const Text('Persona ini berusia 18+'),
-              subtitle: const Text(
-                  'Mode adegan dewasa di preset bawaan hanya aktif bila semua tokoh dan persona di chat ditandai 18+.'),
+            AdultSwitch(
+              title: 'Persona ini berusia 18+',
               value: _isAdult,
-              contentPadding: EdgeInsets.zero,
-              dense: true,
+              fields: [_name, _desc, _dialogue],
               onChanged: (v) => setState(() => _isAdult = v),
             ),
             CheckboxListTile(

@@ -426,7 +426,7 @@ Future<void> _pickAndImportPersona(BuildContext context) async {
       description: persona.description,
       mesExample: persona.dialogueExamples,
     );
-    final choice = await confirmCardImport(context, previewCard);
+    final choice = await confirmCardImport(context, previewCard, canTidy: false);
     if (!choice.import) {
       messenger.showSnackBar(const SnackBar(content: Text('Impor dibatalkan.')));
       return;

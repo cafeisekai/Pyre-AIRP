@@ -10,6 +10,7 @@ import '../models/models.dart';
 import '../services/st_preset_import.dart';
 import '../state/app_store.dart';
 import '../theme.dart';
+import 'prompt_center_screen.dart';
 import '../widgets/confirm_dialog.dart';
 import '../widgets/how_it_works_card.dart';
 import '../widgets/menu_sheet.dart';
@@ -131,7 +132,7 @@ class _PresetCard extends StatelessWidget {
               ? EmberColors.primary.withValues(alpha: 0.22)
               : EmberColors.bgElevated,
           child: Icon(
-            p.locked ? LucideIcons.lock : LucideIcons.layers,
+            p.locked ? LucideIcons.sparkles : LucideIcons.layers,
             size: 18,
             color: p.locked
                 ? EmberColors.primary
@@ -524,15 +525,16 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
               );
             },
           ),
-          // Edit and Delete remain hidden for the locked preset so
-          // there's always a known-good fallback the user can copy
-          // from. To "edit" the default, copy it and edit the clone.
-          if (!p.locked)
-            ListTile(
+          ListTile(
               leading: const Icon(LucideIcons.pencil),
-              title: const Text('Ubah'),
+              title: Text(p.locked ? 'Ubah di Pusat Prompt' : 'Ubah'),
               onTap: () {
                 Navigator.pop(sheet);
+                if (p.locked) {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const PromptCenterScreen()));
+                  return;
+                }
                 _editPreset(context, p);
               },
             ),

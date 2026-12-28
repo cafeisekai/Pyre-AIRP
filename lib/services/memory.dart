@@ -39,6 +39,7 @@ import 'dart:async' show unawaited;
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 
 import '../models/models.dart';
+import 'prompt_overrides.dart';
 import 'chat_api.dart';
 import 'chat_fingerprint.dart';
 import 'llm_debug_log.dart';
@@ -282,7 +283,7 @@ String newestKnowledgeLedger(Iterable<MemoryCheckpoint> chronological) {
   return '';
 }
 
-const String _kStatusInstruction =
+const String kStatusInstruction =
     '\n\nREQUIRED SECTION 1 — STORY STATUS. After the chapter text, add a '
     'section that starts with the exact heading line `## Status Cerita` '
     '(blank line before it), written in Bahasa Indonesia. It is a CUMULATIVE '
@@ -301,7 +302,7 @@ const String _kStatusInstruction =
     '`Sudah terjadi` only once it happened, drop what no longer matters, and '
     'KEEP every item still owned. Keep this section under about 300 words.';
 
-const String _kKnowledgeInstruction =
+const String kKnowledgeInstruction =
     '\n\nREQUIRED SECTION 2 — KNOWLEDGE LEDGER. After the story status, '
     'add a final section that starts with the exact heading line '
     '`## Siapa Tahu Apa` (blank line before it). It is a CUMULATIVE ledger '
@@ -642,7 +643,8 @@ String resolveSystemPrompt({
   // recap-not-continuation discipline is non-negotiable regardless of the
   // editable summary text.
   return '$antiContinuationBlock${body.replaceAll('{{words}}', words)}'
-      '$_kStatusInstruction$_kKnowledgeInstruction';
+      '${promptText('memori.status', kStatusInstruction)}'
+      '${promptText('memori.pengetahuan', kKnowledgeInstruction)}';
 }
 
 /// Returns true when [text] appears to end on a complete sentence, i.e.

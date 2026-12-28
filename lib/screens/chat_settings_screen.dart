@@ -46,7 +46,7 @@ class ChatSettingsScreen extends StatelessWidget {
           // are the same, now grouped so "memory" / "how the model responds" /
           // "how the chat looks" read as distinct intents instead of one flat
           // list. Section labels only — no new screens, no hidden accordions.
-          _sectionLabel('Chat experience'),
+          _sectionLabel('Tampilan chat'),
           _HubCard(rows: [
             _HubRow(
               icon: LucideIcons.palette,
@@ -62,12 +62,12 @@ class ChatSettingsScreen extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 18),
-          _sectionLabel('Replies & prompting'),
+          _sectionLabel('Balasan dan prompt'),
           _HubCard(rows: [
             _HubRow(
               icon: LucideIcons.settings2,
               title: 'Preset',
-              subtitle: 'Default sampling dan preset prompt.',
+              subtitle: 'Sampling bawaan dan preset prompt.',
               builder: (_) => const PresetsScreen(),
             ),
             _HubRow(
@@ -78,7 +78,7 @@ class ChatSettingsScreen extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 18),
-          _sectionLabel('Story continuity'),
+          _sectionLabel('Kesinambungan cerita'),
           _HubCard(rows: [
             _HubRow(
               icon: LucideIcons.brain,
@@ -100,7 +100,7 @@ class ChatSettingsScreen extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 18),
-          _sectionLabel('One-shot tools'),
+          _sectionLabel('Alat sekali pakai'),
           _HubCard(rows: [
             _HubRow(
               icon: LucideIcons.compass,

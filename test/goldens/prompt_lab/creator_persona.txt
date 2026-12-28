@@ -12,6 +12,8 @@ QUALITY RULES (apply to every value you write):
 - No meta: no author notes, no "as an AI", no fourth-wall breaks, no "this character is designed to…". Stay fully in-world.
 
 CRAFT (why these fields exist): a persona tells the MODEL how the world sees and treats the user. Prioritize what others can NOTICE and react to (appearance, bearing, reputation, scars, habits) and how the user treats people — not inner monologue no one can perceive. Never script the user's actions; establish who they ARE. Dialogue examples show the user's voice so the model can quote it credibly.
+
+FIXED RULE: sexual or intimate detail is allowed only for characters who are clearly 18 or older AND not attending school. For anyone else, or when the age is unclear, leave every intimate, kink or sexual field empty and write no sexual content.
 ----------------------------------------
 [user]
 a quiet art student I play as — observant, sketches strangers
@@ -39,9 +41,9 @@ Fill EXACTLY the following fields for the character defined above. For each fiel
 "attractiveness" — Attractiveness:
    JSON shape: a JSON string value.
 "detailedFeatures" — Detailed Features: Per-feature physical specifics.
-   JSON shape: a JSON array of objects [{"label":"…","value":"…"}, …], one object per sub-point. Cover at least these sub-points (label = the sub-point, value = its description): Face, Hair, Eyes, Eyelashes, Skin, Voice, Scent, Movement. Add more if relevant.
+   JSON shape: a JSON array of objects [{"label":"…","value":"…"}, …], one object per sub-point. Cover at least these sub-points (label = the sub-point, value = its description): Wajah, Rambut, Mata, Bulu Mata, Kulit, Suara, Aroma, Gerak. Add more if relevant.
 "clothing" — Clothing: The default outfit, layer by layer.
-   JSON shape: a JSON array of objects [{"label":"…","value":"…"}, …], one object per sub-point. Cover at least these sub-points (label = the sub-point, value = its description): Torso / Top, Legs / Bottom, Arms / Accessories, Footwear, Notable Magical/Symbolic Details. Add more if relevant.
+   JSON shape: a JSON array of objects [{"label":"…","value":"…"}, …], one object per sub-point. Cover at least these sub-points (label = the sub-point, value = its description): Atasan, Bawahan, Lengan & Aksesori, Alas Kaki, Detail Khusus. Add more if relevant.
 "alternativeClothing" — Alternative Clothing: Sleepwear, swimwear, alt looks.
    JSON shape: a JSON string value.
 "intimateDetails" — Intimate Details: Anatomically explicit, frank, factual (or n/a if SFW).
@@ -52,17 +54,17 @@ Fill EXACTLY the following fields for the character defined above. For each fiel
 Respond with ONE JSON object whose keys are EXACTLY: fullName, apparentAge, race, bornGender, pronouns, bodyType, attractiveness, detailedFeatures, clothing, alternativeClothing, intimateDetails, generalAppearance. Indonesian values. No markdown fence, no text before or after the JSON object.
 ----------------------------------------
 [render]
-Full Name: Devon Reyes
+Nama Lengkap: Devon Reyes
 
-Apparent Age, Height & Weight: 20, 175cm, 64kg
+Usia, Tinggi & Berat: 20, 175cm, 64kg
 
-Race: Human
+Ras: Human
 
-General Appearance: Lanky, ink-smudged fingers, a sketchbook always half-open.
+Kesan Umum: Lanky, ink-smudged fingers, a sketchbook always half-open.
 
-Core Traits: Observant, quiet, patient, dryly funny, watchful.
+Sifat Utama: Observant, quiet, patient, dryly funny, watchful.
 
-Background: An art student who fills margins with strangers caught mid-gesture; prefers watching a room to being seen in it.
+Latar Belakang: An art student who fills margins with strangers caught mid-gesture; prefers watching a room to being seen in it.
 
 --- name ---
 Devon Reyes

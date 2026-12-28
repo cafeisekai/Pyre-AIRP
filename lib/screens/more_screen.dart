@@ -18,6 +18,7 @@ import 'backup_restore_screen.dart';
 import 'botbooru_profile_screen.dart';
 import 'character_creator_screen.dart';
 import 'chat_settings_screen.dart';
+import 'prompt_center_screen.dart';
 import 'theme_settings_screen.dart';
 import 'about_pyre_screen.dart';
 import 'desktop_shortcuts_screen.dart';
@@ -106,6 +107,13 @@ class MoreScreen extends StatelessWidget {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
                     builder: (_) => const CharacterCreatorScreen()),
+              ),
+            ),
+            _MoreRow(
+              icon: LucideIcons.squarePen,
+              label: 'Pusat Prompt',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const PromptCenterScreen()),
               ),
             ),
             _MoreRow(

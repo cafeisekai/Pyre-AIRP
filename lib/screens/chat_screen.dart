@@ -18,7 +18,9 @@ import '../services/continuation_merge.dart';
 import '../services/chat_export.dart';
 import '../services/web_download.dart';
 import '../services/chat_persona.dart';
+import '../services/age_guard.dart' show kAgeGuard;
 import '../services/chat_prompt_builder.dart';
+import '../services/prompt_overrides.dart';
 import '../services/refusal_detector.dart';
 import '../services/generation_keepalive.dart';
 import '../services/lorebook_inject.dart';
@@ -271,10 +273,10 @@ String buildFillInOpenerPrompt({
     sys.writeln('\n--- Lore ---');
     sys.writeln(loreParts.join('\n'));
   }
-  sys.writeln(
-      '\nWrite a fresh opening message — vivid, in-character, that begins with this scenario:\n\n$filledScenario');
-  sys.writeln(
-      '\nUse *italics* for actions and "quotes" for dialogue. Output ONLY the opening message, no meta or explanation.');
+  sys.writeln('\n$kAgeGuard');
+  sys.writeln('\n${fillPrompt(promptText('chat.pembuka', kOpenerPrompt), {
+        'skenario': filledScenario
+      })}');
   // C-4: the persona AND responder blocks are written RAW above, and personas
   // built via `buildPersonaFromCharacter` ALWAYS carry literal {{user}}/{{char}}
   // macros — so without this pass the opener-generation prompt ships those
@@ -3510,15 +3512,12 @@ class _ChatScreenState extends State<ChatScreen> {
     if (isUserExtend) {
       final persona = _chatPersona(store, chat);
       final userName = persona?.name ?? 'the user';
-      nudge = '[OOC: Extend $userName\'s last message EXACTLY from where '
-          'it stops. These are the literal final words — do NOT rewrite, '
-          'do NOT repeat them, do NOT switch into ${speakerName.isEmpty ? "the character" : speakerName}\'s '
-          'voice:\n\n'
-          '"""\n$tail\n"""\n\n'
-          'Pick up with the very next word, staying in $userName\'s '
-          'voice. Match cadence, tense, and formatting. Reply with the '
-          'continuation only — no preamble, no quotes wrapping the whole '
-          'output, no narrator framing.]';
+      nudge = fillPrompt(
+          promptText('chat.lanjut.pengguna', kUserContinuePrompt), {
+        'user': userName,
+        'char': speakerName.isEmpty ? 'the character' : speakerName,
+        'ekor': tail,
+      });
     } else if (isPartyScene) {
       final persona = _chatPersona(store, chat);
       final memberNames = [
@@ -3541,13 +3540,9 @@ class _ChatScreenState extends State<ChatScreen> {
                 RegExp(r'\{\{char\}\}', caseSensitive: false),
                 speakerName,
               )
-          : '(Continue the previous assistant message EXACTLY from where '
-              'it stops. These are the literal final words of that '
-              'message — do NOT rewrite them, do NOT repeat them, do NOT '
-              'regenerate from scratch:\n\n'
-              '"""\n$tail\n"""\n\n'
-              'Pick up with the very next word. Preserve voice, tense, '
-              'and formatting. Output only the continuation, no preamble.)';
+          : fillPrompt(
+              promptText('chat.lanjut.impor', kPlainContinuePrompt),
+              {'ekor': tail});
     }
     turns.add(ChatTurn('user', nudge));
 

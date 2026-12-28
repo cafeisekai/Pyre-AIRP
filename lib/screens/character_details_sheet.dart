@@ -3,9 +3,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
+import '../services/card_tidy.dart' show followsTemplate;
 import '../state/app_store.dart';
 import '../theme.dart';
 import '../widgets/avatar.dart';
+import '../widgets/card_import_confirm.dart' show tidyLibraryCard;
 import '../widgets/gallery_strip.dart';
 import '../widgets/lorebook_binding_section.dart';
 import '../widgets/menu_sheet.dart';
@@ -391,6 +393,23 @@ class CharacterDetailsSheet extends StatelessWidget {
                 ));
               },
             ),
+            if (!followsTemplate(c) &&
+                context.read<AppStore>().creatorProvider != null)
+              ListTile(
+                leading: const Icon(LucideIcons.layoutTemplate),
+                title: const Text('Rapikan ke template'),
+                subtitle: Text(
+                  'Susun ulang isi kartu ini seperti kartu buatan asisten.',
+                  style: TextStyle(color: EmberColors.textMid, fontSize: 12),
+                ),
+                onTap: () async {
+                  Navigator.pop(sheet);
+                  final store = context.read<AppStore>();
+                  if (await tidyLibraryCard(context, c)) {
+                    store.updateCharacter(c);
+                  }
+                },
+              ),
             ListTile(
               leading: const Icon(LucideIcons.pencil),
               title: const Text('Ubah manual'),

@@ -27,7 +27,9 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import '../models/models.dart';
+import 'age_guard.dart';
 import 'card_assist_prompts.dart';
+import 'prompt_overrides.dart';
 import 'chat_api.dart';
 import 'creator_cascade.dart' show requiredKeysFor;
 import 'image_describe.dart' show encodeImageDataUrl;
@@ -262,12 +264,21 @@ List<ChatTurn> insertDepthTurns(
   return out;
 }
 
+const String kGroupScenePrompt =
+    'You are narrating a group scene featuring the characters described '
+    'above. Voice each character in their own distinct manner as the '
+    'moment calls for — they do NOT all have to speak or act every turn. '
+    "Write one cohesive, flowing scene. Prefix each character's "
+    'spoken/acted beat with their name so the reader can follow who is '
+    'who. {{catatanPersona}}'
+    'Never speak, act, think, or decide for {{user}}.';
+
 /// PURE assembly of the chat turns. This is the verbatim move of
 /// `chat_screen._buildTurns` (Wave CY.18.210): same order, framing, token
 /// logic. Every `store.X` became an `inputs.X`. As each block is built it
 /// is also recorded as a [PromptSegment].
 /// Party mode (2026-07): every member's card, clearly delimited, followed by
-/// the OWNER-TUNABLE joint-scene instruction. Top-level + pure so it has ONE
+/// the joint-scene instruction ([kGroupScenePrompt]). Top-level + pure so it has ONE
 /// definition shared by all three consumers — `buildChatPrompt`'s two
 /// injection paths (`fill()`'s {{description}} substitution for flat presets
 /// AND `injectCardFallback` for marker-less ones) and the Fill-In opener
@@ -345,21 +356,55 @@ String buildJointPartyBlock({
   // starts voicing the user's own party. When a persona party is present the
   // instruction names the split explicitly. Single-persona chats (joinedUser
   // == null) keep the original bytes — golden 15 untouched.
-  buf.writeln(
-    'You are narrating a group scene featuring the characters described '
-    'above. Voice each character in their own distinct manner as the '
-    "moment calls for — they do NOT all have to speak or act every turn. "
-    'Write one cohesive, flowing scene. Prefix each character\'s '
-    "spoken/acted beat with their name so the reader can follow who is "
-    'who. '
-    '${joinedUser == null ? '' : "The user's own party ($joinedUser) is "
-        'described separately and is NOT part of your cast — they are '
-        'present in the scene, but only the user writes their words and '
-        'actions. '}'
-    'Never speak, act, think, or decide for $userName.',
-  );
+  buf.writeln(fillPrompt(promptText('chat.grup', kGroupScenePrompt), {
+    'catatanPersona': joinedUser == null
+        ? ''
+        : "The user's own party ($joinedUser) is "
+            'described separately and is NOT part of your cast — they are '
+            'present in the scene, but only the user writes their words and '
+            'actions. ',
+    'user': userName,
+  }));
   return buf.toString();
 }
+
+const String kGroupContinuePrompt =
+    '(Continue the group scene EXACTLY from where it stops. These are '
+    'the literal final words — do NOT rewrite them, do NOT repeat them, do '
+    'NOT regenerate from scratch:\n\n'
+    '"""\n{{ekor}}\n"""\n\n'
+    'Pick up with the very next word, still narrating the scene. Keep '
+    'voicing {{tokoh}} in their own distinct manner, prefixing each beat with '
+    "the character's name — do NOT collapse into a single character's "
+    'voice. Preserve tense and formatting. Never speak, act, or decide for '
+    '{{user}}. Output only the continuation, no preamble.)';
+
+const String kUserContinuePrompt =
+    "[OOC: Extend {{user}}'s last message EXACTLY from where "
+    'it stops. These are the literal final words — do NOT rewrite, '
+    "do NOT repeat them, do NOT switch into {{char}}'s "
+    'voice:\n\n'
+    '"""\n{{ekor}}\n"""\n\n'
+    "Pick up with the very next word, staying in {{user}}'s "
+    'voice. Match cadence, tense, and formatting. Reply with the '
+    'continuation only — no preamble, no quotes wrapping the whole '
+    'output, no narrator framing.]';
+
+/// Untuk preset impor tanpa prompt lanjutan sendiri.
+const String kPlainContinuePrompt =
+    '(Continue the previous assistant message EXACTLY from where '
+    'it stops. These are the literal final words of that '
+    'message — do NOT rewrite them, do NOT repeat them, do NOT '
+    'regenerate from scratch:\n\n'
+    '"""\n{{ekor}}\n"""\n\n'
+    'Pick up with the very next word. Preserve voice, tense, '
+    'and formatting. Output only the continuation, no preamble.)';
+
+const String kOpenerPrompt =
+    'Write a fresh opening message — vivid, in-character, that begins with '
+    'this scenario:\n\n{{skenario}}\n\n'
+    'Use *italics* for actions and "quotes" for dialogue. Output ONLY the '
+    'opening message, no meta or explanation.';
 
 /// Continue nudge for a party-mode SCENE message (a `MessageKind.char` turn
 /// with `characterId == null`, voiced by the Narrator over the whole party).
@@ -378,15 +423,8 @@ String buildPartyContinueNudge({
 }) {
   final roster = memberNames.where((n) => n.trim().isNotEmpty).join(', ');
   final who = roster.isEmpty ? 'the characters in the scene' : roster;
-  return '(Continue the group scene EXACTLY from where it stops. These are '
-      'the literal final words — do NOT rewrite them, do NOT repeat them, do '
-      'NOT regenerate from scratch:\n\n'
-      '"""\n$tail\n"""\n\n'
-      'Pick up with the very next word, still narrating the scene. Keep '
-      'voicing $who in their own distinct manner, prefixing each beat with '
-      "the character's name — do NOT collapse into a single character's "
-      'voice. Preserve tense and formatting. Never speak, act, or decide for '
-      '$userName. Output only the continuation, no preamble.)';
+  return fillPrompt(promptText('chat.lanjut.grup', kGroupContinuePrompt),
+      {'ekor': tail, 'tokoh': who, 'user': userName});
 }
 
 /// Persona party (2026-07, OWNER DECISION): the joint block describing the
@@ -968,6 +1006,19 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
     injectCardFallback();
   }
 
+  // Aturan usia: di depan bagian yang berubah-ubah agar cache prefix tetap
+  // utuh, dan tidak bergantung pada isi preset.
+  segments.add(const PromptSegment(PromptSegmentKind.systemPrompt, kAgeGuard,
+      note: 'aturan usia (tetap)'));
+  planSegments.add(PlanSegment(
+    role: 'system',
+    slot: PlanSlot.leadingSystem,
+    kind: PromptSegmentKind.systemPrompt,
+    content: '\n$kAgeGuard',
+    appendNewline: true,
+    id: nextId('ageGuard'),
+  ));
+
   // Long-term memory recap (auto-injected at the fixed spot). Pyre 1.1 (F1):
   // SKIP this when the user's preset already placed the recap via the
   // {{summary}} macro — otherwise the recap would appear twice.
@@ -1315,6 +1366,14 @@ final RegExp _adultSectionRegex = RegExp(
   caseSensitive: false,
 );
 
+String? characterAdultBlock(Character c) => adultBlockReason([
+      c.name, c.description, c.personality, c.scenario, c.firstMes, //
+      ...c.alternateGreetings, c.mesExample, c.systemPrompt,
+    ]);
+
+String? personaAdultBlock(Persona p) =>
+    adultBlockReason([p.name, p.description, p.dialogueExamples]);
+
 /// Blok dewasa preset hanya dikirim bila SEMUA tokoh dan persona di chat
 /// ditandai 18+; tanpa persona, usia pemain dianggap tidak diketahui. Kartu
 /// pustaka didahulukan dari snapshot chat, supaya mengubah tandanya langsung
@@ -1327,11 +1386,17 @@ bool isAdultChat({
 }) {
   final personas = personaParty.length > 1 ? personaParty : [?persona];
   return chat.characterIds.isNotEmpty &&
-      chat.characterIds.every((id) =>
-          (lookupCharacter(id) ?? chat.characterSnapshots[id])?.isAdult ??
-          false) &&
+      chat.characterIds.every((id) {
+        final c = lookupCharacter(id) ?? chat.characterSnapshots[id];
+        // Salinan per chat bisa diubah terpisah, jadi keduanya diperiksa.
+        final copy = chat.characterSnapshots[id];
+        return c != null &&
+            c.isAdult &&
+            characterAdultBlock(c) == null &&
+            (copy == null || characterAdultBlock(copy) == null);
+      }) &&
       personas.isNotEmpty &&
-      personas.every((p) => p.isAdult);
+      personas.every((p) => p.isAdult && personaAdultBlock(p) == null);
 }
 
 /// Buka atau buang bagian `{{#dewasa}}...{{/dewasa}}` pada teks preset.
@@ -1389,12 +1454,16 @@ String fillNamePlaceholders(
       .replaceAll(RegExp(r'\{\{user\}\}', caseSensitive: false), user);
 }
 
+const String kGuideNotePrompt =
+    '[Guidance for your next reply — follow this, then continue naturally: '
+    '{{panduan}}]';
+
 /// Wraps a raw one-shot guide string into the system-note framing the model
 /// sees. Exposed for tests / call-site reuse so the framing stays in one
 /// place.
 String formatGuideNote(String guide) =>
-    '[Guidance for your next reply — follow this, then continue naturally: '
-    '${guide.trim()}]';
+    fillPrompt(promptText('chat.panduan', kGuideNotePrompt),
+        {'panduan': guide.trim()});
 
 /// PURE: inject a single one-shot GUIDE system note into [turns] at [pos].
 ///
@@ -1680,7 +1749,7 @@ String creatorArchitectPrompt({
     case 'persona':
       // Persona Creator: a SHORT, self-contained architect. NOT forked via
       // CreatorPreset and NOT combined with the freeform appendix below.
-      base = kPersonaArchitectPrompt;
+      base = promptText('kartu.persona', kPersonaArchitectPrompt);
       break;
     case 'character':
     default:
@@ -1696,17 +1765,17 @@ String creatorArchitectPrompt({
   // 'edit' stays doctrine-free (it edits BOTH card kinds narrowly and has
   // its own scoped-edit contract).
   if (mode == 'scenario') {
-    prompt = '$prompt\n$kScenarioCraftDoctrine';
+    prompt = '$prompt\n${promptText('kartu.pedoman.skenario', kScenarioCraftDoctrine)}';
   } else if (mode == 'persona') {
-    prompt = '$prompt\n$kPersonaCraftDoctrine';
+    prompt = '$prompt\n${promptText('kartu.pedoman.persona', kPersonaCraftDoctrine)}';
   } else if (mode != 'edit') {
-    prompt = '$prompt\n$kCharacterCraftDoctrine';
+    prompt = '$prompt\n${promptText('kartu.pedoman.karakter', kCharacterCraftDoctrine)}';
   }
   // 2026-07-03 (Gui): the character architect already carries a full "read the
   // register, don't default to high fantasy" block; give the SAME instinct to
   // scenario + persona (they lacked it) via the shared condensed version.
   if (mode == 'scenario' || mode == 'persona') {
-    prompt = '$prompt\n\n$kReadTheVibeShared';
+    prompt = '$prompt\n\n${promptText('kartu.suasana', kReadTheVibeShared)}';
   }
   // 2026-07-04 (Gui, granular editing): the EDIT architect gets the generated
   // scope-name vocabulary for the scoped `[[BUILD_SHEET: …]]` marker —
@@ -1720,14 +1789,15 @@ String creatorArchitectPrompt({
   if (mode == 'edit') {
     prompt = '$prompt\n\n${scopedEditVocabularyAppendix()}';
   } else if (cardBuilt) {
-    prompt = '$prompt\n\n$kPostBuildRefineGuidance\n\n'
+    prompt = '$prompt\n\n'
+        '${promptText('kartu.perbaikan', kPostBuildRefineGuidance)}\n\n'
         '${scopedEditVocabularyAppendix()}';
   }
   // Wave CY.18.101: flow is always freeform now, so the freeform appendix
   // applies to every block-mode session (character or scenario).
   final usesBlocks = mode == 'character' || mode == 'scenario';
   if (usesBlocks) {
-    prompt = '$prompt\n\n$kFreeformModeAppendix';
+    prompt = '$prompt\n\n${promptText('kartu.obrolan', kFreeformModeAppendix)}';
   }
   final add = addendum.trim();
   if (add.isNotEmpty) {
@@ -1736,7 +1806,7 @@ String creatorArchitectPrompt({
         'the architect\'s built-in behaviour) ---\n'
         '$add';
   }
-  return prompt;
+  return withCardAgeGuard(prompt);
 }
 
 /// True once the Creator canvas holds a BUILT card — i.e. the deterministic
@@ -1957,7 +2027,7 @@ List<ChatTurn> buildCreatorVisionTurns({
           'what to ask about in NEXT). Always produce the full structured '
           'profile.';
   return <ChatTurn>[
-    ChatTurn('system', kImageAnalysisPrompt),
+    ChatTurn('system', promptText('kartu.gambar', kImageAnalysisPrompt)),
     ChatTurn('user', userText, imageDataUrls: [imageDataUrl]),
   ];
 }
