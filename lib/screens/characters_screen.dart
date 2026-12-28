@@ -406,6 +406,8 @@ Future<void> _pickAndImportPersona(BuildContext context) async {
         // have (same id in JSON) doesn't clobber / collide with it.
         persona = Persona.fromJson(map);
         persona.id = newId('persona');
+        // Tanda 18+ harus dari pengguna sendiri, bukan dari file impor.
+        persona.isAdult = false;
       }
     } else {
       final card = parseCharaCardPng(bytes);

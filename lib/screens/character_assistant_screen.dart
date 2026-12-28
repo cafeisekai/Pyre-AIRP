@@ -4607,6 +4607,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         avatar: avatarUrl ?? existing.avatar,
         lorebookIds: List<String>.from(finalLorebookIds),
         gallery: List<String>.from(existing.gallery),
+        isAdult: existing.isAdult,
       );
       store.addPersona(created);
       store.markCreatorSessionSaved(id, created.id);
@@ -4639,6 +4640,7 @@ class _CharacterAssistantScreenState extends State<CharacterAssistantScreen> {
         gallery: List<String>.from(existing.gallery),
         createdAt: existing.createdAt,
         favorite: existing.favorite,
+        isAdult: existing.isAdult,
       );
       store.updatePersona(updated);
       store.markCreatorSessionSaved(id, updated.id);

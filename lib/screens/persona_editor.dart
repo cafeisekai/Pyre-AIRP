@@ -38,6 +38,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
   /// Completeness-gaps: inline error shown under the name field when the
   /// user tries to Save with a blank name (was a silent no-op).
   String? _nameError;
+  bool _isAdult = false;
   /// Wave CC: bound lorebook ids, mutated by LorebookBindingSection.
   late List<String> _lorebookIds;
   /// Wave CY.18.128: gallery refs, mutated by GalleryEditorSection.
@@ -54,6 +55,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
         TextEditingController(text: p?.dialogueExamples ?? '');
     _avatar = p?.avatar;
     _avatarOriginal = p?.avatarOriginal;
+    _isAdult = p?.isAdult ?? false;
     _lorebookIds = List<String>.from(p?.lorebookIds ?? const []);
     _gallery = List<String>.from(p?.gallery ?? const []);
     _isDefault = (p != null) &&
@@ -133,6 +135,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
         lorebookIds: List<String>.from(_lorebookIds),
         // Wave CY.18.128: persist the locally-edited gallery refs.
         gallery: List<String>.from(_gallery),
+        isAdult: _isAdult,
       );
       store.addPersona(persona);
     } else {
@@ -147,7 +150,8 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
         // Wave CC: in-place update keeps the rest of the persona intact.
         ..lorebookIds = List<String>.from(_lorebookIds)
         // Wave CY.18.128: in-place update of the gallery refs.
-        ..gallery = List<String>.from(_gallery);
+        ..gallery = List<String>.from(_gallery)
+        ..isAdult = _isAdult;
       store.updatePersona(persona);
     }
     if (_isDefault) store.setActivePersona(persona.id);
@@ -290,6 +294,15 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               },
             ),
             const SizedBox(height: 8),
+            SwitchListTile(
+              title: const Text('Persona ini berusia 18+'),
+              subtitle: const Text(
+                  'Mode adegan dewasa di preset bawaan hanya aktif bila semua tokoh dan persona di chat ditandai 18+.'),
+              value: _isAdult,
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              onChanged: (v) => setState(() => _isAdult = v),
+            ),
             CheckboxListTile(
               title: const Text('Jadikan persona default'),
               value: _isDefault,

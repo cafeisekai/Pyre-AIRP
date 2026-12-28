@@ -506,6 +506,13 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
   // scan below now macro-fills its window/keys with the same names the
   // prompt itself uses.
   final isPersonaParty = inputs.personaParty.length > 1;
+
+  final adultChat = isAdultChat(
+    chat: chat,
+    persona: persona,
+    personaParty: inputs.personaParty,
+    lookupCharacter: inputs.lookupCharacter,
+  );
   final personaUserName = isPersonaParty
       ? inputs.personaParty
           .map((p) => p.name)
@@ -658,7 +665,9 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
   // NOTE: {{wiAfter}} is NOT advertised (Pyre has no after-history lore slot).
   // We still scrub any legacy occurrence to '' below so old imported presets
   // that carried it don't leak the literal token into the prompt.
+  //   {{#dewasa}}...{{/dewasa}} (isi hanya dikirim bila [adultChat])
   String fill(String s) {
+    s = resolveAdultSections(s, adult: adultChat);
     // 1. Static substitutions first.
     //
     // Party mode: a preset with card markers (e.g. the locked default —
@@ -1299,6 +1308,34 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
   return ChatPromptResult(
       turns: filledTurns, segments: filledSegments, scan: scan);
 }
+
+final RegExp _adultSectionRegex = RegExp(
+  r'\{\{#dewasa\}\}\n?([\s\S]*?)\{\{/dewasa\}\}\n?',
+  caseSensitive: false,
+);
+
+/// Blok dewasa preset hanya dikirim bila SEMUA tokoh dan persona di chat
+/// ditandai 18+; tanpa persona, usia pemain dianggap tidak diketahui. Kartu
+/// pustaka didahulukan dari snapshot chat, supaya mengubah tandanya langsung
+/// berlaku di chat yang sudah ada.
+bool isAdultChat({
+  required Chat chat,
+  required Persona? persona,
+  required List<Persona> personaParty,
+  required Character? Function(String id) lookupCharacter,
+}) {
+  final personas = personaParty.length > 1 ? personaParty : [?persona];
+  return chat.characterIds.isNotEmpty &&
+      chat.characterIds.every((id) =>
+          (lookupCharacter(id) ?? chat.characterSnapshots[id])?.isAdult ??
+          false) &&
+      personas.isNotEmpty &&
+      personas.every((p) => p.isAdult);
+}
+
+/// Buka atau buang bagian `{{#dewasa}}...{{/dewasa}}` pada teks preset.
+String resolveAdultSections(String s, {required bool adult}) =>
+    s.replaceAllMapped(_adultSectionRegex, (m) => adult ? m.group(1)! : '');
 
 /// The template markers that splice LIVE card content (character / persona /
 /// lore) into a preset's system text via `fill()`. If a modular preset's

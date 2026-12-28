@@ -4362,7 +4362,15 @@ class _ChatScreenState extends State<ChatScreen> {
                       final activePreset = store.activePreset;
                       final presetMain = activePreset == null
                           ? ''
-                          : assemblePreset(activePreset).systemPrompt;
+                          : resolveAdultSections(
+                              assemblePreset(activePreset).systemPrompt,
+                              adult: isAdultChat(
+                                chat: chat,
+                                persona: persona,
+                                personaParty: fillPersonaParty,
+                                lookupCharacter: store.characterById,
+                              ),
+                            );
                       final sys = buildFillInOpenerPrompt(
                         responder: responder,
                         persona: persona,

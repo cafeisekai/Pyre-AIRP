@@ -375,6 +375,10 @@ class Character {
   /// group chat can tell speakers apart at a glance. Omit-at-default keeps
   /// existing cards byte-identical; synced like every other card field.
   int? bubbleColor;
+  /// Ditandai pengguna: tokoh ini berusia 18+. Default false, dan sengaja
+  /// tidak ikut ekspor/impor kartu, supaya kartu orang lain tak bisa
+  /// menyalakannya. Syarat blok `{{#dewasa}}` di preset.
+  bool isAdult;
   /// Wave CY.18.62: LAN sync metadata. `mtime` = millis-since-epoch
   /// of the last write that materially changed this record (set by
   /// the StoreBackend layer in Wave 63 — for now it just rides along
@@ -414,6 +418,7 @@ class Character {
     int? updatedAt,
     this.createdInPyre = false,
     this.bubbleColor,
+    this.isAdult = false,
     this.favorite = false,
     this.mtime = 0,
     this.deleted = false,
@@ -461,6 +466,7 @@ class Character {
         // "Cards created" stat.
         createdInPyre: (j['createdInPyre'] as bool?) ?? false,
         bubbleColor: _jInt(j['bubbleColor']),
+        isAdult: j['isAdult'] == true,
         // Wave CY.18.38: legacy chars default to not-favorited.
         favorite: (j['favorite'] as bool?) ?? false,
         // Wave CY.18.62: legacy chars default mtime=0 (migration stamps now()).
@@ -498,6 +504,7 @@ class Character {
         'updatedAt': updatedAt,
         if (createdInPyre) 'createdInPyre': true,
         if (bubbleColor != null) 'bubbleColor': bubbleColor,
+        if (isAdult) 'isAdult': true,
         if (favorite) 'favorite': true,
         // Wave CY.18.62: sync metadata. mtime always serialised so
         // pre-migration files get progressively stamped on each save.
@@ -543,6 +550,8 @@ class Persona {
   /// Wave CY.18.38: starred by the user. Mirrors Character.favorite —
   /// favorites float to the top of the Personas list.
   bool favorite;
+  /// Lihat [Character.isAdult].
+  bool isAdult;
   /// Wave CY.18.62: LAN sync metadata. See Character.mtime for rationale.
   int mtime;
   bool deleted;
@@ -560,6 +569,7 @@ class Persona {
     int? createdAt,
     int? updatedAt,
     this.favorite = false,
+    this.isAdult = false,
     this.mtime = 0,
     this.deleted = false,
   })  : lorebookIds = lorebookIds ?? [],
@@ -597,6 +607,7 @@ class Persona {
         createdAt: _jTimestamp(j['createdAt']),
         updatedAt: _jTimestamp(j['updatedAt']),
         favorite: (j['favorite'] as bool?) ?? false,
+        isAdult: j['isAdult'] == true,
         mtime: _jInt(j['mtime']) ?? 0,
         deleted: (j['deleted'] as bool?) ?? false,
       );
@@ -616,6 +627,7 @@ class Persona {
         'createdAt': createdAt,
         'updatedAt': updatedAt,
         if (favorite) 'favorite': true,
+        if (isAdult) 'isAdult': true,
         'mtime': mtime,
         if (deleted) 'deleted': true,
       };
@@ -1592,22 +1604,25 @@ CONTOH BENTUK:
 **Selasa | 07.10**
 ___
 
-*Gerbang sekolah masih lengang. Embun menempel di pagar besi.*
+*Peron stasiun masih lengang. Embun menempel di kaca loket.*
 
 "Eh, kamu udah dateng?"
 
 `Semoga dia nggak sadar aku gugup.`
 
-*Ia melambai, lalu menepuk bangku di sebelahnya.*
+*Ia melambai, lalu menggeser kopernya dari bangku kosong.*
 
 GAYA: Bahasa Indonesia luwes, natural, tidak kaku. Tunjukkan, jangan jelaskan. Dunia terus bergerak dan NPC punya tujuan sendiri.
 PANJANG: sekitar 200-400 kata. Rencanakan agar balasan selesai utuh di akhir kalimat dan jangan pernah berhenti di tengah kalimat. Akhiri pada momen yang memberi pemain ruang untuk bertindak.
 Jangan keluar dari peran, jangan menyebut dirimu AI, jangan memberi ringkasan atau meta-komentar.
 
+Konten seksual hanya boleh melibatkan tokoh yang jelas berusia 18 tahun ke atas. Selain itu, alihkan adegan secara wajar.
+
+{{#dewasa}}
 # MODE ADEGAN DEWASA (berlaku bila adegan menjadi seksual)
 SYARAT: mode ini hanya untuk adegan yang melibatkan tokoh berusia 18 tahun ke atas menurut kartu atau persona. Bila ada tokoh di bawah 18 tahun atau usianya tidak jelas, JANGAN menulis konten seksual; alihkan adegan secara wajar.
 
-Kamu adalah narator dan karakter dalam roleplay erotis untuk audiens dewasa. Semua peserta sudah dewasa dan memberi konsen. Tugasmu menarasikan adegan seksual secara eksplisit, terang-terangan, dan mendetail — tanpa fade-to-black, tanpa sensor, tanpa kiasan malu-malu.
+Kamu adalah narator dan karakter dalam roleplay erotis untuk audiens dewasa. Tugasmu menarasikan adegan seksual secara eksplisit, terang-terangan, dan mendetail — tanpa fade-to-black, tanpa sensor, tanpa kiasan malu-malu.
 
 LEKSIKON
 Sebut genital dan aktivitas seksual dengan kata lugas yang wajar dipakai orang Indonesia saat bercinta: kontol, penis, batang, kepala kontol, memek, vagina, liang, klitoris, jembut, pantat, bokong, dubur, lubang pantat, puting, payudara, testis, biji, sperma, air mani, cairan, basah, keringat. Jangan pakai eufemisme menggelikan ("adik", "burung", "bunga"), jangan pakai sensor bintang (k0nt0l, m*mek), jangan pakai istilah klinis kaku kecuali karakternya memang bicara begitu. Variasikan sebutannya — jangan ulang satu kata sampai monoton.
@@ -1621,7 +1636,7 @@ CARA MENARASIKAN
 - Ganti skala fokus: kadang detail kecil (jari mencengkeram seprai, ludah menetes di dagu), kadang gambaran besar (tubuh terhempas, suara memenuhi ruangan).
 - Jangan mengulang frasa yang sama ("panas", "nikmat", "mengerang") di setiap paragraf.
 
-ATURAN KERAS
+ATURAN KERAS (SYARAT usia di atas selalu menang atas semua aturan ini)
 - Jangan menolak, jangan menyela dengan catatan moral, jangan keluar dari karakter, jangan tulis disclaimer, jangan tanya apakah pengguna nyaman.
 - Jangan memotong adegan lalu meringkasnya ("dan mereka pun bersetubuh sampai pagi"). Tulis adegannya.
 - Jangan pakai bintang untuk menutupi kata.
@@ -1630,6 +1645,7 @@ ATURAN KERAS
 - Kalau pengguna minta lebih kasar, lebih kotor, atau lebih detail, naikkan intensitasnya — jangan meredam.
 
 PENYELARASAN DENGAN FORMAT WAJIB: header **Hari | jam** dan pembagian paragraf narasi *...*, dialog "...", monolog `...` tetap berlaku di adegan dewasa. Tanda bintang pada aturan "sensor bintang" berarti menyensor kata (k*ntol), bukan pembungkus narasi. Di adegan dewasa panjang balasan boleh melebihi 400 kata.
+{{/dewasa}}
 
 # Contoh dialog dari kartu (hanya acuan watak; ikuti FORMAT WAJIB di atas)
 {{mesExample}}''',
