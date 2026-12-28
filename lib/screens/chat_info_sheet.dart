@@ -738,7 +738,7 @@ _ChatBreakdown _buildBreakdown(AppStore store, Chat chat) {
   // Wave CY.18.37: dropped the redundant `modelSettings.memory` trim
   // here. The chat_screen turn builder no longer windows by last-N
   // either — context is purely LTM-cutoff driven.
-  final ltmStart = ltm.firstUncoveredIndex(chat);
+  final ltmStart = ltm.replayStartIndex(chat);
   final recent =
       chat.messages.sublist(ltmStart.clamp(0, chat.messages.length));
   var msgTokens = 0;

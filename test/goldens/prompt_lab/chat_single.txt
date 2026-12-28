@@ -167,6 +167,8 @@ The Vael is a vast, old fantasy world stitched together out of jungle, tundra, d
 ----------------------------------------
 [ltmRecap]
 Vesna found Ren dazed at the foot of the Sunken Gate and, against her better judgement, decided not to leave them to the jungle. They have edged together toward the Maw's cold throat.
+
+--- Pesan-pesan pertama di bawah sudah termasuk ringkasan ini. Bila berbeda, percayai pesannya. ---
 ----------------------------------------
 [liveSheet]
 --- Current state (authoritative; this overrides the character sheet wherever they conflict; everything else in the sheet still applies) ---
@@ -180,6 +182,8 @@ Vesna found Ren dazed at the foot of the Sunken Gate and, against her better jud
 --- end current state ---
 ----------------------------------------
 [history]
+user: I edge toward the cold breath coming up out of the Gate. "What IS that down there?"
+assistant: *Vesna catches my sleeve.* "The Maw doesn't answer questions. It just takes."
 user: [OOC - response direction, outside the scene]: keep Vesna wary but not unkind here
 user: "Then why are we standing at the edge of it?"
 ----------------------------------------

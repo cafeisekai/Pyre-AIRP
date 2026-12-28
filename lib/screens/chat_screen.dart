@@ -1673,7 +1673,7 @@ class _ChatScreenState extends State<ChatScreen> {
         // window from a prior retry, or (first attempt) the full post-recap
         // window length.
         final windowStart =
-            ltm.firstUncoveredIndex(chat).clamp(0, chat.messages.length);
+            ltm.replayStartIndex(chat).clamp(0, chat.messages.length);
         final fullWindowLen = chat.messages.length - windowStart;
         final currentWindowLen = _contextTrimWindow ?? fullWindowLen;
         final floor = contextTrimFloor(currentWindowLen);
@@ -2605,7 +2605,7 @@ class _ChatScreenState extends State<ChatScreen> {
           store.learnedContextLimits['${provider.id}|${provider.model}'];
       if (learnedLimitTokens != null && learnedLimitTokens > 0) {
         final windowStart =
-            ltm.firstUncoveredIndex(chat).clamp(0, chat.messages.length);
+            ltm.replayStartIndex(chat).clamp(0, chat.messages.length);
         final windowLen = chat.messages.length - windowStart;
         final estimated = _estimatePromptTokens(store, chat, character,
             persona, preset, windowStart);

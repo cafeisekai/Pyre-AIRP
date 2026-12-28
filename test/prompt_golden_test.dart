@@ -1180,6 +1180,14 @@ A quiet blacksmith with soot-stained hands.
 
 --- Story so far (recap) ---
 Alex arrived in town and struck up an easy rapport with Sera at the forge.
+
+--- Pesan-pesan pertama di bawah sudah termasuk ringkasan ini. Bila berbeda, percayai pesannya. ---
+===TURN===
+user
+Good morning, Sera.
+===TURN===
+assistant
+*Sera nods once.* "Morning."
 ===TURN===
 user
 Anything new today?

@@ -217,28 +217,58 @@ const int _kRecapMaxContinuations = 2;
 // cerita tiap checkpoint tetap diperlakukan seperti sebelumnya.
 const String kKnowledgeMarker = '## Siapa Tahu Apa';
 
-final RegExp _kKnowledgeHeading = RegExp(
-  r'^[ \t]*##[ \t]*Siapa Tahu Apa[ \t]*$',
+/// Heading catatan status: apa yang selesai, berlangsung, baru rencana, dan
+/// barang yang dimiliki. Prosa bab saja tak cukup: rencana mudah terbaca
+/// sebagai kejadian, dan barang kecil hilang saat bab lama dibuang.
+const String kStatusMarker = '## Status Cerita';
+
+/// Jumlah pesan terakhir yang SUDAH dirangkum tetapi tetap dikirim apa adanya,
+/// supaya model tidak kehilangan adegan yang sedang berjalan tepat setelah
+/// checkpoint.
+const int kRecapOverlapMessages = 8;
+
+final RegExp _kLedgerHeading = RegExp(
+  r'^[ \t]*#{1,3}[ \t]*\**(Status Cerita|Siapa Tahu Apa)\**[ \t]*:?[ \t]*$',
   multiLine: true,
   caseSensitive: false,
 );
 
-/// Hasil pemisahan ringkasan menjadi bagian cerita dan ledger pengetahuan.
+/// Hasil pemisahan ringkasan menjadi cerita, status, dan ledger pengetahuan.
 class KnowledgeSplit {
   final String story;
   final String ledger;
-  const KnowledgeSplit(this.story, this.ledger);
+  final String status;
+  const KnowledgeSplit(this.story, this.ledger, [this.status = '']);
 }
 
-/// PURE. Memisahkan [summary] pada heading `## Siapa Tahu Apa`. Tanpa heading
-/// → seluruh teks adalah cerita dan ledger kosong.
+/// PURE. Memisahkan [summary] pada heading [kStatusMarker] dan
+/// [kKnowledgeMarker], dalam urutan apa pun. Tanpa heading → seluruh teks
+/// adalah cerita.
 KnowledgeSplit splitKnowledge(String summary) {
-  final m = _kKnowledgeHeading.firstMatch(summary);
-  if (m == null) return KnowledgeSplit(summary.trim(), '');
+  final heads = _kLedgerHeading.allMatches(summary).toList();
+  if (heads.isEmpty) return KnowledgeSplit(summary.trim(), '');
+  var ledger = '', status = '';
+  for (var i = 0; i < heads.length; i++) {
+    final end = i + 1 < heads.length ? heads[i + 1].start : summary.length;
+    final text = summary.substring(heads[i].end, end).trim();
+    if (heads[i].group(1)!.toLowerCase().startsWith('status')) {
+      status = text;
+    } else {
+      ledger = text;
+    }
+  }
   return KnowledgeSplit(
-    summary.substring(0, m.start).trim(),
-    summary.substring(m.end).trim(),
-  );
+      summary.substring(0, heads.first.start).trim(), ledger, status);
+}
+
+/// PURE. Status terbaru yang tidak kosong (aturan sama dengan
+/// [newestKnowledgeLedger]).
+String newestStoryStatus(Iterable<MemoryCheckpoint> chronological) {
+  for (final c in chronological.toList().reversed) {
+    final s = splitKnowledge(c.summary).status;
+    if (s.isNotEmpty) return s;
+  }
+  return '';
 }
 
 /// PURE. Ledger terbaru yang tidak kosong dari [chronological] (terlama →
@@ -252,9 +282,28 @@ String newestKnowledgeLedger(Iterable<MemoryCheckpoint> chronological) {
   return '';
 }
 
+const String _kStatusInstruction =
+    '\n\nREQUIRED SECTION 1 — STORY STATUS. After the chapter text, add a '
+    'section that starts with the exact heading line `## Status Cerita` '
+    '(blank line before it), written in Bahasa Indonesia. It is a CUMULATIVE '
+    'record of the WHOLE story so far, true at the moment of the LAST message. '
+    'Use exactly these blocks, with short `- ` bullets: '
+    '`### Sudah terjadi` (completed events and established facts that still '
+    'matter later), `### Sedang berlangsung` (the scene right now: where '
+    'everyone is and which action is unfinished), `### Rencana (BELUM '
+    'terjadi)` (plans, promises and intentions not carried out yet), and '
+    '`### Barang & persediaan` (who owns what, how much is left, where it is '
+    'and when it was obtained; include everyday items such as food bought). '
+    'Write `- Tidak ada.` for an empty block. Be strict about the boundary: '
+    'getting ready to go somewhere is NOT having been there. An event belongs '
+    'in `Sudah terjadi` only if the messages show it actually happening. If a '
+    '"Previous story status" is provided, START from it: move a plan to '
+    '`Sudah terjadi` only once it happened, drop what no longer matters, and '
+    'KEEP every item still owned. Keep this section under about 300 words.';
+
 const String _kKnowledgeInstruction =
-    '\n\nADDITIONAL REQUIRED SECTION — KNOWLEDGE LEDGER. After the chapter '
-    'text, add a final section that starts with the exact heading line '
+    '\n\nREQUIRED SECTION 2 — KNOWLEDGE LEDGER. After the story status, '
+    'add a final section that starts with the exact heading line '
     '`## Siapa Tahu Apa` (blank line before it). It is a CUMULATIVE ledger '
     'of the WHOLE story so far, written in Bahasa Indonesia, tracking who '
     'knows what. The narrator is omniscient, but each character only knows '
@@ -467,6 +516,14 @@ String _buildSummariserBody({
       body.writeln(splitKnowledge(c.summary).story);
       body.writeln();
     }
+    final priorStatus = newestStoryStatus(priorContext);
+    if (priorStatus.isNotEmpty) {
+      body.writeln(
+          '## Previous story status (start from this; output the FULL updated '
+          'status under `$kStatusMarker`):');
+      body.writeln(priorStatus);
+      body.writeln();
+    }
     final priorLedger = newestKnowledgeLedger(priorContext);
     if (priorLedger.isNotEmpty) {
       body.writeln(
@@ -555,7 +612,9 @@ String resolveSystemPrompt({
       'that has not already occurred in the messages provided. Do NOT '
       'continue the scene or add anything that comes after the last '
       'message. RETELL what happened in the PAST tense — never continue '
-      'it. Within those limits, write it as flowing narrative prose (a '
+      'it. If the messages stop while something is only planned, being '
+      'prepared, or under way, say plainly that it has NOT happened yet. '
+      'Within those limits, write it as flowing narrative prose (a '
       '"story so far"), not a bulleted log and not a flat list of '
       'events. ';
   // Soft cap: convert memoryLimit (lines, loosely "words") into a word
@@ -583,7 +642,7 @@ String resolveSystemPrompt({
   // recap-not-continuation discipline is non-negotiable regardless of the
   // editable summary text.
   return '$antiContinuationBlock${body.replaceAll('{{words}}', words)}'
-      '$_kKnowledgeInstruction';
+      '$_kStatusInstruction$_kKnowledgeInstruction';
 }
 
 /// Returns true when [text] appears to end on a complete sentence, i.e.
@@ -700,8 +759,9 @@ ModelSettings _recapSettings(ModelSettings base) {
   // Patch 7: lantai dinaikkan ke 2048 — model penalar yang lolos mematikan
   // penalaran tetap butuh ruang; 1024 membuat bab terpotong lalu memicu
   // lanjutan yang berujung pikiran model tersimpan sebagai ringkasan.
-  if (base.maxTokens >= 2048) return base;
-  return ModelSettings.fromJson(base.toJson())..maxTokens = 2048;
+  // 4096: bab + status + ledger tidak muat di 2048.
+  if (base.maxTokens >= 4096) return base;
+  return ModelSettings.fromJson(base.toJson())..maxTokens = 4096;
 }
 
 /// Patch 7: provider khusus panggilan memori. Untuk OpenRouter, matikan
@@ -967,7 +1027,8 @@ Future<MemoryCheckpoint?> _generateCheckpointBody({
       accumulated = '$accumulated $trimmedChunk';
     }
 
-    final summary = accumulated.trim();
+    final summary = await _withMissingLedgers(accumulated.trim(),
+        provider: provider, settings: settings, turns: turns);
     // Patch 7: tolak ringkasan terpotong / berisi pikiran model.
     final badReason = recapInvalidReason(summary);
     if (badReason != null) {
@@ -987,6 +1048,59 @@ Future<MemoryCheckpoint?> _generateCheckpointBody({
     MemoryErrors.record('generateCheckpoint', e);
     return null;
   }
+}
+
+/// Model murah kadang berhenti setelah bab cerita. Minta sekali lagi HANYA
+/// catatan yang hilang; gagal di sini tidak membatalkan checkpoint.
+Future<String> _withMissingLedgers(
+  String summary, {
+  required ApiProvider provider,
+  required ModelSettings settings,
+  required List<ChatTurn> turns,
+}) async {
+  final missing = missingLedgers(summary);
+  if (missing.isEmpty) return summary;
+  try {
+    final extra = (await _completeRecapSanitized(
+      provider: provider,
+      settings: _recapSettings(settings),
+      messages: [
+        ...turns,
+        ChatTurn('assistant', summary),
+        ChatTurn(
+            'user',
+            'Bagian wajib ini belum ada: ${missing.join(' dan ')}. Tulis HANYA '
+                'bagian itu, diawali heading persisnya, sesuai aturan di atas.'),
+      ],
+    ))
+        .trim();
+    return mergeMissingLedgers(summary, extra);
+  } catch (e) {
+    MemoryErrors.record('generateCheckpoint(catatan)', e);
+    return summary;
+  }
+}
+
+/// PURE. Heading catatan wajib yang belum ada (atau kosong) di [summary].
+List<String> missingLedgers(String summary) {
+  final s = splitKnowledge(summary);
+  return [
+    if (s.status.isEmpty) kStatusMarker,
+    if (s.ledger.isEmpty) kKnowledgeMarker,
+  ];
+}
+
+/// PURE. Tambahkan catatan yang hilang dari [extra]; teks lain di [extra]
+/// (basa-basi, bab yang diulang) dibuang.
+String mergeMissingLedgers(String summary, String extra) {
+  final have = splitKnowledge(summary), add = splitKnowledge(extra);
+  final status = have.status.isNotEmpty ? have.status : add.status;
+  final ledger = have.ledger.isNotEmpty ? have.ledger : add.ledger;
+  return [
+    have.story,
+    if (status.isNotEmpty) '$kStatusMarker\n$status',
+    if (ledger.isNotEmpty) '$kKnowledgeMarker\n$ledger',
+  ].join('\n\n');
 }
 
 /// Re-runs the LLM call for an existing checkpoint, keeping its anchor
@@ -1073,7 +1187,10 @@ Future<MemoryCheckpoint?> _regenerateCheckpointBody({
       settings: _recapSettings(settings),
       messages: turns,
     );
-    final summary = out.trim();
+    final summary = out.trim().isEmpty
+        ? ''
+        : await _withMissingLedgers(out.trim(),
+            provider: provider, settings: settings, turns: turns);
     if (summary.isEmpty) {
       MemoryErrors.record(
         'regenerateCheckpoint',
@@ -1193,11 +1310,20 @@ String buildRecapBlock(Chat chat) {
     charBudget: kRecapCharBudget,
     alwaysWholeNewest: _kRecapAlwaysWholeNewest,
   );
+  final status = newestStoryStatus(valid);
   final ledger = newestKnowledgeLedger(valid);
-  return ledger.isEmpty
-      ? story
-      : '$story\n\n--- Siapa Tahu Apa (pengetahuan tiap tokoh; patuhi) ---\n'
-          '$ledger';
+  return [
+    story,
+    if (status.isNotEmpty)
+      '--- Status Cerita (yang ada di Rencana BELUM terjadi) ---\n$status',
+    if (ledger.isNotEmpty)
+      '--- Siapa Tahu Apa (pengetahuan tiap tokoh; patuhi) ---\n$ledger',
+    // Pesan awal di riwayat sudah termuat di ringkasan; tanpa catatan ini
+    // model bisa mengira adegannya terulang.
+    if (replayStartIndex(chat) < firstUncoveredIndex(chat))
+      '--- Pesan-pesan pertama di bawah sudah termasuk ringkasan ini. Bila '
+          'berbeda, percayai pesannya. ---',
+  ].join('\n\n');
 }
 
 /// PURE. Catatan jam cerita terakhir, atau '' bila belum ada header jam.
@@ -1290,3 +1416,10 @@ int firstUncoveredIndex(Chat chat) {
   if (valid.isEmpty) return 0;
   return valid.last.anchorMessageIdx + 1;
 }
+
+/// Indeks pesan pertama yang dikirim apa adanya: [firstUncoveredIndex] mundur
+/// [kRecapOverlapMessages]. Nilainya tetap sampai checkpoint berikutnya, jadi
+/// awal riwayat stabil dan cache prefix provider tetap kena.
+int replayStartIndex(Chat chat) =>
+    (firstUncoveredIndex(chat) - kRecapOverlapMessages)
+        .clamp(0, chat.messages.length);

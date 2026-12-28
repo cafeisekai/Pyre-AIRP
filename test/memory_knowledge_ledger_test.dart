@@ -64,6 +64,72 @@ void main() {
         'Ledger.');
   });
 
+  group('Status Cerita', () {
+    const full = 'Bab.\n\n$kStatusMarker\n### Rencana (BELUM terjadi)\n'
+        '- Makan di warung.\n### Barang & persediaan\n- Kopi bubuk 1 kg.\n\n'
+        '$kKnowledgeMarker\n- Tahu: kopi.';
+
+    test('terpisah dari cerita dan ledger, urutan bebas', () {
+      final a = splitKnowledge(full);
+      expect(a.story, 'Bab.');
+      expect(a.status, contains('Kopi bubuk 1 kg.'));
+      expect(a.status, isNot(contains('Tahu:')));
+      expect(a.ledger, '- Tahu: kopi.');
+      final b = splitKnowledge(
+          'Bab.\n\n$kKnowledgeMarker\nL.\n\n**x**\n## **Status Cerita**\nS.');
+      expect(b.status, 'S.');
+      expect(b.ledger, startsWith('L.'));
+    });
+
+    test('status terbaru saja yang masuk recap', () {
+      final recap = buildRecapBlock(_chat([
+        _cp('a', 0, 'Satu.\n\n$kStatusMarker\nLAMA.'),
+        _cp('b', 1, full),
+      ], ['a', 'b']));
+      expect(recap, startsWith('Satu.\n\nBab.'));
+      expect(recap, contains('yang ada di Rencana BELUM terjadi'));
+      expect(recap, contains('Kopi bubuk 1 kg.'));
+      expect(recap, isNot(contains('LAMA.')));
+    });
+
+    test('perangkum diberi status lama dan aturan rencana', () {
+      final body = buildSummariserBodyForTest(
+          chat: _chat([], ['a', 'b']),
+          startExclusive: 0,
+          endInclusive: 1,
+          priorContext: [_cp('a', 0, full)]);
+      expect(body, contains('Previous story status'));
+      expect(body, contains('Kopi bubuk 1 kg.'));
+      final sys = resolveSystemPrompt(
+          hasPriorContext: true,
+          memorySettings: MemorySettings(summaryPrompt: 'Prompt sendiri.'));
+      expect(sys, contains('Prompt sendiri.'));
+      expect(sys, contains(kStatusMarker));
+      expect(sys, contains('has NOT happened yet'));
+    });
+
+    test('catatan yang hilang dilengkapi tanpa mengubah bab', () {
+      expect(missingLedgers(full), isEmpty);
+      expect(missingLedgers('Bab.'), [kStatusMarker, kKnowledgeMarker]);
+      final merged = mergeMissingLedgers('Bab.\n\n$kKnowledgeMarker\nASLI.',
+          'Tentu, ini dia:\n\n$kStatusMarker\nBARU.\n\n$kKnowledgeMarker\nLAIN.');
+      final s = splitKnowledge(merged);
+      expect([s.story, s.status, s.ledger], ['Bab.', 'BARU.', 'ASLI.']);
+      expect(mergeMissingLedgers('Bab.', 'maaf'), 'Bab.');
+    });
+  });
+
+  test('pesan terakhir sebelum checkpoint tetap dikirim', () {
+    final replies = [for (var i = 0; i < 20; i++) 'Pesan $i.'];
+    final chat = _chat([_cp('a', 19, 'Bab.')], replies);
+    expect(replayStartIndex(chat), 20 - kRecapOverlapMessages);
+    expect(buildRecapBlock(chat), contains('sudah termasuk ringkasan'));
+    final short = _chat([_cp('a', 1, 'Bab.')], ['a', 'b']);
+    expect(replayStartIndex(short), 0);
+    expect(replayStartIndex(_chat([], replies)), 0);
+    expect(replayStartIndex(chat..memoryEnabled = false), 0);
+  });
+
   group('recapInvalidReason', () {
     test('cerita utuh diterima', () {
       expect(recapInvalidReason(_story), isNull);

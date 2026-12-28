@@ -50,7 +50,8 @@ void main() {
         createdAt: 0,
         updatedAt: 0,
       );
-      expect(buildRecapBlock(chat), 'Opening chapter.\n\nSecond chapter.');
+      expect(buildRecapBlock(chat),
+          startsWith('Opening chapter.\n\nSecond chapter.\n\n--- Pesan'));
     });
   });
 

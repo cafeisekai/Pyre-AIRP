@@ -83,9 +83,9 @@ void main() {
   group('jam cerita tidak merusak prefix', () {
     test('system + riwayat giliran lama adalah prefix giliran baru', () {
       final before = _turns(4), after = _turns(6);
-      // before = [system, m1, m2, m3, jam, post-history]
+      // before = [system, m0, m1, m2, m3, jam, post-history]
       final stable = before.takeWhile((t) => !t.content.contains('Waktu cerita'));
-      expect(stable.length, 4);
+      expect(stable.length, 5);
       var i = 0;
       for (final t in stable) {
         expect('${after[i].role}|${after[i].content}', '${t.role}|${t.content}');
@@ -105,7 +105,7 @@ void main() {
     test('recap lewat {{summary}} tetap mendapat catatan jam', () {
       final turns = _turns(6,
           preset: Preset(id: 'x', name: 'x', mainPrompt: 'Cerita: {{summary}}'));
-      expect(turns.first.content, 'Cerita: Bab pertama.');
+      expect(turns.first.content, startsWith('Cerita: Bab pertama.'));
       expect(turns.last.content, contains('Senin | 07.25'));
     });
 

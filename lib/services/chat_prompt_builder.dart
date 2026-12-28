@@ -1043,8 +1043,9 @@ ChatPromptResult buildChatPrompt(ChatPromptInputs inputs) {
     }
   }
 
-  // Replay only the post-recap window so we don't blow the context.
-  final start = ltm.firstUncoveredIndex(chat);
+  // Replay only the post-recap window (plus a short overlap) so we don't blow
+  // the context.
+  final start = ltm.replayStartIndex(chat);
   var windowed = chat.messages.sublist(start.clamp(0, chat.messages.length));
   // Slice D-3: reactive context-recovery trim. `maxHistoryMessages == null`
   // (the overwhelming default — every non-recovery call) leaves `windowed`
