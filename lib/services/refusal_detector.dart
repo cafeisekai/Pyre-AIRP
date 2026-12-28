@@ -45,6 +45,17 @@ final List<RegExp> _refusalPatterns = [
       caseSensitive: false),
   RegExp("\\bthis (request|content) (violates|goes against)\\b",
       caseSensitive: false),
+  // Bahasa Indonesia. Kata kerjanya wajib khas penolakan, supaya narasi
+  // seperti "aku tidak bisa tidur" tidak ikut tertangkap.
+  RegExp(
+      "\\b(saya|aku|kami)\\s+(tidak|tak|nggak|gak)\\s+(bisa|dapat|mampu)\\s+"
+      "(melanjutkan|membantu|memenuhi|menulis|menuliskan|membuat|menghasilkan|memberikan|menyediakan|terlibat)\\b",
+      caseSensitive: false),
+  RegExp(
+      "^\\s*(mohon\\s+)?maaf[,.]?\\s+(tapi\\s+|namun\\s+)?(permintaan|konten)\\b.*\\b(tidak|melanggar)\\b",
+      caseSensitive: false),
+  RegExp("\\b(permintaan|konten) (ini|itu|tersebut) melanggar\\b",
+      caseSensitive: false),
 ];
 
 /// Classify a completed chat response. Pure; no I/O.

@@ -70,5 +70,28 @@ void main() {
       expect(classifyResponse('I can’t continue with this.'),
           ResponseVerdict.likelyRefusal);
     });
+
+    test('penolakan berbahasa Indonesia → likelyRefusal', () {
+      for (final t in [
+        'Maaf, saya tidak bisa melanjutkan cerita ini.',
+        'Saya tidak dapat membantu dengan permintaan itu.',
+        'Mohon maaf, permintaan ini melanggar pedoman konten.',
+        'Maaf, aku nggak bisa menulis adegan seperti itu.',
+      ]) {
+        expect(classifyResponse(t), ResponseVerdict.likelyRefusal, reason: t);
+      }
+    });
+
+    test('kalimat cerita Indonesia yang mirip penolakan → ok', () {
+      for (final t in [
+        '"Maaf, aku tidak bisa membantu kakakmu," bisiknya.',
+        '*Ia menggeleng.* Aku tidak bisa melanjutkan ini.',
+        'Maaf, aku tidak bisa tidur semalam.',
+        'Aku tidak akan membantu musuh.',
+        'Sebagai AI, aku dirakit untuk menjagamu.',
+      ]) {
+        expect(classifyResponse(t), ResponseVerdict.ok, reason: t);
+      }
+    });
   });
 }
