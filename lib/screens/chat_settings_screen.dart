@@ -88,7 +88,7 @@ class ChatSettingsScreen extends StatelessWidget {
             ),
             _HubRow(
               icon: LucideIcons.listChecks,
-              title: 'Live Sheet',
+              title: 'Progres tokoh',
               subtitle: 'Lacak status terkini tiap karakter.',
               builder: (_) => const LiveSheetSettingsScreen(),
             ),

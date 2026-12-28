@@ -1,9 +1,13 @@
 // Live Sheet — pure functions + LLM orchestration (Wave CY.18.171-172).
 
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 
 import '../models/models.dart';
 import 'chat_api.dart';
+import 'creator_render.dart' show decomposeDescription;
+import 'creator_schema.dart' show CreatorMode;
 import 'memory.dart'
     show computePathHash, computeContentHash, computeContentHashesAtAnchors;
 
@@ -19,9 +23,9 @@ import 'memory.dart'
 ///
 /// This is the **service-level** guard for the same class of bug memory.dart's
 /// C1 fixed: before this, `chat_screen.dart`'s `_liveSheetUpdating` and
-/// `live_sheet_screen.dart`'s `_updating` were two INDEPENDENT widget-local
+/// `progress_screen.dart`'s `_updating` were two INDEPENDENT widget-local
 /// latches that can't see each other — a background auto-update (chat_screen)
-/// and a manual "Update state now" (live_sheet_screen) could both read the
+/// and a manual "Update state now" (progress_screen) could both read the
 /// same base snapshot and apply two divergent deltas concurrently.
 ///
 /// Both call sites now honour the sentinel return value: a null return while
@@ -152,6 +156,12 @@ LiveSheetDelta parseLiveSheetDelta(String raw) {
 
 String _lsNorm(String s) => s.trim().toLowerCase();
 
+/// Kunci fakta "Kunci: nilai" di bagian yang berkunci; selain itu null.
+String? factKey(LiveSheetSection section, String text) {
+  final i = text.indexOf(':');
+  return !section.keyed || i <= 0 ? null : _lsNorm(text.substring(0, i));
+}
+
 /// Strips a single trailing parenthetical (e.g. `" (the user / {{user}})"`)
 /// from an entity name a model may have echoed back decorated.
 final RegExp _lsTrailingParen = RegExp(r'\s*\(.*\)\s*$');
@@ -244,6 +254,14 @@ LiveSheetSnapshot applyLiveSheetDelta({
 
     final list = entity.sections[op.section]!;
     if (op.isAdd) {
+      final key = factKey(op.section, op.text);
+      if (key != null) {
+        final i = list.indexWhere((f) => factKey(op.section, f.text) == key);
+        if (i >= 0) {
+          if (!list[i].locked) list[i] = LiveSheetFact(text: op.text);
+          continue;
+        }
+      }
       // Dedup by normalized text
       if (!list.any((f) => _lsNorm(f.text) == _lsNorm(op.text))) {
         list.add(LiveSheetFact(text: op.text));
@@ -369,6 +387,13 @@ int turnsSinceActiveSnapshot(Chat chat) {
   }
   return count;
 }
+
+/// True bila isi kedua snapshot sama. Pemeriksaan tanpa perubahan tetap
+/// menghasilkan snapshot baru, supaya pesan yang sama tidak dikirim lagi ke
+/// model di setiap giliran berikutnya.
+bool sameLiveSheetFacts(LiveSheetSnapshot a, LiveSheetSnapshot b) =>
+    jsonEncode([for (final e in a.entities) e.toJson()]) ==
+    jsonEncode([for (final e in b.entities) e.toJson()]);
 
 bool shouldUpdateLiveSheet(Chat chat, LiveSheetSettings settings) {
   if (!chat.liveSheetEnabled) return false;
@@ -544,31 +569,73 @@ ModelSettings _liveSheetSettings(ModelSettings base) {
 // TASK 13: buildUpdateBody (PURE)
 // ---------------------------------------------------------------------------
 
-/// Serializes the current snapshot state (with [LOCKED] tags) plus every
-/// message since the anchor into a single body string for the update prompt.
-String buildUpdateBody({required Chat chat, required LiveSheetSnapshot active}) {
+/// Keadaan sekarang tiap entitas, dengan tanda [LOCKED].
+String _stateLines(LiveSheetSnapshot active) {
   final buf = StringBuffer();
-  buf.writeln('## Tracked entities and their CURRENT state:');
   for (final e in active.entities) {
-    // Wave CY.18.244: keep the ENTITY label a BARE name so the model echoes it
-    // verbatim in its delta ops. The "this is the user" hint is a SEPARATE
-    // annotation line — folding it into the name decorated the user entity and
-    // caused the update pass to mis-match (no exact-name hit) → duplicate the
-    // user as a brand-new NPC.
+    // Nama polos di baris ENTITY supaya model menyalinnya persis; keterangan
+    // pengguna di baris terpisah.
     buf.writeln('ENTITY: ${e.name}');
     if (e.kind == LiveSheetEntityKind.user) {
       buf.writeln(
           '  (this entity is the user / {{user}} — when reporting changes for them, use the exact name "${e.name}")');
     }
     for (final s in LiveSheetSection.values) {
-      final facts = e.sections[s]!;
-      if (facts.isEmpty) continue;
-      for (final f in facts) {
+      for (final f in e.sections[s]!) {
         buf.writeln('  ${s.label}: ${f.text}${f.locked ? '  [LOCKED]' : ''}');
       }
     }
   }
-  buf.writeln();
+  return buf.toString();
+}
+
+/// Heading catatan progres di balasan checkpoint.
+const String kProgressMarker = '## Progres';
+
+/// Tambahan pada permintaan checkpoint supaya progres ikut dicatat dalam
+/// panggilan yang sama. Null bila checkpoint tidak mencakup semua pesan yang
+/// belum tercatat, atau pelacakan mati.
+String? progressRequest(Chat chat, LiveSheetSettings settings,
+    {required int lastCheckpointAnchor}) {
+  if (!chat.liveSheetEnabled || settings.autoEvery <= 0) return null;
+  final active = activeLiveSheetSnapshot(chat);
+  if (active == null || !liveSheetHasNewMessages(chat)) return null;
+  if (_lsAnchorIdx(chat, active) < lastCheckpointAnchor) return null;
+  return 'Setelah semua bagian di atas selesai, tambahkan SATU bagian terakhir '
+      'dengan heading persis `$kProgressMarker`, berisi perubahan keadaan '
+      'tokoh menurut aturan ini:\n${settings.updatePrompt}\n\n'
+      'Keadaan sekarang:\n${_stateLines(active)}';
+}
+
+/// Snapshot baru dari bagian [reply] di checkpoint; null bila tidak terbaca.
+/// [chat] masih harus berada di cabang yang sama dengan [anchorIdx].
+LiveSheetSnapshot? progressFromCheckpoint(Chat chat, String reply,
+    {required int anchorIdx,
+    required String pathHash,
+    required String contentHash}) {
+  final active = activeLiveSheetSnapshot(chat);
+  final delta = parseLiveSheetDelta(reply);
+  if (active == null || (!delta.noChange && delta.ops.isEmpty)) return null;
+  if (anchorIdx >= chat.messages.length ||
+      _lsAnchorIdx(chat, active) >= anchorIdx ||
+      computePathHash(chat.messages, anchorIdx) != pathHash) {
+    return null;
+  }
+  return applyLiveSheetDelta(
+    prev: active,
+    delta: delta,
+    anchorMessageId: chat.messages[anchorIdx].id,
+    pathHash: pathHash,
+    contentHash: contentHash,
+  );
+}
+
+/// Serializes the current snapshot state (with [LOCKED] tags) plus every
+/// message since the anchor into a single body string for the update prompt.
+String buildUpdateBody({required Chat chat, required LiveSheetSnapshot active}) {
+  final buf = StringBuffer();
+  buf.writeln('## Tracked entities and their CURRENT state:');
+  buf.writeln(_stateLines(active));
   buf.writeln('## Most recent messages (report only significant, durable changes since the state above):');
   final anchorIdx = chat.messages.indexWhere((m) => m.id == active.anchorMessageId);
   for (var i = anchorIdx + 1; i < chat.messages.length; i++) {
@@ -606,7 +673,7 @@ Future<LiveSheetSnapshot?> generateLiveSheetUpdate({
   LiveSheetSettings? liveSheetSettings,
 }) async {
   // LS-2: service-level per-chat lock. Both the auto path (chat_screen) and
-  // the manual path (live_sheet_screen) call this function; their separate
+  // the manual path (progress_screen) call this function; their separate
   // per-widget `_liveSheetUpdating` / `_updating` latches can't see each
   // other. Acquiring here prevents a concurrent call from a DIFFERENT screen
   // from reading the same base snapshot and applying a divergent delta.
@@ -684,7 +751,8 @@ Future<LiveSheetSnapshot?> _generateLiveSheetUpdateBody({
       return null;
     }
     final delta = parseLiveSheetDelta(out);
-    if (delta.noChange || delta.ops.isEmpty) return null;
+    // Balasan tanpa satu pun baris yang terbaca bukan "tidak ada perubahan".
+    if (!delta.noChange && delta.ops.isEmpty) return null;
     // LS-1 (C2 race): re-resolve by id against the CURRENT message/snapshot
     // state rather than trusting the pre-await index/object. Bail (discard
     // the result) if the branch changed underneath us — applying it would
@@ -968,4 +1036,96 @@ void reanchorSnapshotToLatest(Chat chat, LiveSheetSnapshot snapshot) {
   // the content fingerprint MUST move with it — otherwise it would cover the
   // wrong prefix and immediately invalidate the re-anchored snapshot.
   snapshot.contentHash = computeContentHash(chat.messages, idx);
+}
+
+// ---------------------------------------------------------------------------
+// Riwayat perubahan untuk tab Progres (tanpa panggilan model)
+// ---------------------------------------------------------------------------
+
+/// Perubahan satu entitas pada satu titik cerita.
+typedef ProgressChange = ({
+  int messageIndex,
+  LiveSheetSection section,
+  String? before,
+  String? after,
+});
+
+/// Perubahan [name] di cabang yang sedang dibuka, terbaru dulu. Isi awal
+/// (snapshot pertama yang memuat entitas ini) tidak dihitung sebagai perubahan.
+List<ProgressChange> progressHistory(Chat chat, String name) {
+  final active = activeLiveSheetSnapshot(chat);
+  if (active == null) return const [];
+  final end = _lsAnchorIdx(chat, active);
+  final chain = <(int, LiveSheetSnapshot)>[];
+  for (final s in chat.liveSheetSnapshots) {
+    final i = _lsAnchorIdx(chat, s);
+    if (i < 0 || i > end) continue;
+    if (s.pathHash.isNotEmpty && s.pathHash != computePathHash(chat.messages, i)) {
+      continue;
+    }
+    // Pada pesan yang sama, yang ditambahkan belakangan yang berlaku.
+    chain
+      ..removeWhere((c) => c.$1 == i)
+      ..add((i, s));
+  }
+  chain.sort((a, b) => a.$1.compareTo(b.$1));
+
+  final out = <ProgressChange>[];
+  LiveSheetEntity? prev;
+  for (final (i, snap) in chain) {
+    final now = snap.entities
+        .where((e) => _lsNorm(e.name) == _lsNorm(name))
+        .firstOrNull;
+    if (now == null) continue;
+    if (prev != null && prev.hasAnyFact) {
+      for (final s in LiveSheetSection.values) {
+        final was = [for (final f in prev.sections[s]!) f.text];
+        final are = [for (final f in now.sections[s]!) f.text];
+        final gone = [for (final t in was) if (!are.contains(t)) t];
+        for (final t in are) {
+          if (was.contains(t)) continue;
+          final key = factKey(s, t);
+          final old = key == null
+              ? null
+              : gone.where((g) => factKey(s, g) == key).firstOrNull;
+          gone.remove(old);
+          out.add((messageIndex: i, section: s, before: old, after: t));
+        }
+        for (final t in gone) {
+          out.add((messageIndex: i, section: s, before: t, after: null));
+        }
+      }
+    }
+    prev = now;
+  }
+  return out.reversed.toList();
+}
+
+/// Nilai profil yang sudah tertulis di kartu, untuk baris yang belum dilacak.
+/// Hanya tampil di layar; kartunya sendiri sudah dikirim ke model.
+Map<String, String> profileFromCard(String description) {
+  String? first(String pattern) {
+    final m = RegExp(pattern, caseSensitive: false).firstMatch(description);
+    return m?[1]?.trim();
+  }
+
+  final age = first(r'\b(?:berusia|berumur|usia|umur|aged?)\b[^\n]{0,40}?\b(\d{1,4})\b') ??
+      first(r'\b(\d{1,4})[ -]?(?:years?[ -]old|yo)\b');
+  final height = first(r'\b(\d{2,3}) ?cm\b');
+  final weight = first(r'\b(\d{2,3}) ?kg\b');
+  final sections = decomposeDescription(description, CreatorMode.character);
+  String? short(String key) {
+    final t = sections[key]?.split(RegExp(r'(?<=[.;])\s|\n')).first.trim();
+    return t == null || t.isEmpty || t.length > 90
+        ? null
+        : t.replaceFirst(RegExp(r'\.$'), '');
+  }
+
+  return {
+    'Umur': ?(age == null ? null : '$age tahun'),
+    'Tinggi': ?(height == null ? null : '$height cm'),
+    'Berat': ?(weight == null ? null : '$weight kg'),
+    'Pendidikan': ?short('educationLevel'),
+    'Tempat tinggal': ?short('livingSpace'),
+  };
 }

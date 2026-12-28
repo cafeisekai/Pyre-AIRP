@@ -53,7 +53,7 @@ import 'chat_picker_screens.dart';
 import 'chat_tree_screen.dart';
 import 'customize_chat_sheet.dart';
 import 'group_lorebooks_sheet.dart';
-import 'live_sheet_screen.dart';
+import 'progress_screen.dart';
 import 'memory_screen.dart';
 import 'presets_screen.dart';
 import 'script_screen.dart';
@@ -2035,6 +2035,12 @@ class _ChatScreenState extends State<ChatScreen> {
     }
     final provider = store.chatPrimaryProvider(chat);
     if (provider == null) return;
+    // Progres tokoh ikut di panggilan yang sama; bila model melewatkannya,
+    // _maybeAutoLiveSheetUpdate setelah ini yang mencatatnya.
+    final progress = lsheet.isLiveSheetInFlight(chat.id)
+        ? null
+        : lsheet.progressRequest(chat, store.liveSheetSettings,
+            lastCheckpointAnchor: decision.lastAnchor);
     _summarising = true;
     try {
       final ckpt = await ltm.generateCheckpoint(
@@ -2046,6 +2052,19 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         settings: store.modelSettings,
         memorySettings: store.memorySettings,
+        extra: progress == null
+            ? null
+            : (
+                heading: lsheet.kProgressMarker,
+                request: progress,
+                onReply: (reply, c) {
+                  final snap = lsheet.progressFromCheckpoint(chat, reply,
+                      anchorIdx: c.anchorMessageIdx,
+                      pathHash: c.pathHash,
+                      contentHash: c.contentHash);
+                  if (snap != null) lsheet.appendLiveSheetSnapshot(chat, snap);
+                },
+              ),
       );
       if (ckpt == null) {
         // SILENT breadcrumb: the checkpoint did not materialise. The reason
@@ -2135,7 +2154,7 @@ class _ChatScreenState extends State<ChatScreen> {
         // on normal no-change cycles. (Mirrors the Wave 160 memory SnackBar.)
         //
         // LS-2 (service-level lock): when generateLiveSheetUpdate returned null
-        // because a MANUAL update/seed (from LiveSheetScreen) is already in
+        // because a MANUAL update/seed (from ProgressScreen) is already in
         // flight for this chat, the lock is still held and LiveSheetErrors has
         // NO new entry for this call — so the failure toast would be
         // misleading. Skip it; the manual path's own UI already covers the
@@ -2149,7 +2168,7 @@ class _ChatScreenState extends State<ChatScreen> {
               .replaceFirst(RegExp(r'^generateLiveSheetUpdate failed: '), '');
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(
-              'Pembaruan Live Sheet gagal — $reason. Akan terus mencoba saat kamu chat.',
+              'Progres gagal diperbarui: $reason. Dicoba lagi saat kamu chat.',
               style: TextStyle(fontSize: 13, color: EmberColors.onErrorBox),
               maxLines: 4,
               overflow: TextOverflow.ellipsis,
@@ -2956,23 +2975,6 @@ class _ChatScreenState extends State<ChatScreen> {
                       Navigator.pop(sheet);
                       Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => MemoryScreen(chatId: chat.id),
-                      ));
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(LucideIcons.listChecks),
-                    title: const Text('Live Sheet'),
-                    subtitle: Text(
-                      chat.liveSheetEnabled
-                          ? 'Aktif — melacak status entitas.'
-                          : 'Nonaktif — pelacakan status dimatikan untuk chat ini.',
-                      style: TextStyle(
-                          color: EmberColors.textMid, fontSize: 12),
-                    ),
-                    onTap: () {
-                      Navigator.pop(sheet);
-                      Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => LiveSheetScreen(chatId: chat.id),
                       ));
                     },
                   ),
@@ -5125,6 +5127,12 @@ class _ChatScreenState extends State<ChatScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            icon: const Icon(LucideIcons.chartNoAxesColumnIncreasing),
+            tooltip: 'Progres',
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => ProgressScreen(chatId: chat.id))),
+          ),
           IconButton(
             icon: Icon(phaseIcon(storyTime?.phase)),
             tooltip: 'Majukan waktu',

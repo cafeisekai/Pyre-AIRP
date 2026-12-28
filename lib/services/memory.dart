@@ -876,6 +876,7 @@ Future<MemoryCheckpoint?> generateCheckpoint({
   required ApiProvider provider,
   required ModelSettings settings,
   MemorySettings? memorySettings,
+  CheckpointExtra? extra,
 }) async {
   // C1: service-level per-chat lock. Both the auto path (chat_screen) and the
   // manual path (memory_screen) call this function; their separate per-screen
@@ -894,10 +895,36 @@ Future<MemoryCheckpoint?> generateCheckpoint({
       provider: provider,
       settings: settings,
       memorySettings: memorySettings,
+      extra: extra,
     );
   } finally {
     _checkpointInFlight.remove(chat.id);
   }
+}
+
+/// Catatan lain yang ditumpangkan pada panggilan checkpoint: [request] ikut di
+/// akhir permintaan, dan isi bagian [heading] diserahkan ke [onReply], tidak
+/// ikut disimpan di ringkasan.
+typedef CheckpointExtra = ({
+  String heading,
+  String request,
+  void Function(String reply, MemoryCheckpoint checkpoint) onReply,
+});
+
+/// PURE. Pisahkan bagian [heading] (sampai heading berikutnya) dari [text].
+({String rest, String section}) splitSection(String text, String heading) {
+  final name = RegExp.escape(heading.replaceFirst(RegExp(r'^#+\s*'), ''));
+  final m = RegExp('^[#* ]*$name[:* ]*\$', multiLine: true, caseSensitive: false)
+      .firstMatch(text);
+  if (m == null) return (rest: text, section: '');
+  final next =
+      RegExp(r'^#{1,6} ', multiLine: true).firstMatch(text.substring(m.end));
+  final end = next == null ? text.length : m.end + next.start;
+  return (
+    rest: '${text.substring(0, m.start).trimRight()}\n\n${text.substring(end)}'
+        .trim(),
+    section: text.substring(m.end, end).trim(),
+  );
 }
 
 /// Internal body of [generateCheckpoint] — called only while the per-chat
@@ -907,6 +934,7 @@ Future<MemoryCheckpoint?> _generateCheckpointBody({
   required ApiProvider provider,
   required ModelSettings settings,
   MemorySettings? memorySettings,
+  CheckpointExtra? extra,
 }) async {
   if (provider.baseUrl.isEmpty) {
     // Wave CY.18.270: was a silent `return null` — record it so the failure
@@ -960,7 +988,7 @@ Future<MemoryCheckpoint?> _generateCheckpointBody({
 
   final turns = <ChatTurn>[
     ChatTurn('system', systemPrompt),
-    ChatTurn('user', body),
+    ChatTurn('user', extra == null ? body : '$body\n\n${extra.request}'),
   ];
 
   try {
@@ -1011,6 +1039,12 @@ Future<MemoryCheckpoint?> _generateCheckpointBody({
     // so each chunk is clean. We keep the loop small (≤ _kRecapMaxContinuations)
     // and always-terminating (empty-chunk break + cap).
     var accumulated = firstChunk;
+    var extraReply = '';
+    if (extra != null) {
+      final split = splitSection(firstChunk, extra.heading);
+      accumulated = split.rest;
+      extraReply = split.section;
+    }
     final continuationTurns = List<ChatTurn>.from(turns);
     for (var i = 0; i < _kRecapMaxContinuations; i++) {
       if (recapLooksComplete(accumulated)) break;
@@ -1039,13 +1073,15 @@ Future<MemoryCheckpoint?> _generateCheckpointBody({
     }
     // C2: use the pre-await snapshot so the pathHash always matches the branch
     // that was actually summarised, not whatever the live list looks like now.
-    return MemoryCheckpoint(
+    final checkpoint = MemoryCheckpoint(
       id: newId('mc'),
       summary: summary,
       anchorMessageIdx: cutoff,
       pathHash: snapshotPathHash,
       contentHash: snapshotContentHash,
     );
+    if (extraReply.isNotEmpty) extra!.onReply(extraReply, checkpoint);
+    return checkpoint;
   } catch (e) {
     MemoryErrors.record('generateCheckpoint', e);
     return null;
@@ -1345,6 +1381,17 @@ String buildStoryTimeNote(Chat chat) {
 final RegExp _kStoryTimeHeader = RegExp(
   r'\*\*\s*([^|*\n]{2,20}?)\s*\|\s*(\d{1,2}[.:]\d{2})\s*\*\*',
 );
+
+/// PURE. Waktu cerita yang berlaku pada pesan ke-[index], atau null.
+String? storyTimeIn(Chat chat, int index) {
+  for (var i = index; i >= 0 && i > index - 20; i--) {
+    final all = _kStoryTimeHeader.allMatches(chat.messages[i].text).toList();
+    if (all.isNotEmpty) {
+      return '${all.last.group(1)!.trim()} | ${all.last.group(2)}';
+    }
+  }
+  return null;
+}
 
 /// PURE. Header `**Hari | jam**` terakhir pada pesan karakter di [chat], atau
 /// null bila belum ada.

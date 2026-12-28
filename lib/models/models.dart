@@ -2382,7 +2382,16 @@ class MemorySettings {
 
 enum LiveSheetEntityKind { user, char, npc }
 
-enum LiveSheetSection { appearance, clothing, conditions, possessions, facts }
+enum LiveSheetSection {
+  profile,
+  appearance,
+  clothing,
+  conditions,
+  possessions,
+  relations,
+  plans,
+  facts,
+}
 
 extension LiveSheetSectionLabel on LiveSheetSection {
   String get label => switch (this) {
@@ -2391,8 +2400,33 @@ extension LiveSheetSectionLabel on LiveSheetSection {
         LiveSheetSection.conditions => 'Conditions',
         LiveSheetSection.possessions => 'Possessions',
         LiveSheetSection.facts => 'Facts',
+        LiveSheetSection.profile => 'Profile',
+        LiveSheetSection.relations => 'Relations',
+        LiveSheetSection.plans => 'Plans',
       };
+
+  /// Judul di layar; [label] dipakai dalam prompt.
+  String get title => switch (this) {
+        LiveSheetSection.profile => 'Profil',
+        LiveSheetSection.appearance => 'Penampilan',
+        LiveSheetSection.clothing => 'Pakaian',
+        LiveSheetSection.conditions => 'Kondisi',
+        LiveSheetSection.possessions => 'Barang',
+        LiveSheetSection.relations => 'Keluarga & hubungan',
+        LiveSheetSection.plans => 'Rencana',
+        LiveSheetSection.facts => 'Catatan lain',
+      };
+
+  /// Bagian berisi "Kunci: nilai": kunci yang sama diganti, bukan ditumpuk.
+  bool get keyed =>
+      this == LiveSheetSection.profile || this == LiveSheetSection.relations;
 }
+
+/// Baris profil yang selalu tampil di tab Progres.
+const List<String> kProfileKeys = [
+  'Umur', 'Tinggi', 'Berat', 'Pekerjaan', 'Pendidikan', //
+  'Status hubungan', 'Tempat tinggal', 'Keuangan',
+];
 
 LiveSheetSection? liveSheetSectionFromLabel(String raw) {
   final k = raw.trim().toLowerCase();
@@ -2495,52 +2529,51 @@ class LiveSheetSettings {
   /// manual "Update state now" still work.
   bool newChatsEnabled;
   static const _defaultUpdatePrompt =
-      'You maintain a CURRENT-STATE sheet for an ongoing roleplay. You are '
-      'given each tracked entity\'s current mini-sheet, then the most recent '
-      'messages. Report ONLY SIGNIFICANT, DURABLE changes since that state — '
-      'changes to clothing/nudity, body/appearance/form, species or '
-      'transformation, physical conditions (injury, pregnancy, curse, '
-      'intoxication), possessions gained or lost, and major status/relationship '
-      'shifts. IGNORE the mundane: momentary poses, passing emotions, ordinary '
-      'movement, dialogue. If NOTHING significant changed, output exactly:\n'
+      'You keep a CURRENT-STATE sheet for each character in an ongoing roleplay. '
+      'You get the current sheet, then the newest messages. Report only DURABLE '
+      'changes shown in those messages. Ignore poses, passing moods, ordinary '
+      'movement and small talk. If nothing durable changed, output exactly:\n'
       'NO_CHANGE\n\n'
-      'Otherwise, output ONLY change lines, grouped per entity. Use this format '
-      '(nothing else, no commentary):\n'
+      'Otherwise output ONLY these lines, grouped per entity:\n'
       'ENTITY: <exact entity name>\n'
       '+ <Section>: <new fact>\n'
-      '- <Section>: <fact that is no longer true>\n\n'
-      'To CHANGE a fact, emit a `-` line for the old text and a `+` line for the '
-      'new text. Sections are exactly: Appearance, Clothing, Conditions, '
-      'Possessions, Facts. NEVER change or remove a fact marked [LOCKED]; treat '
-      'it as permanent canon. Keep each fact a short phrase.\n\n'
-      'ADD A NEW ENTITY when a NAMED character who is NOT already in the tracked '
-      'list above has clearly become significant in the recent messages (a '
-      'recurring companion, antagonist, or anyone now driving the scene). Emit a '
-      'fresh ENTITY block with their exact name and `+` lines for the facts the '
-      'story has established about them (appearance, what they wear, conditions, '
-      'possessions, role). Do NOT add fleeting or unnamed bystanders, and never '
-      'invent facts the story has not shown — same durable-changes-only, '
-      'no-speculation discipline applies to new entities.\n\n'
-      // 2026-07-04 (Gui's LiveSheet review): anti-bloat discipline — long RPs
-      // only ever ADDED facts, so sheets grew stale and noisy.
-      'KEEP THE SHEET TIGHT: prefer replacing an outdated fact (`-` old, `+` '
-      'new) over piling near-duplicates, and when a section already holds '
-      'many facts, retire the ones that stopped mattering (`-` lines) as you '
-      'add new ones. A sheet where everything is "important" is useless.';
+      '- <Section>: <fact that is no longer true, copied exactly>\n\n'
+      'Sections:\n'
+      '- Profile: "Key: value". Keys: Umur, Tinggi, Berat, Pekerjaan, '
+      'Pendidikan, Status hubungan, Tempat tinggal, Keuangan. A `+` with an '
+      'existing key replaces its value. Record a value only when the story '
+      'states it.\n'
+      '- Relations: "Name: who they are to this character and how things stand '
+      'now", one line per person. A `+` with the same name replaces it.\n'
+      '- Plans: agreed or intended things that have NOT happened yet, with their '
+      'time if given. Remove a plan once it happens or is cancelled.\n'
+      '- Appearance, Clothing, Conditions (injury, illness, fatigue), '
+      'Possessions (gained, lost, used up), Facts.\n\n'
+      'Write facts in Indonesian, each a short phrase. Never touch a fact marked '
+      '[LOCKED]. Add a new ENTITY only for a NAMED character who has become '
+      'important; never invent facts. Keep the sheet tight: replace outdated '
+      'facts and remove ones that stopped mattering.';
   static const _defaultSeedPrompt =
-      'Build a CURRENT-STATE mini-sheet for ONE entity in this roleplay, based on '
-      'the entity\'s description (if given) and what has happened in the '
-      'conversation. Output ONLY labelled lines, one fact per line, no '
-      'commentary:\n'
-      'Appearance: <race, gender, apparent age, general look>\n'
-      'Clothing: <what they are wearing right now>\n'
-      'Conditions: <any injuries, transformations, states; omit if none>\n'
-      'Possessions: <notable items they currently have; omit if none>\n'
-      'Facts: <other notable current facts; omit if none>\n\n'
-      'Use multiple lines under a section for multiple facts. Reflect the CURRENT '
-      'state as of the latest message (e.g. if they were undressed in the scene, '
-      'say so). Keep each fact a short phrase. Invent nothing not supported by the '
-      'description or conversation.';
+      'Build a CURRENT-STATE sheet for ONE entity in this roleplay from its '
+      'description (if given) and the conversation. Output ONLY labelled lines, '
+      'one fact per line, no commentary. Omit anything unknown.\n'
+      'Profile: Umur: <..>\n'
+      'Profile: Tinggi: <..>\n'
+      'Profile: Berat: <..>\n'
+      'Profile: Pekerjaan: <..>\n'
+      'Profile: Pendidikan: <..>\n'
+      'Profile: Status hubungan: <..>\n'
+      'Profile: Tempat tinggal: <..>\n'
+      'Profile: Keuangan: <..>\n'
+      'Appearance: <general look>\n'
+      'Clothing: <what they wear now>\n'
+      'Conditions: <injury, illness, fatigue>\n'
+      'Possessions: <notable items they have now>\n'
+      'Relations: <Name>: <who they are to this entity, how things stand now>\n'
+      'Plans: <agreed but not yet happened, with time>\n'
+      'Facts: <other notable facts>\n\n'
+      'Reflect the latest message. Write in Indonesian, each fact a short '
+      'phrase. Invent nothing.';
   static String get defaultUpdatePrompt => _defaultUpdatePrompt;
   static String get defaultSeedPrompt => _defaultSeedPrompt;
 
@@ -2552,7 +2585,8 @@ class LiveSheetSettings {
   ///   v0/absent — pre-1.2
   ///   v2        — Pyre 1.2 (anti-bloat "KEEP THE SHEET TIGHT" discipline)
   int promptVersion;
-  static const int kLiveSheetPromptVersion = 2;
+  ///   v3        — 2.0 (tab Progres: Profile, Relations, Plans)
+  static const int kLiveSheetPromptVersion = 3;
 
   LiveSheetSettings(
       {this.autoEvery = 10,

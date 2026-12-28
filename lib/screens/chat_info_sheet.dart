@@ -194,7 +194,7 @@ class _ChatInfoSheetState extends State<ChatInfoSheet> {
               // Wave CY.18.190: Live Sheet — only when enabled + non-empty.
               if (breakdown.liveSheet > 0)
                 ..._row(
-                    'Live Sheet',
+                    'Progres tokoh',
                     'active state snapshot',
                     breakdown.liveSheet,
                     breakdown.total,

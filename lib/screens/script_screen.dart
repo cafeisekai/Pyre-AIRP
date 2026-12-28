@@ -4,7 +4,7 @@
 // and re-activate or delete them. Active beats are injected into the model
 // context (built by story_roadmap.dart) so the AI builds toward them gradually.
 //
-// Controller lifecycle mirrors live_sheet_screen.dart:
+// Controller lifecycle mirrors progress_screen.dart:
 //   - Controllers are keyed by beat.id (stable ID, never by list index).
 //   - Created lazily in _controllerFor / putIfAbsent.
 //   - Disposed and removed OUTSIDE setState before mutation (no frame-disposal).

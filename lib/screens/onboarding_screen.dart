@@ -100,7 +100,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     _bulletRow(
                       LucideIcons.sparkles,
                       'Alat lengkap',
-                      'Creator berbantuan AI, checkpoint yang mengikuti cabang, Live Sheet, Skrip, dan waktu dinamis.',
+                      'Creator berbantuan AI, checkpoint yang mengikuti cabang, progres tokoh, Skrip, dan waktu dinamis.',
                     ),
                     _bulletRow(
                       LucideIcons.circleCheck,

@@ -75,11 +75,11 @@ final Map<String, List<PromptDef>> kPromptGroups = {
     const PromptDef('memori.pengetahuan', 'Siapa tahu apa',
         'Mencatat pengetahuan dan rahasia tiap tokoh.', kKnowledgeInstruction,
         keep: [kKnowledgeMarker]),
-    PromptDef('memori.sheet', 'Pembaruan Live Sheet',
+    PromptDef('memori.sheet', 'Pembaruan progres',
         'Mencatat perubahan keadaan tokoh.',
         LiveSheetSettings.defaultUpdatePrompt,
         keep: const ['NO_CHANGE', 'ENTITY:']),
-    PromptDef('memori.sheet.awal', 'Pengisian awal Live Sheet',
+    PromptDef('memori.sheet.awal', 'Pengisian awal progres',
         'Menyusun keadaan awal satu tokoh.', LiveSheetSettings.defaultSeedPrompt),
   ],
   'Kartu dan lorebook': [
