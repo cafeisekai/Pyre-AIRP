@@ -14,6 +14,7 @@ import '../models/models.dart';
 import '../services/attachment_store.dart';
 import '../services/regex_rules.dart';
 import '../services/secure_keys.dart';
+import '../services/storage.dart';
 import '../services/web_download.dart';
 import '../state/app_store.dart';
 import '../theme.dart';
@@ -202,6 +203,34 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
           // WS-J: "Import from SillyTavern" moved here from the More list —
           // backup + import belong together. Runs the SAME bulk-import flow
           // (per-file auto-detect, or a full ST `.zip` backup) it always has.
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Cadangan harian otomatis',
+                    style: TextStyle(
+                        fontWeight: FontWeight.w600, fontSize: 15),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Pyre menyimpan salinan data satu kali sehari, ${JsonStorage.kDailyBackupsKept} terakhir. Gambar yang sudah terhapus tidak ikut kembali.',
+                    style:
+                        TextStyle(color: EmberColors.textMid, fontSize: 13),
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.history, size: 16),
+                    label: const Text('Pilih tanggal…'),
+                    onPressed: () => _restoreDaily(context, store),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -701,7 +730,56 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         );
         return;
       }
-      final text = utf8.decode(bytes);
+      if (!context.mounted) return;
+      await _importText(context, store, utf8.decode(bytes));
+    } catch (e) {
+      messenger
+          .showSnackBar(SnackBar(content: Text('Impor gagal: $e')));
+    }
+  }
+
+  /// Pilih salah satu cadangan harian otomatis lalu pulihkan lewat alur impor
+  /// biasa, termasuk konfirmasi sebelum mengganti data.
+  Future<void> _restoreDaily(BuildContext context, AppStore store) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final storage = JsonStorage();
+    final backups = await storage.listDailyBackups();
+    if (!context.mounted) return;
+    if (backups.isEmpty) {
+      messenger.showSnackBar(const SnackBar(
+          content: Text('Belum ada cadangan harian.')));
+      return;
+    }
+    final day = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        backgroundColor: EmberColors.bgPanel,
+        title: const Text('Pulihkan cadangan harian'),
+        children: [
+          for (final b in backups)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, b.day),
+              child: Text(
+                  '${b.day}  ·  ${(b.bytes / 1024 / 1024).toStringAsFixed(1)} MB'),
+            ),
+        ],
+      ),
+    );
+    if (day == null) return;
+    final text = await storage.readDailyBackup(day);
+    if (!context.mounted) return;
+    if (text == null) {
+      messenger.showSnackBar(const SnackBar(
+          content: Text('Cadangan tidak bisa dibaca.')));
+      return;
+    }
+    await _importText(context, store, text);
+  }
+
+  Future<void> _importText(
+      BuildContext context, AppStore store, String text) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
       // Wave CY.18.42: try a full parse, then a salvage parse on
       // truncated tail. Pre-Wave the salvage path was only in
       // JsonStorage — a user with a corrupted backup file (typical

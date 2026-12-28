@@ -30,7 +30,8 @@
 import 'dart:convert';
 import 'dart:io' show File, Directory;
 
-import 'package:flutter/foundation.dart' show kIsWeb, compute, debugPrint;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, compute, debugPrint, visibleForTesting;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data_dir.dart';
@@ -45,6 +46,23 @@ const String stateFileName = 'emberchat_state.json';
 /// isolate. The output is byte-for-byte identical to the previous
 /// synchronous `jsonEncode(data)`; only the thread it runs on changes.
 String encodeStateBlob(Map<String, dynamic> data) => jsonEncode(data);
+
+/// Callback `compute()`: true bila [raw] adalah objek JSON yang utuh.
+bool isValidStateBlob(String raw) {
+  try {
+    return jsonDecode(raw) is Map;
+  } catch (_) {
+    return false;
+  }
+}
+
+/// Satu cadangan harian otomatis (lihat [JsonStorage.listDailyBackups]).
+class DailyBackup {
+  /// Tanggal lokal `YYYY-MM-DD` saat cadangan dibuat.
+  final String day;
+  final int bytes;
+  const DailyBackup(this.day, this.bytes);
+}
 
 /// Status of the last load attempt. Surfaced in the Storage screen so
 /// the user knows whether they're seeing the real state, a recovered
@@ -149,6 +167,21 @@ class JsonStorage {
               'unparseable JSON). Recovered from rotated backup '
               '$suffix (${bakRaw.length} bytes). The bad main file '
               'will be overwritten by the next save.',
+        );
+      }
+    }
+
+    // Strategi 2b: cadangan harian, terbaru dulu.
+    for (final daily in await listDailyBackups()) {
+      final raw = await readDailyBackup(daily.day);
+      final parsed = raw == null ? null : _tryDecode(raw);
+      if (parsed != null) {
+        return LoadResult(
+          status: LoadStatus.recoveredFromBackup,
+          data: parsed,
+          diagnostics:
+              'Main state and rotated backups were corrupt. Recovered from '
+              'the daily backup of ${daily.day}. Newer edits are missing.',
         );
       }
     }
@@ -276,6 +309,7 @@ class JsonStorage {
     if (await mainFile.exists()) {
       final mainLen = await mainFile.length();
       if (mainLen > 0) {
+        await _keepDailyBackup(mainFile);
         await _rotateBackups(mainFile);
       }
     }
@@ -312,8 +346,12 @@ class JsonStorage {
     // If verify fails, restore main from bak.0 — which we just rotated
     // a few steps up and is the previous known-good state.
     final readback = await _readRaw(stateFileName);
-    final parsed = readback == null ? null : _tryDecode(readback);
-    if (parsed == null) {
+    // Sama persis dengan hasil jsonEncode = pasti utuh, tanpa parse ulang
+    // seluruh data di thread UI. Bila beda (mis. surrogate tunggal yang
+    // diganti saat ditulis sebagai UTF-8), baru parse, di isolate.
+    final intact = readback != null &&
+        (readback == raw || await compute(isValidStateBlob, readback));
+    if (!intact) {
       debugPrint('[storage] write-verify FAILED — restoring from bak.0');
       final bak0 = File('${mainFile.path}.bak.0');
       if (await bak0.exists()) {
@@ -323,6 +361,74 @@ class JsonStorage {
           debugPrint('[storage] bak.0 restore also failed: $e');
         }
       }
+    }
+  }
+
+  // ── Cadangan harian ───────────────────────────────────────────────────
+  // Slot .bak.* bergeser tiap simpan, jadi kelimanya bisa hanya berjarak
+  // beberapa menit. Cadangan harian menyimpan keadaan SEBELUM simpanan
+  // pertama tiap hari, sehingga kesalahan kemarin masih bisa dibatalkan.
+  static const int kDailyBackupsKept = 7;
+  static final RegExp _dailyName = RegExp(
+      '^${RegExp.escape(stateFileName)}\\.daily\\.(\\d{4}-\\d{2}-\\d{2})\$');
+
+  /// Jam yang dipakai untuk menamai cadangan; diganti di test.
+  @visibleForTesting
+  static DateTime Function() clock = DateTime.now;
+
+  static String _dailyFileName(String day) => '$stateFileName.daily.$day';
+
+  /// Cadangan harian yang ada, terbaru dulu. Kosong di web.
+  Future<List<DailyBackup>> listDailyBackups() async {
+    if (kIsWeb) return const [];
+    final out = <DailyBackup>[];
+    try {
+      final dir = await _appDir();
+      if (!await dir.exists()) return const [];
+      await for (final f in dir.list()) {
+        if (f is! File) continue;
+        final m = _dailyName.firstMatch(f.uri.pathSegments.last);
+        if (m != null) out.add(DailyBackup(m.group(1)!, await f.length()));
+      }
+    } catch (e) {
+      debugPrint('[storage] list daily failed: $e');
+    }
+    return out..sort((a, b) => b.day.compareTo(a.day));
+  }
+
+  /// Isi mentah cadangan harian [day], atau null bila tak terbaca.
+  Future<String?> readDailyBackup(String day) async {
+    try {
+      return await _readRaw(_dailyFileName(day));
+    } catch (e) {
+      debugPrint('[storage] read daily failed: $e');
+      return null;
+    }
+  }
+
+  /// Salin [mainFile] sebagai cadangan hari ini bila belum ada. Gagal di sini
+  /// tidak boleh menggagalkan simpanan utama.
+  Future<void> _keepDailyBackup(File mainFile) async {
+    try {
+      final now = clock();
+      final day = '${now.year.toString().padLeft(4, '0')}-'
+          '${now.month.toString().padLeft(2, '0')}-'
+          '${now.day.toString().padLeft(2, '0')}';
+      final target = File('${mainFile.parent.path}/${_dailyFileName(day)}');
+      if (await target.exists()) return;
+      // Jangan mengabadikan file rusak; simpanan berikutnya mencoba lagi.
+      if (!await compute(isValidStateBlob, await mainFile.readAsString())) {
+        return;
+      }
+      final tmp = File('${target.path}.tmp');
+      await mainFile.copy(tmp.path);
+      await tmp.rename(target.path);
+      for (final old in (await listDailyBackups()).skip(kDailyBackupsKept)) {
+        await File('${mainFile.parent.path}/${_dailyFileName(old.day)}')
+            .delete();
+      }
+    } catch (e) {
+      debugPrint('[storage] daily backup failed: $e');
     }
   }
 
@@ -385,9 +491,13 @@ class JsonStorage {
       return raw?.length ?? 0;
     }
     var total = 0;
+    final dir = (await _appDir()).path;
     for (final name in _allManagedFiles) {
-      final raw = await _readRaw(name);
-      if (raw != null) total += raw.length;
+      final file = File('$dir/$name');
+      if (await file.exists()) total += await file.length();
+    }
+    for (final daily in await listDailyBackups()) {
+      total += daily.bytes;
     }
     return total;
   }
@@ -400,7 +510,10 @@ class JsonStorage {
       await prefs.remove(storageKey);
       return;
     }
-    for (final name in _allManagedFiles) {
+    for (final name in [
+      ..._allManagedFiles,
+      for (final d in await listDailyBackups()) _dailyFileName(d.day),
+    ]) {
       final file = File('${(await _appDir()).path}/$name');
       if (await file.exists()) {
         try { await file.delete(); } catch (_) {}

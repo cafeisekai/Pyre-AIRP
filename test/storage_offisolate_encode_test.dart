@@ -172,4 +172,85 @@ void main() {
       expect(afterB!['marker'], equals('B'));
     });
   });
+
+  group('cadangan harian', () {
+    var now = DateTime(2026, 1, 1, 9);
+    setUp(() {
+      now = DateTime(2026, 1, 1, 9);
+      JsonStorage.clock = () => now;
+    });
+    tearDown(() => JsonStorage.clock = DateTime.now);
+
+    Future<void> save(JsonStorage s, String marker) =>
+        s.save({'marker': marker});
+    Future<List<String>> days(JsonStorage s) async =>
+        [for (final b in await s.listDailyBackups()) b.day];
+
+    test('satu per hari, berisi keadaan sebelum simpanan pertama hari itu',
+        () async {
+      final s = JsonStorage();
+      await save(s, 'awal');
+      expect(await days(s), isEmpty);
+      now = DateTime(2026, 1, 2, 9);
+      await save(s, 'pagi');
+      await save(s, 'siang');
+      expect(await days(s), ['2026-01-02']);
+      expect(jsonDecode((await s.readDailyBackup('2026-01-02'))!),
+          {'marker': 'awal'});
+    });
+
+    test('hanya menyimpan jumlah terbaru', () async {
+      final s = JsonStorage();
+      await save(s, '0');
+      for (var d = 1; d <= JsonStorage.kDailyBackupsKept + 3; d++) {
+        now = DateTime(2026, 3, d);
+        await save(s, '$d');
+      }
+      final kept = await days(s);
+      expect(kept, hasLength(JsonStorage.kDailyBackupsKept));
+      expect(kept.first, '2026-03-10');
+      expect(kept.last, '2026-03-04');
+    });
+
+    test('file utama rusak tidak dijadikan cadangan harian', () async {
+      final s = JsonStorage();
+      await save(s, 'a');
+      final before = await days(s);
+      await stateFile().writeAsString('{"marker": "rus');
+      now = DateTime(2026, 1, 5);
+      await save(s, 'b');
+      expect(await days(s), before);
+      await save(s, 'c');
+      expect(await days(s), contains('2026-01-05'));
+    });
+
+    test('dipakai memulihkan bila file utama dan semua .bak rusak', () async {
+      final s = JsonStorage();
+      await save(s, 'aman');
+      await save(s, 'baru');
+      for (final f in stateFile().parent.listSync().whereType<File>()) {
+        if (!f.path.contains('.daily.')) f.writeAsStringSync('rusak');
+      }
+      expect(await s.load(), {'marker': 'aman'});
+      expect(JsonStorage.lastLoad.status, LoadStatus.recoveredFromBackup);
+    });
+
+    test('ikut dihitung dan ikut terhapus oleh clear()', () async {
+      final s = JsonStorage();
+      await save(s, 'a');
+      await save(s, 'b');
+      final total = stateFile().parent.listSync().whereType<File>()
+          .fold<int>(0, (n, f) => n + f.lengthSync());
+      expect(await s.approximateSize(), total);
+      await s.clear();
+      expect(await days(s), isEmpty);
+    });
+  });
+
+  test('teks dengan surrogate tunggal tetap tersimpan', () async {
+    final s = JsonStorage();
+    await s.save({'marker': 'lama'});
+    await s.save({'marker': 'baru', 'teks': 'a\uD83D'});
+    expect((await s.load())!['marker'], 'baru');
+  });
 }
