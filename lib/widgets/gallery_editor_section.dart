@@ -15,6 +15,7 @@
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../services/attachment_store.dart';
 import '../services/image_pick.dart';
@@ -150,7 +151,7 @@ class _GalleryEditorSectionState extends State<GalleryEditorSection> {
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Icons.add_photo_alternate_outlined, size: 18),
+                  : const Icon(LucideIcons.imagePlus, size: 18),
               label: const Text('Tambah gambar'),
               onPressed: _adding ? null : _addImage,
             ),
@@ -198,7 +199,7 @@ class _GalleryThumb extends StatelessWidget {
           children: [
             if (onUseAsAvatar != null)
               ListTile(
-                leading: Icon(Icons.account_circle_outlined,
+                leading: Icon(LucideIcons.circleUserRound,
                     color: EmberColors.textMid),
                 title: const Text('Pakai sebagai avatar'),
                 onTap: () {
@@ -208,7 +209,7 @@ class _GalleryThumb extends StatelessWidget {
               ),
             ListTile(
               leading:
-                  Icon(Icons.delete_outline, color: EmberColors.danger),
+                  Icon(LucideIcons.trash2, color: EmberColors.danger),
               title: const Text('Hapus dari galeri'),
               onTap: () {
                 Navigator.pop(sheet);
@@ -241,7 +242,7 @@ class _GalleryThumb extends StatelessWidget {
         child: image == null
             ? Center(
                 child: Icon(
-                  Icons.broken_image_outlined,
+                  LucideIcons.imageOff,
                   color: EmberColors.textDim,
                   size: 28,
                 ),

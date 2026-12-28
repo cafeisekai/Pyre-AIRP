@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
+import 'package:pyre/screens/display_settings_screen.dart';
 import 'package:pyre/models/models.dart' show UiPrefs;
 import 'package:pyre/screens/backup_restore_screen.dart';
 import 'package:pyre/screens/theme_settings_screen.dart';
@@ -46,6 +47,10 @@ void _useRoomyView(WidgetTester tester) {
   });
 }
 
+/// Layar Tampilan juga punya slider volume.
+final _textSize = find.descendant(
+    of: find.byType(AppTextSizeCard), matching: find.byType(Slider));
+
 void main() {
   // ===========================================================================
   // (1) Appearance screen — hosts the App text size slider, and dragging it
@@ -62,7 +67,7 @@ void main() {
 
       // The relocated control's label + its slider are present on this screen.
       expect(find.text('Ukuran teks aplikasi'), findsOneWidget);
-      expect(find.byType(Slider), findsOneWidget);
+      expect(_textSize, findsOneWidget);
 
       await store.flushPersist();
     });
@@ -79,7 +84,7 @@ void main() {
 
       // Drag the slider thumb to the right; onChangeEnd commits via setUiScale,
       // which clamps into [kUiScaleMin, kUiScaleMax] and persists.
-      await tester.drag(find.byType(Slider), const Offset(400, 0));
+      await tester.drag(_textSize, const Offset(400, 0));
       await tester.pumpAndSettle();
 
       // The stored scale moved off 1.0 and stayed within the supported range

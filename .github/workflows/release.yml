@@ -1,10 +1,13 @@
 # Pyre-AIRP — analisis + test, lalu build APK Android, otomatis tiap push ke
 # main. APK hanya dibuat bila semua pemeriksaan lulus. Pull request menjalankan
 # pemeriksaan saja, tanpa build/rilis.
-# Hasil: tab Releases (tag build-<nomor>) + artifact di tab Actions.
-# Tanda tangan: kunci tetap dari android/airp-keystore.b64 (supaya APK bisa
-# di-update tanpa uninstall). Hanya untuk repo PRIVAT: bila repo dijadikan
-# publik, ganti dengan GitHub Secrets dan buat kunci baru.
+# Hasil: tab Releases (tag build-<nomor>, dibaca pembaruan dalam aplikasi) +
+# artifact di tab Actions. Dijalankan manual di cabang lain: APK percobaan saja,
+# tanpa rilis. Catatan rilis diambil dari RILIS.md.
+# Tanda tangan: Secrets ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, dan
+# ANDROID_KEY_ALIAS bila diisi; bila tidak, kunci android/airp-keystore.b64.
+# Kunci cadangan itu hanya aman selama repo PRIVAT. Mengganti kunci setelah
+# aplikasi terpasang berarti harus pasang ulang.
 name: Release
 
 on:
@@ -72,12 +75,22 @@ jobs:
           channel: stable
           cache: true
       - name: Pasang kunci tanda tangan tetap
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          base64 -d android/airp-keystore.b64 > android/app/upload-keystore.jks
+          if [ -n "$KEYSTORE" ]; then
+            printf '%s' "$KEYSTORE" | base64 -d > android/app/upload-keystore.jks
+          else
+            base64 -d android/airp-keystore.b64 > android/app/upload-keystore.jks
+            PASSWORD=airp-fgoyhzzt
+            KEY_ALIAS=airp
+          fi
           {
-            echo "storePassword=airp-fgoyhzzt"
-            echo "keyPassword=airp-fgoyhzzt"
-            echo "keyAlias=airp"
+            echo "storePassword=$PASSWORD"
+            echo "keyPassword=$PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
             echo "storeFile=upload-keystore.jks"
           } > android/key.properties
       - run: flutter pub get
@@ -91,8 +104,14 @@ jobs:
           name: pyre-airp
           path: build/pyre-airp.apk
           if-no-files-found: error
+      - name: Baca versi
+        id: versi
+        run: |
+          echo "nama=$(sed -n 's/^version: \([0-9.]*\).*/\1/p' pubspec.yaml)" >> "$GITHUB_OUTPUT"
       - uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
         with:
           tag_name: build-${{ github.run_number }}
-          name: Pyre AIRP build ${{ github.run_number }}
+          name: Pyre AIRP ${{ steps.versi.outputs.nama }} (${{ github.run_number }})
+          body_path: RILIS.md
           files: build/pyre-airp.apk

@@ -15,6 +15,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -116,7 +117,7 @@ class LorebookBindingSection extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.menu_book_outlined,
+            Icon(LucideIcons.bookOpen,
                 size: 16, color: EmberColors.textMid),
             const SizedBox(width: 6),
             Text(
@@ -161,7 +162,7 @@ class LorebookBindingSection extends StatelessWidget {
                     color: EmberColors.primary.withValues(alpha: 0.30),
                   ),
                   avatar: Icon(
-                    Icons.menu_book_outlined,
+                    LucideIcons.bookOpen,
                     size: 14,
                     color: EmberColors.primary,
                   ),
@@ -174,7 +175,7 @@ class LorebookBindingSection extends StatelessWidget {
                   ),
                   deleteIcon: readOnly
                       ? null
-                      : const Icon(Icons.close, size: 16),
+                      : const Icon(LucideIcons.x, size: 16),
                   onDeleted: readOnly
                       ? null
                       : () {
@@ -187,7 +188,7 @@ class LorebookBindingSection extends StatelessWidget {
                 ActionChip(
                   backgroundColor: EmberColors.bgDeep,
                   side: BorderSide(color: EmberColors.stroke),
-                  avatar: Icon(Icons.add,
+                  avatar: Icon(LucideIcons.plus,
                       size: 14, color: EmberColors.textMid),
                   label: Text(
                     'Tambah lorebook',
@@ -236,7 +237,7 @@ class LorebookBindingSection extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Row(
                   children: [
-                    Icon(Icons.menu_book_outlined,
+                    Icon(LucideIcons.bookOpen,
                         color: EmberColors.primary),
                     const SizedBox(width: 10),
                     const Text(
@@ -246,7 +247,7 @@ class LorebookBindingSection extends StatelessWidget {
                     ),
                     const Spacer(),
                     IconButton(
-                      icon: Icon(Icons.close,
+                      icon: Icon(LucideIcons.x,
                           color: EmberColors.textMid),
                       onPressed: () => Navigator.pop(ctx),
                     ),
@@ -267,7 +268,7 @@ class LorebookBindingSection extends StatelessWidget {
                       child: ListTile(
                         enabled: !alreadyBound,
                         leading: Icon(
-                          Icons.menu_book_outlined,
+                          LucideIcons.bookOpen,
                           color: alreadyBound
                               ? EmberColors.textDim
                               : EmberColors.textMid,
@@ -289,7 +290,7 @@ class LorebookBindingSection extends StatelessWidget {
                               color: EmberColors.textDim, fontSize: 11),
                         ),
                         trailing: alreadyBound
-                            ? Icon(Icons.check,
+                            ? Icon(LucideIcons.check,
                                 color: EmberColors.textDim, size: 18)
                             : null,
                         onTap: alreadyBound
@@ -343,7 +344,7 @@ class LorebookUsedBySection extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(Icons.link, size: 16, color: EmberColors.textMid),
+            Icon(LucideIcons.link, size: 16, color: EmberColors.textMid),
             const SizedBox(width: 6),
             Text(
               'DIPAKAI OLEH',
@@ -403,7 +404,7 @@ class LorebookUsedBySection extends StatelessWidget {
               children: [
                 for (final c in chars)
                   Chip(
-                    avatar: Icon(Icons.person,
+                    avatar: Icon(LucideIcons.userRound,
                         size: 14, color: EmberColors.primary),
                     label: Text(c.name,
                         style:
@@ -427,7 +428,7 @@ class LorebookUsedBySection extends StatelessWidget {
               children: [
                 for (final p in personas)
                   Chip(
-                    avatar: Icon(Icons.face,
+                    avatar: Icon(LucideIcons.smile,
                         size: 14, color: EmberColors.primary),
                     label: Text(p.name,
                         style:

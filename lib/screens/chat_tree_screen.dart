@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -379,7 +380,7 @@ class _NodeWidget extends StatelessWidget {
             final chat = store.chats.firstWhere(
               (c) => c.id == chatId,
               orElse: () => store.chats.isEmpty
-                  ? throw StateError('no chats')
+                  ? throw StateError('tidak ada chat')
                   : store.chats.first,
             );
             final inChat =
@@ -421,7 +422,7 @@ class _NodeWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     if (isAux)
-                      Icon(Icons.chat_outlined,
+                      Icon(LucideIcons.messageSquare,
                           size: 18, color: EmberColors.textMid)
                     else
                       AvatarBubble(
@@ -474,8 +475,8 @@ Future<bool> _confirmJumpToNode(
   final kindLabel = m.kind == MessageKind.ooc
       ? 'OOC'
       : m.kind == MessageKind.scene
-          ? 'Scene'
-          : (isUserSide ? 'User message' : 'Character message');
+          ? 'Adegan'
+          : (isUserSide ? 'Pesan pengguna' : 'Pesan karakter');
   final preview = m.text.trim();
   final shortPreview = preview.length > 280
       ? '${preview.substring(0, 280)}…'
@@ -500,8 +501,8 @@ Future<bool> _confirmJumpToNode(
                 children: [
                   Icon(
                     isUserSide
-                        ? Icons.person_outline
-                        : Icons.smart_toy_outlined,
+                        ? LucideIcons.user
+                        : LucideIcons.bot,
                     size: 18,
                     color: isUserSide
                         ? EmberColors.primary
@@ -570,7 +571,7 @@ Future<bool> _confirmJumpToNode(
                   const SizedBox(width: 10),
                   Expanded(
                     child: ElevatedButton.icon(
-                      icon: const Icon(Icons.north_east, size: 16),
+                      icon: const Icon(LucideIcons.arrowUpRight, size: 16),
                       label: const Text('Lompat ke sini'),
                       onPressed: () => Navigator.of(sheet).pop(true),
                     ),

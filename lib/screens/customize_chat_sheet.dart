@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -143,34 +144,34 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
   static String _label(ChatBackgroundSource? s) {
     switch (s) {
       case null:
-        return 'Use app default';
+        return 'Ikuti bawaan aplikasi';
       case ChatBackgroundSource.characterAvatar:
-        return 'Character avatar';
+        return 'Avatar karakter';
       case ChatBackgroundSource.personaAvatar:
-        return 'Persona avatar';
+        return 'Avatar persona';
       case ChatBackgroundSource.custom:
-        return 'Custom image';
+        return 'Gambar sendiri';
       case ChatBackgroundSource.none:
-        return 'None — plain dark theme';
+        return 'Tanpa gambar';
       case ChatBackgroundSource.dynamic:
-        return 'Scene-aware (dynamic)';
+        return 'Mengikuti lokasi adegan';
     }
   }
 
   static String _subtitle(ChatBackgroundSource? s) {
     switch (s) {
       case null:
-        return 'Follow the global Chat Settings.';
+        return 'Mengikuti Pengaturan Chat.';
       case ChatBackgroundSource.characterAvatar:
-        return 'This character\'s portrait sits behind the chat.';
+        return 'Potret karakter ini di belakang chat.';
       case ChatBackgroundSource.personaAvatar:
-        return 'Your persona\'s avatar (falls back to the character).';
+        return 'Avatar personamu (atau karakter bila tidak ada).';
       case ChatBackgroundSource.custom:
-        return 'Upload an image just for this chat.';
+        return 'Unggah gambar khusus chat ini.';
       case ChatBackgroundSource.none:
-        return 'No backdrop for this chat.';
+        return 'Tanpa gambar latar di chat ini.';
       case ChatBackgroundSource.dynamic:
-        return 'Background follows the scene as the story moves (uses your model).';
+        return 'Latar mengikuti lokasi cerita (memakai modelmu).';
     }
   }
 
@@ -477,7 +478,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
           Row(
             children: [
               ElevatedButton.icon(
-                icon: const Icon(Icons.upload, size: 16),
+                icon: const Icon(LucideIcons.upload, size: 16),
                 label: Text(chat.customBackgroundDataUrl == null
                     ? 'Pilih gambar'
                     : 'Ganti gambar'),
@@ -486,7 +487,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
               const SizedBox(width: 8),
               if (chat.customBackgroundDataUrl != null)
                 TextButton.icon(
-                  icon: Icon(Icons.delete_outline,
+                  icon: Icon(LucideIcons.trash2,
                       size: 16, color: EmberColors.danger),
                   label: Text('Hapus',
                       style: TextStyle(color: EmberColors.danger)),
@@ -540,7 +541,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
                         width: 14,
                         height: 14,
                         child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.travel_explore, size: 16),
+                    : const Icon(LucideIcons.globe, size: 16),
                 label: Text(_classifying
                     ? 'Membaca adegan…'
                     : 'Deteksi lokasi dari chat'),
@@ -621,7 +622,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
             ],
           ),
           Text(
-            'Contain menampilkan seluruh gambar — paling berguna di jendela lebar. "Default aplikasi" mengikuti Pengaturan Chat.',
+            '"Tampilkan utuh" memperlihatkan seluruh gambar, berguna di layar lebar.',
             style: TextStyle(color: EmberColors.textMid, fontSize: 11),
           ),
           const SizedBox(height: 8),
@@ -668,20 +669,20 @@ class _PerChatFitPicker extends StatelessWidget {
   static String _label(ChatBackgroundFit f) {
     switch (f) {
       case ChatBackgroundFit.cover:
-        return 'Cover';
+        return 'Penuhi layar';
       case ChatBackgroundFit.contain:
-        return 'Contain';
+        return 'Tampilkan utuh';
       case ChatBackgroundFit.fitWidth:
-        return 'Fit width';
+        return 'Selebar layar';
       case ChatBackgroundFit.fill:
-        return 'Stretch';
+        return 'Regangkan';
     }
   }
 
   @override
   Widget build(BuildContext context) {
     // "null" option label shows the app default value in parens.
-    final defaultLabel = 'App default (${_label(globalFit).toLowerCase()})';
+    final defaultLabel = 'Bawaan aplikasi (${_label(globalFit).toLowerCase()})';
     return Wrap(
       spacing: 8,
       runSpacing: 4,

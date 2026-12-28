@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart' show sha256;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -87,9 +88,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
   String? _oversizeWarning(int byteLength) {
     if (byteLength <= _maxImportBytes) return null;
     final mb = (byteLength / 1024 / 1024).toStringAsFixed(1);
-    return 'Heads-up: this backup is $mb MB, above the 50 MB restore limit — '
-        'Pyre may refuse to import it later. It\'s usually embedded images; '
-        'exclude the heaviest categories to shrink it.';
+    return 'Cadangan ini $mb MB, melebihi batas pemulihan 50 MB, sehingga mungkin tidak bisa diimpor lagi. Biasanya karena gambar; kecualikan kategori terberat untuk mengecilkannya.';
   }
 
   @override
@@ -123,7 +122,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                     style: TextStyle(
                         fontWeight: FontWeight.w600, fontSize: 13),
                   ),
-                  _catCheck(_catCharacters, 'Characters',
+                  _catCheck(_catCharacters, 'Karakter',
                       '${store.characters.length} cards · incl. avatars + gallery'),
                   _catCheck(_catPersonas, 'Personas',
                       '${store.personas.length} · incl. avatars'),
@@ -134,17 +133,17 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   _catCheck(_catPresets, 'Presets',
                       'chat + creator prompt presets'),
                   _catCheck(_catProviders, 'Connections',
-                      '${store.providers.length} providers · ⚠ saved WITH your API keys in plain text'),
-                  _catCheck(_catSettings, 'App settings',
-                      'model / chat / memory / UI · regex rules · folders · profile'),
+                      '${store.providers.length} penyedia · ⚠ disimpan BERSAMA kunci API sebagai teks biasa'),
+                  _catCheck(_catSettings, 'Pengaturan aplikasi',
+                      'model / chat / memori / tampilan · aturan regex · folder · profil'),
                   _catCheck(_catCreatorSessions, 'Creator drafts',
-                      '${store.creatorSessions.length} in progress'),
+                      '${store.creatorSessions.length} sedang dikerjakan'),
                   const SizedBox(height: 12),
                   Row(
                     children: [
                       Expanded(
                         child: ElevatedButton.icon(
-                          icon: const Icon(Icons.ios_share, size: 16),
+                          icon: const Icon(LucideIcons.share, size: 16),
                           label: const Text('Bagikan…'),
                           onPressed: () => _shareBackup(context, store),
                         ),
@@ -152,7 +151,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: OutlinedButton.icon(
-                          icon: const Icon(Icons.copy, size: 16),
+                          icon: const Icon(LucideIcons.copy, size: 16),
                           label: const Text('Salin'),
                           onPressed: () => _copyJson(context, store),
                         ),
@@ -160,7 +159,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: OutlinedButton.icon(
-                          icon: const Icon(Icons.save_alt, size: 16),
+                          icon: const Icon(LucideIcons.download, size: 16),
                           label: const Text('Simpan'),
                           onPressed: () => _saveToFile(context, store),
                         ),
@@ -191,7 +190,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
-                    icon: const Icon(Icons.file_open_outlined, size: 16),
+                    icon: const Icon(LucideIcons.fileInput, size: 16),
                     label: const Text('Pilih file…'),
                     onPressed: () => _pickAndImport(context, store),
                   ),
@@ -222,7 +221,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
-                    icon: const Icon(Icons.history, size: 16),
+                    icon: const Icon(LucideIcons.history, size: 16),
                     label: const Text('Pilih tanggal…'),
                     onPressed: () => _restoreDaily(context, store),
                   ),
@@ -250,7 +249,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
-                    icon: const Icon(Icons.download_outlined, size: 16),
+                    icon: const Icon(LucideIcons.download, size: 16),
                     label: const Text('Pilih file…'),
                     onPressed: () => runStBulkImport(context, store),
                   ),
@@ -282,7 +281,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
-                    icon: const Icon(Icons.chat_outlined, size: 16),
+                    icon: const Icon(LucideIcons.messageSquare, size: 16),
                     label: const Text('Pilih file chat…'),
                     onPressed: () => runPyreChatImport(context, store),
                   ),
@@ -320,7 +319,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      icon: const Icon(Icons.restart_alt, size: 16),
+                      icon: const Icon(LucideIcons.rotateCcw, size: 16),
                       label: const Text('Atur ulang ke pengaturan pabrik'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: EmberColors.danger,
@@ -413,13 +412,8 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
                   ? '⚠ $missingImages file gambar TIDAK bisa disertakan dalam cadangan — filenya hilang (mungkin hanya ada di perangkat lain yang tersinkron). Jika kamu mengatur ulang sekarang, gambar itu akan hilang dari perangkat ini.\n\n'
                   : '') +
               (backupPath != null
-                  ? 'A full backup (everything except API keys) was saved to:'
-                      '\n\n$backupPath\n\n'
-                      "You'll re-enter API keys after restoring. If you want a "
-                      'totally clean slate afterwards, you can delete that file '
-                      'yourself. Reset now?'
-                  : 'Web: a full backup (no API keys) was downloaded to your '
-                      'device. Keep that file safe. Reset now?'),
+                  ? 'Cadangan lengkap (semua kecuali kunci API) tersimpan di:\n\n$backupPath\n\nKunci API perlu dimasukkan lagi setelah memulihkan. Bila ingin benar-benar bersih, hapus berkas itu sendiri nanti. Atur ulang sekarang?'
+                  : 'Cadangan lengkap (tanpa kunci API) sudah diunduh. Simpan baik-baik. Atur ulang sekarang?'),
         ),
         actions: [
           TextButton(
@@ -632,7 +626,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       }
 
       final subject = _include.contains(_catProviders)
-          ? 'Pyre backup (contains API keys — handle with care)'
+          ? 'Cadangan Pyre (berisi kunci API, simpan baik-baik)'
           : 'Pyre backup';
       try {
         await Share.shareXFiles(
@@ -920,7 +914,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
       lines.add('$label ($current → $inc)');
     }
 
-    add('Characters', 'characters', s.characters.length);
+    add('Karakter', 'characters', s.characters.length);
     add('Personas', 'personas', s.personas.length);
     add('Chats', 'chats', s.chats.length);
     add('Lorebooks', 'lorebooks', s.lorebooks.length);
@@ -939,7 +933,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
         raw.containsKey('liveSheetSettings') ||
         raw.containsKey('scriptSettings') ||
         raw.containsKey('guideSettings')) {
-      lines.add('App settings');
+      lines.add('Pengaturan aplikasi');
     }
     return lines;
   }
@@ -1046,7 +1040,7 @@ class _BackupRestoreScreenState extends State<BackupRestoreScreen> {
             .toList();
       }
     } catch (e) {
-      throw FormatException('Backup parse failed (likely corrupted): $e');
+      throw FormatException('Cadangan gagal dibaca (kemungkinan rusak): $e');
     }
 
     // Audit 2026-06-04 (High): only overwrite the active-* pointers when the

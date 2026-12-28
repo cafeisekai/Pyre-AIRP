@@ -34,32 +34,21 @@ class SmartFallbackScreen extends StatelessWidget {
             title: 'Cara kerja cadangan penyedia otomatis',
             subtitle: 'Fungsinya, dan cara menonaktifkan.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'If the provider you\'re using **fails or refuses** a '
-                    'reply, Pyre offers to retry it on the **next configured '
-                    'provider** — so a single flaky or strict endpoint '
-                    'doesn\'t stop your story.'),
+                    'Bila penyedia **gagal atau menolak** membalas, Pyre menawarkan mencoba lagi dengan **penyedia berikutnya**.'),
               ]),
-              HowItWorksSection('How it works', [
+              HowItWorksSection('Cara kerja', [
                 HowItWorksBlock.bullet(
-                    '**Always user-confirmed, never silent** — Pyre asks '
-                    'before switching, so it never spends a different '
-                    'provider\'s budget behind your back.'),
+                    'Selalu bertanya dulu, tidak pernah berpindah diam-diam.'),
                 HowItWorksBlock.bullet(
-                    '**The order is the provider list** on API Connections. '
-                    'Drag to reorder; your active chat provider is always '
-                    'tried first.'),
+                    'Urutannya mengikuti daftar di Koneksi API; seret untuk mengubahnya.'),
                 HowItWorksBlock.bullet(
-                    '**It learns which providers refuse** — a refusal is a '
-                    'short, unformatted, English brush-off. Pyre remembers '
-                    'which providers tend to give them and suggests the '
-                    'cleanest one (no refusals on record) to switch to.'),
+                    'Pyre mengingat penyedia yang sering menolak dan menyarankan yang paling lancar.'),
               ]),
-              HowItWorksSection('Opting out', [
+              HowItWorksSection('Mematikan', [
                 HowItWorksBlock.paragraph(
-                    'Turn the toggle below **off** and Pyre will never offer '
-                    'to switch — a failed reply just surfaces the error.'),
+                    'Matikan sakelar di bawah; balasan yang gagal hanya menampilkan pesan galatnya.'),
               ]),
             ],
           ),

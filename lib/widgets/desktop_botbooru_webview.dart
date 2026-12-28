@@ -30,6 +30,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_windows/webview_windows.dart';
@@ -498,7 +499,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
           // colour — the one obvious way out of the embed.
           TextButton.icon(
             onPressed: widget.onClose,
-            icon: const Icon(Icons.arrow_back, size: 16),
+            icon: const Icon(LucideIcons.arrowLeft, size: 16),
             label: const Text('Back'),
             style: TextButton.styleFrom(
               foregroundColor: EmberColors.primary,
@@ -514,14 +515,14 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
           // because the icons are universally understood and we want
           // the chrome compact.
           IconButton(
-            icon: const Icon(Icons.chevron_left, size: 20),
+            icon: const Icon(LucideIcons.chevronLeft, size: 20),
             tooltip: 'Browser back',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: _ready == true ? () => _controller.goBack() : null,
           ),
           IconButton(
-            icon: const Icon(Icons.chevron_right, size: 20),
+            icon: const Icon(LucideIcons.chevronRight, size: 20),
             tooltip: 'Browser forward',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
@@ -529,7 +530,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
                 _ready == true ? () => _controller.goForward() : null,
           ),
           IconButton(
-            icon: const Icon(Icons.refresh, size: 18),
+            icon: const Icon(LucideIcons.refreshCw, size: 18),
             tooltip: 'Reload',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
@@ -543,7 +544,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
           // cards, then they pick one in botbooru's OS file dialog.
           OutlinedButton.icon(
             onPressed: _exportCardsAndOpenFolder,
-            icon: const Icon(Icons.drive_folder_upload, size: 14),
+            icon: const Icon(LucideIcons.folderUp, size: 14),
             label: const Text('My cards'),
             style: OutlinedButton.styleFrom(
               padding:
@@ -564,7 +565,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
                     final srcs = await _readGalleryDomSrcs();
                     widget.onImportCurrentUrl(_currentUrl, srcs);
                   },
-            icon: const Icon(Icons.download, size: 14),
+            icon: const Icon(LucideIcons.download, size: 14),
             label: const Text('Use this page for import'),
             style: OutlinedButton.styleFrom(
               padding:
@@ -616,7 +617,7 @@ class _DesktopBotbooruWebviewState extends State<DesktopBotbooruWebview> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.error_outline,
+                    Icon(LucideIcons.circleAlert,
                         color: EmberColors.primary, size: 20),
                     SizedBox(width: 10),
                     Text(

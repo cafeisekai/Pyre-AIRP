@@ -33,25 +33,15 @@ class SystemNoteSettingsScreen extends StatelessWidget {
             title: 'Cara kerja catatan sistem',
             subtitle: 'Instruksi sekali pakai ke model, di tengah chat.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'A **system note** drops a one-off, system-role instruction '
-                    'into the conversation — exactly what the `/sys` command '
-                    'does. Use it to steer the model directly ("describe the '
-                    'room in more detail", "raise the stakes", "keep it in past '
-                    'tense") without speaking as your character.'),
+                    '**Catatan sistem** menyisipkan instruksi langsung untuk model di tengah chat, sama seperti perintah `/sys`. Misalnya: "gambarkan ruangannya lebih rinci".'),
                 HowItWorksBlock.paragraph(
-                    'Unlike a **Guide** (ephemeral, never saved), a system note '
-                    'is a REAL message in the transcript — it stays in history '
-                    'and is re-sent every turn until you delete it. It\'s close '
-                    'to an **OOC** message, but it carries the system role '
-                    'instead of an out-of-character aside.'),
+                    'Berbeda dari **Panduan**, catatan ini tersimpan di riwayat dan dikirim ulang tiap giliran sampai kamu menghapusnya.'),
               ]),
-              HowItWorksSection('Why it\'s off by default', [
+              HowItWorksSection('Kenapa mati secara bawaan', [
                 HowItWorksBlock.paragraph(
-                    'Most people never need it, so to keep the chat input menu '
-                    'tidy it stays hidden until you turn it on here. The `/sys` '
-                    'slash command keeps working either way.'),
+                    'Agar menu input tetap ringkas. Perintah `/sys` tetap berfungsi walau sakelar ini mati.'),
               ]),
             ],
           ),

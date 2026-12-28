@@ -6,52 +6,52 @@ import 'package:pyre/services/creator_cascade.dart';
 
 void main() {
   group('creatorModeLabel', () {
-    test('character mode → "Build a character"', () {
+    test('character mode → "Buat karakter"', () {
       expect(
         creatorModeLabel(mode: 'character', editingPersonaId: null),
-        'Build a character',
+        'Buat karakter',
       );
     });
 
-    test('scenario mode → "Build a Scenario"', () {
+    test('scenario mode → "Buat skenario"', () {
       expect(
         creatorModeLabel(mode: 'scenario', editingPersonaId: null),
-        'Build a Scenario',
+        'Buat skenario',
       );
     });
 
-    test('persona mode + no editingPersonaId → "Build a persona"', () {
+    test('persona mode + no editingPersonaId → "Buat persona"', () {
       expect(
         creatorModeLabel(mode: 'persona', editingPersonaId: null),
-        'Build a persona',
+        'Buat persona',
       );
     });
 
-    test('lorebook mode → "Build a lorebook"', () {
+    test('lorebook mode → "Buat lorebook"', () {
       expect(
         creatorModeLabel(mode: 'lorebook', editingPersonaId: null),
-        'Build a lorebook',
+        'Buat lorebook',
       );
     });
 
-    test('persona mode + editingPersonaId set → "Edit persona"', () {
+    test('persona mode + editingPersonaId set → "Ubah persona"', () {
       expect(
         creatorModeLabel(mode: 'persona', editingPersonaId: 'persona-abc'),
-        'Edit persona',
+        'Ubah persona',
       );
     });
 
-    test('edit mode + no editingPersonaId → "Edit card"', () {
+    test('edit mode + no editingPersonaId → "Ubah kartu"', () {
       expect(
         creatorModeLabel(mode: 'edit', editingPersonaId: null),
-        'Edit card',
+        'Ubah kartu',
       );
     });
 
-    test('edit mode + editingPersonaId set → "Edit persona"', () {
+    test('edit mode + editingPersonaId set → "Ubah persona"', () {
       expect(
         creatorModeLabel(mode: 'edit', editingPersonaId: 'persona-xyz'),
-        'Edit persona',
+        'Ubah persona',
       );
     });
 

@@ -148,10 +148,10 @@ void main() {
       await tester.pumpWidget(_host(store, const RegexRuleEditorScreen()));
       await tester.pumpAndSettle();
 
-      // The default sample contains "fox"; a global fox→CAT rule should show
+      // The default sample contains "anjing"; a global anjing→CAT rule should show
       // CAT in the live preview WITHOUT saving anything.
       await tester.enterText(
-          find.widgetWithText(TextField, 'Cari'), '/fox/g');
+          find.widgetWithText(TextField, 'Cari'), '/anjing/g');
       await tester.enterText(
           find.widgetWithText(TextField, 'Ganti'), 'CAT');
       await tester.pumpAndSettle();
@@ -161,10 +161,10 @@ void main() {
       // word. (The pure engine is tested elsewhere; here we prove the screen
       // wires the form fields → applyRegexRules → the on-screen Result.)
       final resultText = applyRegexRules(
-        'The quick brown fox jumps over the lazy dog.',
+        'Rubah cokelat melompati anjing yang malas.',
         [
           RegexRule(
-            pattern: 'fox',
+            pattern: 'anjing',
             flags: 'g',
             replacement: 'CAT',
           ),

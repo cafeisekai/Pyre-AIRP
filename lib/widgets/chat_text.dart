@@ -11,6 +11,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme.dart';
 import 'lightbox.dart';
@@ -344,11 +345,12 @@ class ChatText extends StatelessWidget {
               text: src.substring(i + 2, closeIdx),
               style: base.copyWith(
                 fontWeight: FontWeight.w800,
-                color: const Color(0xFFFFFFFF),
+                color: EmberColors.textHigh,
                 fontSize: (base.fontSize ?? 15) + 2,
-                shadows: const [
-                  Shadow(color: Color(0xAAFFFFFF), blurRadius: 8),
-                ],
+                // Pendar lembut hanya terbaca di latar gelap.
+                shadows: EmberColors.active.brightness == Brightness.dark
+                    ? const [Shadow(color: Color(0xAAFFFFFF), blurRadius: 8)]
+                    : null,
               ),
             ),
           );
@@ -493,7 +495,7 @@ class _InlineImage extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.broken_image_outlined, size: 18, color: EmberColors.textDim),
+        Icon(LucideIcons.imageOff, size: 18, color: EmberColors.textDim),
         const SizedBox(width: 8),
         Flexible(
           child: Text(

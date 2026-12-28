@@ -5,7 +5,8 @@
 // unit-testable guard for the shared rule: "whenever uiPrefs is replaced
 // wholesale, re-apply the palette".)
 
-import 'package:flutter/material.dart' show Color;
+import 'dart:ui' show Brightness;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pyre/services/store_backend.dart';
 import 'package:pyre/state/app_store.dart';
@@ -24,16 +25,18 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('factoryReset re-applies the default palette immediately', () async {
+    EmberColors.debugPlatformBrightness = Brightness.light;
+    addTearDown(() => EmberColors.debugPlatformBrightness = null);
     final store = AppStore(storage: _NoopBackend());
-    store.setAccentColor(0xFF123456);
-    expect(EmberColors.primary, const Color(0xFF123456),
+    store.setAccentColor(0xFFC94A4A);
+    expect(EmberColors.primary, isNot(paletteById('sistem', platform: Brightness.light).primary),
         reason: 'sanity: the accent override is live before the reset');
 
     await store.factoryReset();
 
     expect(store.uiPrefs.accentArgb, isNull);
-    expect(store.uiPrefs.activeThemeId, 'moonlit');
-    expect(EmberColors.primary, paletteById('moonlit').primary,
+    expect(store.uiPrefs.activeThemeId, 'sistem');
+    expect(EmberColors.primary, paletteById('sistem', platform: Brightness.light).primary,
         reason: 'the palette must reset with the prefs, not on next restart');
   });
 }

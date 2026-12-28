@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/models.dart';
@@ -39,8 +40,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
         isLocalhostKind: widget.provider.kind == ProviderKind.localhost)) {
       if (!mounted) return;
       setState(() {
-        _error = "This provider's URL points at a private or internal "
-            'address. For a local server, set its type to Localhost.';
+        _error = 'Alamat penyedia ini mengarah ke jaringan privat. Untuk server lokal, pilih tipe Localhost.';
         _loading = false;
       });
       return;
@@ -127,7 +127,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
                           fontSize: 17, fontWeight: FontWeight.w600)),
                   const Spacer(),
                   IconButton(
-                    icon: Icon(Icons.refresh,
+                    icon: Icon(LucideIcons.refreshCw,
                         color: EmberColors.textMid),
                     onPressed: () {
                       setState(() {
@@ -145,7 +145,7 @@ class _ModelPickerSheetState extends State<ModelPickerSheet> {
               child: TextField(
                 decoration: const InputDecoration(
                   hintText: 'Cari…',
-                  prefixIcon: Icon(Icons.search, size: 18),
+                  prefixIcon: Icon(LucideIcons.search, size: 18),
                   isDense: true,
                 ),
                 onChanged: (v) => setState(() => _query = v.toLowerCase()),

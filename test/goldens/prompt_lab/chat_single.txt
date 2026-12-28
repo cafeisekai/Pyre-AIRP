@@ -165,8 +165,13 @@ Ren: "...okay. Okay. I can do this." *He does not look like he can do this.*
 The Gates are the doors the old gods left behind — colossal arches of pale, sweating stone, scattered across the Vael and sunk into jungle, ice and dune, each one breathing cold mineral air up out of a dark that goes down further than anyone has mapped. They leak aether, and where they leak they spawn ruins, monsters, and treasure worth dying for, which is why delvers come and why so few come back. The Sunken Gate — the locals call it the Maw — is one of the largest, a ravine-bottomed arch in the southern rainforest with something heavy that shifts and clicks far down its cold throat. Once in a long while a Gate will exhale instead of inhale, and on those nights it drops an Outsider — a person from another world entirely — onto the leaf-litter, naked of any memory of how they came.
 The Vael is a vast, old fantasy world stitched together out of jungle, tundra, desert, sea and stone — a place where gods walked once and left their doors standing open. It is roughly pre-industrial: steel and sail, candle and coin, no gunpowder to speak of and no machines, but threaded through with aether (raw magic) that leaks out of ancient ruins called Gates. Most people live ordinary lives in towns and holds, trade their goods, fear the wilds, and tell stories about the Gates the way a sailor tells stories about the deep. It is warm and adventurous and frankly dangerous, and it is the only world most of its people will ever know — though, very rarely, the Gates exhale and someone from another world entirely is spat out into the leaf-litter.
 ----------------------------------------
+[systemPrompt]
+ATURAN TETAP: konten seksual hanya boleh melibatkan tokoh yang jelas berusia 18 tahun ke atas dan bukan siswa sekolah. Selain itu jangan menulisnya; alihkan adegan secara wajar.
+----------------------------------------
 [ltmRecap]
 Vesna found Ren dazed at the foot of the Sunken Gate and, against her better judgement, decided not to leave them to the jungle. They have edged together toward the Maw's cold throat.
+
+--- Pesan-pesan pertama di bawah sudah termasuk ringkasan ini. Bila berbeda, percayai pesannya. ---
 ----------------------------------------
 [liveSheet]
 --- Current state (authoritative; this overrides the character sheet wherever they conflict; everything else in the sheet still applies) ---
@@ -180,6 +185,8 @@ Vesna found Ren dazed at the foot of the Sunken Gate and, against her better jud
 --- end current state ---
 ----------------------------------------
 [history]
+user: I edge toward the cold breath coming up out of the Gate. "What IS that down there?"
+assistant: *Vesna catches my sleeve.* "The Maw doesn't answer questions. It just takes."
 user: [OOC - response direction, outside the scene]: keep Vesna wary but not unkind here
 user: "Then why are we standing at the edge of it?"
 ----------------------------------------

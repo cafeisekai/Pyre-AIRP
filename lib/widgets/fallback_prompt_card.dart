@@ -4,6 +4,7 @@
 // the chat screen owns the decision and the regeneration.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../theme.dart';
 
 enum FallbackReason { infra, refusal }
@@ -40,9 +41,9 @@ class FallbackPromptCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isRefusal = reason == FallbackReason.refusal;
     final title = isRefusal
-        ? 'Looks like $failedName declined this.'
+        ? '$failedName sepertinya menolak.'
         : '$failedName didn\'t respond.';
-    final icon = isRefusal ? Icons.block : Icons.cloud_off;
+    final icon = isRefusal ? LucideIcons.ban : LucideIcons.cloudOff;
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 6),

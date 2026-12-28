@@ -14,6 +14,7 @@ import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../models/models.dart';
 import '../services/chat_import.dart';
@@ -124,8 +125,8 @@ Future<void> _showChatImportSummary(
         'alternates restored.');
   }
   lines.add(summary.characterBound
-      ? 'Linked to its character in your library.'
-      : 'Imported as a standalone chat.');
+      ? 'Terhubung ke karakternya di pustaka.'
+      : 'Diimpor sebagai chat mandiri.');
   lines.add('Format: $formatLabel.');
   lines.addAll(summary.warnings);
 
@@ -135,7 +136,7 @@ Future<void> _showChatImportSummary(
       backgroundColor: EmberColors.bgPanel,
       title: Row(
         children: [
-          Icon(Icons.download_done, color: EmberColors.primary, size: 22),
+          Icon(LucideIcons.hardDriveDownload, color: EmberColors.primary, size: 22),
           const SizedBox(width: 10),
           const Expanded(child: Text('Chat diimpor')),
         ],

@@ -11,6 +11,7 @@ import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../services/regex_rules.dart';
@@ -35,12 +36,12 @@ class RegexRulesScreen extends StatelessWidget {
         title: const Text('Regex (cari/ganti)'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.file_upload_outlined),
+            icon: const Icon(LucideIcons.upload),
             tooltip: 'Impor dari SillyTavern…',
             onPressed: () => _importStRegexFile(context),
           ),
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: const Icon(LucideIcons.plus),
             tooltip: 'Aturan baru',
             onPressed: () => _openEditor(context, null),
           ),
@@ -57,36 +58,25 @@ class RegexRulesScreen extends StatelessWidget {
             title: 'Cara kerja aturan regex',
             subtitle: 'Cari/ganti langsung, tidak merusak.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'A **regex rule** is a find/replace that rewrites chat '
-                    'text on the fly — strip a model\'s quirk, reformat '
-                    'names, hide tokens, or clean up stray markup.'),
+                    '**Aturan regex** mencari dan mengganti teks chat secara langsung: membuang kebiasaan model, merapikan nama, atau membersihkan markup.'),
               ]),
-              HowItWorksSection('Where it applies', [
+              HowItWorksSection('Di mana berlaku', [
                 HowItWorksBlock.bullet(
-                    '**Displayed text** — transforms only the chat bubble '
-                    'you see.'),
+                    '**Teks yang ditampilkan**: hanya mengubah yang kamu lihat.'),
                 HowItWorksBlock.bullet(
-                    '**Prompt sent to the model** — transforms the history '
-                    'in-flight before it\'s sent.'),
-                HowItWorksBlock.bullet(
-                    'A rule can target **user input**, **AI output**, or '
-                    'both. Pick the streams and stages in the editor.'),
-              ]),
-              HowItWorksSection('Non-destructive', [
+                    '**Prompt ke model**: mengubah riwayat sesaat sebelum dikirim.'),
                 HowItWorksBlock.paragraph(
-                    'Your stored messages are **never changed**. Toggling a '
-                    'rule off — or deleting it — instantly reverts to the '
-                    'original text. It\'s always safe to experiment.'),
+                    'Aturan bisa menyasar masukanmu, keluaran AI, atau keduanya.'),
               ]),
-              HowItWorksSection('Building & importing', [
-                HowItWorksBlock.bullet(
-                    'Tap **+** to write a rule, with a **live test box** so '
-                    'you see the effect as you type.'),
-                HowItWorksBlock.bullet(
-                    '**Import SillyTavern regex** scripts with the upload '
-                    'button.'),
+              HowItWorksSection('Aman dicoba', [
+                HowItWorksBlock.paragraph(
+                    'Pesan tersimpan **tidak pernah diubah**. Matikan aturan dan teks asli kembali.'),
+              ]),
+              HowItWorksSection('Membuat dan mengimpor', [
+                HowItWorksBlock.paragraph(
+                    'Ketuk **+** untuk menulis aturan dengan kotak uji langsung, atau impor skrip regex SillyTavern lewat tombol unggah.'),
               ]),
             ],
           ),
@@ -128,7 +118,7 @@ class RegexRulesScreen extends StatelessWidget {
                     child: ListTile(
                       leading: ReorderableDragStartListener(
                         index: i,
-                        child: Icon(Icons.drag_indicator,
+                        child: Icon(LucideIcons.gripVertical,
                             color: EmberColors.textMid),
                       ),
                       title: Text(
@@ -155,7 +145,7 @@ class RegexRulesScreen extends StatelessWidget {
                             },
                           ),
                           PopupMenuButton<String>(
-                            icon: Icon(Icons.more_vert,
+                            icon: Icon(LucideIcons.ellipsisVertical,
                                 color: EmberColors.textMid),
                             onSelected: (choice) async {
                               if (choice == 'edit') {
@@ -269,7 +259,7 @@ class RegexRulesScreen extends StatelessWidget {
         'Imported $added rule${added == 1 ? "" : "s"}',
         if (skipped > 0) '$skipped duplicate${skipped == 1 ? "" : "s"} skipped',
         if (disabledCount > 0)
-          '$disabledCount imported disabled (review before enabling)',
+          '$disabledCount diimpor dalam keadaan mati (periksa sebelum menyalakan)',
       ];
       messenger.showSnackBar(SnackBar(content: Text('${parts.join(' · ')}.')));
     } catch (e) {
@@ -320,7 +310,7 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     _replace = TextEditingController(text: r?.replacement ?? '');
     _trim = TextEditingController(text: (r?.trimStrings ?? const []).join('\n'));
     _sample = TextEditingController(
-        text: 'The quick brown fox jumps over the lazy dog.');
+        text: 'Rubah cokelat melompati anjing yang malas.');
     _userInput = r?.streams.contains(RegexStream.userInput) ?? true;
     _aiOutput = r?.streams.contains(RegexStream.aiOutput) ?? true;
     _affectsDisplay = r?.affectsDisplay ?? true;
@@ -353,10 +343,10 @@ class _RegexRuleEditorScreenState extends State<RegexRuleEditorScreen> {
     final raw = _find.text;
     if (raw.trim().isEmpty) return null;
     final lit = parseRegexLiteral(raw);
-    if (lit.pattern.isEmpty) return 'Pattern is empty.';
+    if (lit.pattern.isEmpty) return 'Pola masih kosong.';
     return regexPatternIsValid(lit.pattern, lit.flags)
         ? null
-        : 'Invalid regex — this rule would never match anything.';
+        : 'Regex tidak valid; aturan ini tidak akan cocok dengan apa pun.';
   }
 
   /// Build the in-progress rule from the current form fields (for preview /

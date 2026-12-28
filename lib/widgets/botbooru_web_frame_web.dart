@@ -35,6 +35,7 @@ import 'dart:js_interop';
 import 'dart:ui_web' as ui_web;
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:web/web.dart' as web;
 
 import '../services/bbx_utils.dart';
@@ -286,7 +287,7 @@ class _BotbooruWebFrameState extends State<BotbooruWebFrame> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.open_in_new,
+          Icon(LucideIcons.externalLink,
               size: 48, color: EmberColors.textMid.withAlpha(128)),
           const SizedBox(height: 16),
           Text(
@@ -295,7 +296,7 @@ class _BotbooruWebFrameState extends State<BotbooruWebFrame> {
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
-            icon: const Icon(Icons.open_in_new, size: 14),
+            icon: const Icon(LucideIcons.externalLink, size: 14),
             label: const Text('Buka BotBooru secara eksternal'),
             onPressed: () {
               try {
@@ -337,14 +338,14 @@ class _Toolbar extends StatelessWidget {
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.home_outlined, size: 18),
+            icon: const Icon(LucideIcons.house, size: 18),
             tooltip: 'Beranda',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
             onPressed: onHome,
           ),
           IconButton(
-            icon: const Icon(Icons.arrow_back, size: 18),
+            icon: const Icon(LucideIcons.arrowLeft, size: 18),
             tooltip: 'Kembali',
             color: EmberColors.textMid,
             visualDensity: VisualDensity.compact,
@@ -352,7 +353,7 @@ class _Toolbar extends StatelessWidget {
           ),
           const Spacer(),
           OutlinedButton.icon(
-            icon: const Icon(Icons.download, size: 14),
+            icon: const Icon(LucideIcons.download, size: 14),
             label: const Text('Impor kartu ini'),
             onPressed: onImport,
             style: OutlinedButton.styleFrom(
@@ -365,7 +366,7 @@ class _Toolbar extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           OutlinedButton.icon(
-            icon: const Icon(Icons.open_in_new, size: 14),
+            icon: const Icon(LucideIcons.externalLink, size: 14),
             label: const Text('Buka secara eksternal'),
             onPressed: () {
               try {

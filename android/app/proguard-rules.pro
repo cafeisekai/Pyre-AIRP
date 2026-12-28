@@ -38,7 +38,7 @@
 # Keep model classes that we serialize via reflection (none today, but
 # leave the rule scaffolded — toJson/fromJson are explicit dart so this
 # is currently a no-op, here for forward compatibility).
--keep class com.example.emberchat.models.** { *; }
+-keep class io.github.cafeisekai.pyreairp.models.** { *; }
 
 # Don't strip kotlin coroutines stack frames (helps real crash reports).
 -keepattributes SourceFile,LineNumberTable

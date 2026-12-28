@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../state/app_store.dart';
+import '../services/story_time.dart' show chatPreview;
 import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/confirm_dialog.dart';
@@ -31,7 +33,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
         title: Text(character?.name ?? 'Chat'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: const Icon(LucideIcons.plus),
             tooltip: 'Chat baru',
             onPressed: character == null
                 ? null
@@ -45,7 +47,7 @@ class ChatsOfCharacterScreen extends StatelessWidget {
       ),
       body: chats.isEmpty
           ? const EmptyState(
-              icon: Icons.chat_bubble_outline,
+              icon: LucideIcons.messageCircle,
               title: 'Tidak ada chat dengan karakter ini',
               subtitle: 'Ketuk + untuk memulai satu.',
             )
@@ -118,7 +120,9 @@ class _ChatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lastMsg = chat.messages.isEmpty ? null : chat.messages.last;
-    final lastText = lastMsg?.text ?? 'No messages yet.';
+    final lastText = lastMsg == null
+        ? 'Belum ada pesan.'
+        : chatPreview(lastMsg.text);
     final persona = chat.personaId == null
         ? null
         : store.personas.firstWhere(
@@ -226,7 +230,7 @@ class _ChatRow extends StatelessWidget {
               ),
             ),
             IconButton(
-              icon: Icon(Icons.more_vert, color: EmberColors.textDim),
+              icon: Icon(LucideIcons.ellipsisVertical, color: EmberColors.textDim),
               tooltip: 'Aksi chat',
               onPressed: () => _showRowKebab(context, store, chat),
             ),
@@ -282,7 +286,7 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.open_in_new),
+            leading: const Icon(LucideIcons.externalLink),
             title: const Text('Buka chat'),
             onTap: () {
               Navigator.pop(sheet);
@@ -292,7 +296,7 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.drive_file_rename_outline),
+            leading: const Icon(LucideIcons.penLine),
             title: const Text('Ganti nama chat'),
             onTap: () {
               Navigator.pop(sheet);
@@ -300,7 +304,7 @@ void _showRowKebab(BuildContext context, AppStore store, Chat chat) {
             },
           ),
           ListTile(
-            leading: Icon(Icons.delete_outline,
+            leading: Icon(LucideIcons.trash2,
                 color: EmberColors.danger),
             title: Text('Hapus chat',
                 style: TextStyle(color: EmberColors.danger)),
@@ -364,9 +368,9 @@ String _relative(int ms) {
   final now = DateTime.now();
   final d = DateTime.fromMillisecondsSinceEpoch(ms);
   final diff = now.difference(d);
-  if (diff.inMinutes < 1) return 'just now';
-  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-  if (diff.inHours < 24) return '${diff.inHours}h ago';
-  if (diff.inDays < 30) return '${diff.inDays}d ago';
+  if (diff.inMinutes < 1) return 'baru saja';
+  if (diff.inMinutes < 60) return '${diff.inMinutes} mnt lalu';
+  if (diff.inHours < 24) return '${diff.inHours} jam lalu';
+  if (diff.inDays < 30) return '${diff.inDays} hari lalu';
   return '${d.day}/${d.month}/${d.year}';
 }

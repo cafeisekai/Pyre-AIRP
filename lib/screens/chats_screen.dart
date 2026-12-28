@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../state/app_store.dart';
+import '../services/story_time.dart' show chatPreview;
 import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/confirm_dialog.dart';
@@ -32,7 +34,7 @@ class ChatsScreen extends StatelessWidget {
     final newChatButton = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       child: ElevatedButton.icon(
-        icon: const Icon(Icons.add, size: 16),
+        icon: const Icon(LucideIcons.plus, size: 16),
         label: const Text('Chat baru'),
         onPressed: () => startNewChatFlow(context),
       ),
@@ -41,18 +43,15 @@ class ChatsScreen extends StatelessWidget {
     if (chats.isEmpty) {
       return Scaffold(
         appBar: AppBar(
-          title: Text('Pyre',
-              style: TextStyle(
-                  color: EmberColors.primary, fontWeight: FontWeight.w700)),
-          centerTitle: true,
+          title: const Text('Chat'),
           actions: [newChatButton],
         ),
         body: EmptyState(
-          icon: Icons.chat_bubble_outline,
+          icon: LucideIcons.messageCircle,
           title: 'Belum ada chat',
           subtitle: 'Mulai satu di sini — solo atau satu grup — atau ketuk karakter di tab Pustaka.',
           ctaLabel: 'Chat baru',
-          ctaIcon: Icons.add,
+          ctaIcon: LucideIcons.plus,
           onCta: () => startNewChatFlow(context),
         ),
       );
@@ -72,14 +71,7 @@ class ChatsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Pyre',
-          style: TextStyle(
-            color: EmberColors.primary,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        centerTitle: true,
+        title: const Text('Chat'),
         actions: [newChatButton],
       ),
       body: Column(
@@ -97,7 +89,7 @@ class ChatsScreen extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  '${chats.length} ${chats.length == 1 ? "chat" : "chats"}',
+                  '${chats.length} chat',
                   style: TextStyle(
                       color: EmberColors.textMid, fontSize: 12),
                 ),
@@ -172,8 +164,8 @@ class _CharacterChatsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final latest = chats.first;
     final lastText = latest.messages.isEmpty
-        ? 'No messages yet.'
-        : latest.messages.last.text;
+        ? 'Belum ada pesan.'
+        : chatPreview(latest.messages.last.text);
     final count = chats.length;
     // 2026-07-05 (Gui): the list gave NO hint a chat is a group / party.
     // Build a compact info line from the LATEST chat: member roster (+ Party
@@ -186,14 +178,14 @@ class _CharacterChatsRow extends StatelessWidget {
           .whereType<String>()
           .toList();
       infoParts.add(
-          'Group: ${names.join(', ')}${latest.partyMode ? ' · Party mode' : ''}');
+          'Grup: ${names.join(', ')}${latest.partyMode ? ' · Mode grup' : ''}');
     }
     if (latest.personaIds.length > 1) {
       final names = latest.personaIds
           .map((id) => store.personaById(id)?.name)
           .whereType<String>()
           .toList();
-      if (names.isNotEmpty) infoParts.add('as ${names.join(', ')}');
+      if (names.isNotEmpty) infoParts.add('sebagai ${names.join(', ')}');
     }
     return InkWell(
       onTap: () => _open(context),
@@ -256,7 +248,7 @@ class _CharacterChatsRow extends StatelessWidget {
               ),
             ),
             IconButton(
-              icon: Icon(Icons.more_vert, color: EmberColors.textDim),
+              icon: Icon(LucideIcons.ellipsisVertical, color: EmberColors.textDim),
               tooltip: 'Aksi',
               onPressed: () => _showGroupKebab(context),
             ),
@@ -276,7 +268,7 @@ class _CharacterChatsRow extends StatelessWidget {
           children: [
             if (chats.length > 1 && characterId != null)
               ListTile(
-                leading: const Icon(Icons.list_alt_outlined),
+                leading: const Icon(LucideIcons.list),
                 title: const Text('Buka daftar chat'),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -287,7 +279,7 @@ class _CharacterChatsRow extends StatelessWidget {
                 },
               ),
             ListTile(
-              leading: Icon(Icons.add_comment_outlined,
+              leading: Icon(LucideIcons.messageCirclePlus,
                   color: EmberColors.primary),
               title: const Text('Chat baru'),
               onTap: () {
@@ -302,7 +294,7 @@ class _CharacterChatsRow extends StatelessWidget {
             // the per-chat rename lives in the drilldown list).
             if (chats.length == 1)
               ListTile(
-                leading: const Icon(Icons.drive_file_rename_outline),
+                leading: const Icon(LucideIcons.penLine),
                 title: const Text('Ganti nama chat'),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -310,7 +302,7 @@ class _CharacterChatsRow extends StatelessWidget {
                 },
               ),
             ListTile(
-              leading: Icon(Icons.delete_outline,
+              leading: Icon(LucideIcons.trash2,
                   color: EmberColors.danger),
               title: Text(
                 chats.length == 1
@@ -346,9 +338,9 @@ String _relative(int ms) {
   final now = DateTime.now();
   final d = DateTime.fromMillisecondsSinceEpoch(ms);
   final diff = now.difference(d);
-  if (diff.inMinutes < 1) return 'just now';
-  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-  if (diff.inHours < 24) return '${diff.inHours}h ago';
-  if (diff.inDays < 30) return '${diff.inDays}d ago';
+  if (diff.inMinutes < 1) return 'baru saja';
+  if (diff.inMinutes < 60) return '${diff.inMinutes} mnt lalu';
+  if (diff.inHours < 24) return '${diff.inHours} jam lalu';
+  if (diff.inDays < 30) return '${diff.inDays} hari lalu';
   return '${d.day}/${d.month}/${d.year}';
 }

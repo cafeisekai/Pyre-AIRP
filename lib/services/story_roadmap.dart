@@ -2,10 +2,11 @@
 // Active beats are injected into the model context (later wave) with
 // anti-rush framing so the AI builds toward them gradually.
 import '../models/models.dart';
+import 'prompt_overrides.dart';
 
 const _kRoadmapHeader =
     '--- Story roadmap (the writer\'s planned FUTURE developments — these have NOT happened yet) ---';
-const _kRoadmapFraming =
+const String kRoadmapFraming =
     'Build these in GRADUALLY across many messages. Foreshadow and set up; '
     'advance at most a small step per reply, and only when the story organically '
     'reaches it. NEVER trigger a beat before the conditions written into it '
@@ -34,7 +35,7 @@ String buildStoryRoadmapBlock(Chat chat, {int beatsCap = 0}) {
   }
   final buf = StringBuffer();
   buf.writeln(_kRoadmapHeader);
-  buf.writeln(_kRoadmapFraming);
+  buf.writeln(promptText('chat.skrip', kRoadmapFraming));
   for (final b in active) {
     buf.writeln('- ${b.text.trim()}');
   }

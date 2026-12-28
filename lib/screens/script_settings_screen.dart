@@ -61,63 +61,21 @@ class _ScriptSettingsScreenState extends State<ScriptSettingsScreen> {
             title: 'Cara kerja Skrip',
             subtitle: 'Apa itu, cara mengatur tempo, kontrol.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'The Script lets you **plant future plot beats** — '
-                    'things you want to happen later in the story. Pyre '
-                    'then nudges the roleplay toward them **gradually** '
-                    'instead of rushing there in the next reply.'),
-                HowItWorksBlock.paragraph(
-                    'Write it and forget it: you set the destination, the '
-                    'AI builds toward it over time.'),
+                    '**Skrip** menanam kejadian yang kamu inginkan nanti. Pyre mengarahkan cerita ke sana **sedikit demi sedikit**, bukan langsung di balasan berikutnya.'),
               ]),
-              HowItWorksSection('How it works', [
+              HowItWorksSection('Cara kerja', [
                 HowItWorksBlock.bullet(
-                    '**Add beats** in the Script editor (a chat\'s menu → '
-                    'Script). Keep each one a short, concrete idea.'),
+                    'Tambahkan kejadian lewat menu chat → Skrip. Satu ide pendek per butir.'),
                 HowItWorksBlock.bullet(
-                    '**Active beats are injected as SOFT direction**, not '
-                    'commands. The framing tells the model to foreshadow '
-                    'and set up, advance a small step at a time, and only '
-                    'when the story organically reaches it — never to fire '
-                    'a beat early or resolve it all in one reply.'),
+                    'Kejadian aktif dikirim sebagai arahan lunak: model memberi isyarat dan membangun, bukan memaksakan.'),
                 HowItWorksBlock.bullet(
-                    '**Mark a beat done** once it\'s been fulfilled (the '
-                    'editor also moves a beat aside when it\'s clearly '
-                    'happened). Done beats stop being injected, freeing '
-                    'room for new ones.'),
+                    'Tandai **selesai** bila sudah terjadi; butir itu berhenti dikirim dan bisa diaktifkan lagi.'),
               ]),
-              HowItWorksSection('Settings', [
+              HowItWorksSection('Pengaturan', [
                 HowItWorksBlock.bullet(
-                    '**Inject at most N directions** — cap how many active '
-                    'beats are sent to the model at once. Useful when you '
-                    'have many queued and want to keep the context '
-                    'footprint low. Set it to 0 to send all active '
-                    'beats.'),
-              ]),
-              HowItWorksSection('Controls (per chat)', [
-                HowItWorksBlock.bullet(
-                    '**Add** a new beat.'),
-                HowItWorksBlock.bullet(
-                    '**Edit** a beat\'s wording inline.'),
-                HowItWorksBlock.bullet(
-                    '**Mark done** when it\'s been fulfilled.'),
-                HowItWorksBlock.bullet(
-                    '**Reactivate** a done beat to bring it back into '
-                    'play.'),
-              ]),
-              HowItWorksSection('When to use it', [
-                HowItWorksBlock.paragraph(
-                    'When you have a destination or a twist in mind but '
-                    'want organic pacing — building toward it naturally '
-                    'rather than the AI rushing straight there.'),
-              ]),
-              HowItWorksSection('Honest note', [
-                HowItWorksBlock.paragraph(
-                    'Beats are **soft guidance**, not a script the model '
-                    'must follow line by line. The model paces them, so '
-                    'exact timing varies. Keep each beat concise — a clear '
-                    'one-line idea steers better than a paragraph.'),
+                    '**Jumlah arahan** membatasi berapa kejadian aktif yang dikirim sekaligus. Isi 0 untuk mengirim semuanya.'),
               ]),
             ],
           ),

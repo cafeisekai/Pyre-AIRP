@@ -15,6 +15,7 @@
 // off setup step, the QR was always a convenience for native users.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../services/lan_client.dart';
 import '../theme.dart';
@@ -249,7 +250,7 @@ class _WebPairFirstScreenState extends State<_WebPairFirstScreen> {
                 else
                   ElevatedButton.icon(
                     onPressed: _busy ? null : _requestConfirm,
-                    icon: const Icon(Icons.computer),
+                    icon: const Icon(LucideIcons.monitor),
                     label: const Text('Pasangkan dengan PC ini'),
                   ),
                 const SizedBox(height: 6),

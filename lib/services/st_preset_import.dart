@@ -33,7 +33,7 @@ class StImportResult {
 
 StImportResult parseSillyTavernPreset(String jsonText) {
   final root = jsonDecode(jsonText);
-  if (root is! Map) throw const FormatException('Not a JSON object');
+  if (root is! Map) throw const FormatException('Bukan objek JSON');
   final map = root.cast<String, dynamic>();
 
   // Pass-through path — re-importing one of our own exports.

@@ -40,7 +40,7 @@ String _system(List<Character> cast,
     inFlightMessageId: null,
   )).turns.map((t) => t.content).join('\n');
   expect(all, isNot(contains('dewasa}}')), reason: 'penanda tidak boleh bocor');
-  expect(all, contains('Konten seksual hanya boleh melibatkan'));
+  expect(all, contains('konten seksual hanya boleh melibatkan'));
   return all;
 }
 

@@ -69,14 +69,22 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pyre/models/models.dart';
+import 'package:pyre/services/age_guard.dart';
 import 'package:pyre/services/chat_api.dart' show ChatTurn;
 import 'package:pyre/services/chat_prompt_builder.dart';
 
 /// The exact serialization used to turn a built prompt into a comparable
 /// string. Kept as a top-level function so every scenario uses the identical
 /// format (task step 2 requirement).
-String _serialize(List<ChatTurn> turns) =>
-    [for (final t in turns) '${t.role}\n${t.content}'].join('\n===TURN===\n');
+/// Aturan usia harus ada tepat sekali di slot sistem pertama; golden di bawah
+/// menyimpan perakitan tanpa kalimat itu.
+String _serialize(List<ChatTurn> turns) {
+  final all =
+      [for (final t in turns) '${t.role}\n${t.content}'].join('\n===TURN===\n');
+  expect(turns.first.content, contains(kAgeGuard));
+  expect(kAgeGuard.allMatches(all), hasLength(1));
+  return all.replaceFirst('\n$kAgeGuard\n', '');
+}
 
 /// Minimal deterministic message builder — fixed variant, fixed createdAt.
 Message _msg(String id, MessageKind kind, String text, {String? characterId}) =>
@@ -1180,6 +1188,14 @@ A quiet blacksmith with soot-stained hands.
 
 --- Story so far (recap) ---
 Alex arrived in town and struck up an easy rapport with Sera at the forge.
+
+--- Pesan-pesan pertama di bawah sudah termasuk ringkasan ini. Bila berbeda, percayai pesannya. ---
+===TURN===
+user
+Good morning, Sera.
+===TURN===
+assistant
+*Sera nods once.* "Morning."
 ===TURN===
 user
 Anything new today?

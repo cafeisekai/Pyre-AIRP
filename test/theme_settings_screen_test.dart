@@ -1,23 +1,7 @@
-// Wave B — widget + unit tests for ThemeSettingsScreen.
-//
-// Coverage:
-//   1. Widget test: pump ThemeSettingsScreen with a real AppStore backed by
-//      a no-op StoreBackend, find all three theme tiles, tap "Moonlit",
-//      and assert store.uiPrefs.activeThemeId == 'moonlit'.
-//   2. Widget test: tapping an accent swatch calls setAccentColor and the
-//      store reflects the new argb.
-//   3. Widget test: tapping "Match theme" clears the accent (null).
-//   4. Unit test: the pure _themeName-equivalent (paletteById) returns the
-//      correct display name for each palette id, including the unknown-id
-//      fallback to Moonlit.
-//
-// Harness follows new_features_ui_test.dart conventions:
-//   • AppStore built with _NoopBackend — no disk / platform channels.
-//   • Screen wrapped in ChangeNotifierProvider<AppStore> + MaterialApp.
-//   • Roomy view so all tiles are in the visible layout.
-//   • addTearDown resets the view so nothing leaks into the next test.
+// Layar Tampilan: pilihan tema dan warna aksen mengubah AppStore.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -58,51 +42,50 @@ void _useRoomyView(WidgetTester tester) {
 // ---------------------------------------------------------------------------
 
 void main() {
-  // ── 1. Theme tiles appear and tapping Moonlit updates the store ─────────
+  // ── 1. Theme tiles appear and tapping Gelap updates the store ─────────
   group('ThemeSettingsScreen — theme tiles', () {
-    testWidgets('all three palette names are visible', (tester) async {
+    testWidgets('all theme names are visible', (tester) async {
       _useRoomyView(tester);
       final store = AppStore(storage: _NoopBackend());
 
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      expect(find.text('Ember'), findsOneWidget);
-      expect(find.text('Moonlit'), findsOneWidget);
-      expect(find.text('Hearth'), findsOneWidget);
+      for (final name in kThemeModes.values) {
+        expect(find.text(name), findsOneWidget);
+      }
 
       await store.flushPersist();
     });
 
-    testWidgets('tapping Moonlit sets activeThemeId to moonlit', (tester) async {
+    testWidgets('tapping Gelap sets activeThemeId to gelap', (tester) async {
       _useRoomyView(tester);
       final store = AppStore(storage: _NoopBackend());
-      // Moonlit is the default, so start elsewhere or the tap proves nothing.
-      store.setActiveTheme('ember');
-      expect(store.uiPrefs.activeThemeId, 'ember');
+      store.setActiveTheme('terang');
+      expect(store.uiPrefs.activeThemeId, 'terang');
 
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Moonlit'));
+      await tester.tap(find.text('Gelap'));
       await tester.pumpAndSettle();
 
-      expect(store.uiPrefs.activeThemeId, 'moonlit');
+      expect(store.uiPrefs.activeThemeId, 'gelap');
 
       await store.flushPersist();
     });
 
-    testWidgets('tapping Hearth sets activeThemeId to hearth', (tester) async {
+    testWidgets('tapping OLED sets activeThemeId to oled', (tester) async {
       _useRoomyView(tester);
       final store = AppStore(storage: _NoopBackend());
 
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Hearth'));
+      await tester.tap(find.text('OLED (hitam)'));
       await tester.pumpAndSettle();
 
-      expect(store.uiPrefs.activeThemeId, 'hearth');
+      expect(store.uiPrefs.activeThemeId, 'oled');
 
       await store.flushPersist();
     });
@@ -116,14 +99,14 @@ void main() {
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      // By default Moonlit is selected → exactly one check_circle_rounded.
-      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      // By default 'sistem' is selected → exactly one check_circle_rounded.
+      expect(find.byIcon(LucideIcons.circleCheckBig), findsOneWidget);
 
-      // Select Hearth → still exactly one check.
-      await tester.tap(find.text('Hearth'));
+      // Select OLED → still exactly one check.
+      await tester.tap(find.text('OLED (hitam)'));
       await tester.pumpAndSettle();
 
-      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      expect(find.byIcon(LucideIcons.circleCheckBig), findsOneWidget);
 
       await store.flushPersist();
     });
@@ -141,7 +124,7 @@ void main() {
       await tester.pumpWidget(_host(store));
       await tester.pumpAndSettle();
 
-      expect(find.text('Ikuti tema'), findsOneWidget);
+      expect(find.text('Otomatis'), findsOneWidget);
 
       await store.flushPersist();
     });
@@ -182,25 +165,12 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap the "Match theme" ChoiceChip.
-      await tester.tap(find.text('Ikuti tema'));
+      await tester.tap(find.text('Otomatis'));
       await tester.pumpAndSettle();
 
       expect(store.uiPrefs.accentArgb, isNull);
 
       await store.flushPersist();
     });
-  });
-
-  // ── 3. Unit: paletteById helper (drives the More-row trailing label) ────
-  group('paletteById — display names and fallback', () {
-    test('ember id → Ember', () => expect(paletteById('ember').name, 'Ember'));
-    test('moonlit id → Moonlit',
-        () => expect(paletteById('moonlit').name, 'Moonlit'));
-    test('hearth id → Hearth',
-        () => expect(paletteById('hearth').name, 'Hearth'));
-    test('unknown id falls back to Moonlit',
-        () => expect(paletteById('unknown').name, 'Moonlit'));
-    test('empty string falls back to Moonlit',
-        () => expect(paletteById('').name, 'Moonlit'));
   });
 }

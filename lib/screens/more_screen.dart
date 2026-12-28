@@ -2,14 +2,15 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../state/app_store.dart';
 import '../theme.dart';
 import '../services/lan_client.dart';
 import '../services/update_check.dart';
+import 'update_screen.dart';
 import 'api_connections_screen.dart';
 import 'lan_connect_screen.dart';
 import 'network_settings_screen.dart';
@@ -17,6 +18,7 @@ import 'backup_restore_screen.dart';
 import 'botbooru_profile_screen.dart';
 import 'character_creator_screen.dart';
 import 'chat_settings_screen.dart';
+import 'prompt_center_screen.dart';
 import 'theme_settings_screen.dart';
 import 'about_pyre_screen.dart';
 import 'desktop_shortcuts_screen.dart';
@@ -28,9 +30,9 @@ class MoreScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
-    final activeProviderName = store.activeProvider?.name ?? 'Not set';
+    final activeProviderName = store.activeProvider?.name ?? 'Belum diatur';
     final botbooruHandle =
-        store.botbooruUsername.isEmpty ? 'Not set' : store.botbooruUsername;
+        store.botbooruUsername.isEmpty ? 'Belum diatur' : store.botbooruUsername;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Lainnya')),
@@ -39,6 +41,7 @@ class MoreScreen extends StatelessWidget {
         children: [
           _MoreCard(rows: [
             _MoreRow(
+              icon: LucideIcons.plug,
               label: 'Koneksi API',
               trailing: activeProviderName,
               onTap: () => Navigator.of(context).push(
@@ -52,6 +55,7 @@ class MoreScreen extends StatelessWidget {
             // Wave CY.18.31: relabelled to "Profile" — the BotBooru
             // framing was niche, the screen itself explains usage.
             _MoreRow(
+              icon: LucideIcons.circleUserRound,
               label: 'Profil',
               trailing: botbooruHandle,
               onTap: () => Navigator.of(context).push(
@@ -72,6 +76,7 @@ class MoreScreen extends StatelessWidget {
           // now also sync together as one unit.
           _MoreCard(rows: [
             _MoreRow(
+              icon: LucideIcons.palette,
               label: 'Tampilan',
               trailing: _themeName(store.uiPrefs.activeThemeId),
               onTap: () => Navigator.of(context).push(
@@ -97,6 +102,7 @@ class MoreScreen extends StatelessWidget {
             // old read-only base-prompt viewers). One creator-config
             // entry now, not two.
             _MoreRow(
+              icon: LucideIcons.wandSparkles,
               label: 'Pengaturan Creator',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -104,6 +110,14 @@ class MoreScreen extends StatelessWidget {
               ),
             ),
             _MoreRow(
+              icon: LucideIcons.squarePen,
+              label: 'Pusat Prompt',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const PromptCenterScreen()),
+              ),
+            ),
+            _MoreRow(
+              icon: LucideIcons.messageCircle,
               label: 'Pengaturan Chat',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -114,12 +128,14 @@ class MoreScreen extends StatelessWidget {
           const SizedBox(height: 12),
           _MoreCard(rows: [
             _MoreRow(
+              icon: LucideIcons.hardDrive,
               label: 'Penyimpanan',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const StorageScreen()),
               ),
             ),
             _MoreRow(
+              icon: LucideIcons.archiveRestore,
               label: 'Cadangan & Pulihkan',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(
@@ -128,13 +144,25 @@ class MoreScreen extends StatelessWidget {
             ),
             // WS-J: "Import from SillyTavern" moved INTO the Backup & Restore
             // screen (backup + import belong together). Reachable there now.
+            if (AppUpdate.supported)
+              _MoreRow(
+                icon: LucideIcons.packageOpen,
+                label: 'Pembaruan aplikasi',
+                trailing: AppUpdate.instance.info == null
+                    ? null
+                    : '${AppUpdate.instance.info!.latestVersion} tersedia',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const UpdateScreen()),
+                ),
+              ),
             // Privacy + About merged into a single full screen. The
             // screen handles the brand summary, the privacy statement,
             // and the legal links — covers everything a user looking
             // for "what does this app do with my data" would expect to
             // find in one place.
             _MoreRow(
-              label: 'Tentang Pyre',
+              icon: LucideIcons.info,
+              label: 'Tentang aplikasi',
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const AboutPyreScreen()),
               ),
@@ -151,7 +179,8 @@ class MoreScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _MoreCard(rows: [
               _MoreRow(
-                label: 'Hubungkan ke LAN',
+                icon: LucideIcons.wifi,
+              label: 'Hubungkan ke LAN',
                 trailing:
                     LanClient.instance.isPaired ? 'Terpasang' : 'Belum terpasang',
                 onTap: () => Navigator.of(context).push(
@@ -178,7 +207,8 @@ class MoreScreen extends StatelessWidget {
             const SizedBox(height: 12),
             _MoreCard(rows: [
               _MoreRow(
-                label: 'Pintasan Desktop',
+                icon: LucideIcons.keyboard,
+              label: 'Pintasan Desktop',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                       builder: (_) => const DesktopShortcutsScreen()),
@@ -188,9 +218,10 @@ class MoreScreen extends StatelessWidget {
               // since the server can't run inside a browser tab or on
               // mobile (which is a client, not a server, in this app).
               _MoreRow(
-                label: 'Jaringan (sinkron LAN)',
+                icon: LucideIcons.network,
+              label: 'Jaringan (sinkron LAN)',
                 trailing:
-                    store.uiPrefs.lanServerEnabled ? 'On' : 'Mati',
+                    store.uiPrefs.lanServerEnabled ? 'Aktif' : 'Mati',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                       builder: (_) => const NetworkSettingsScreen()),
@@ -198,10 +229,6 @@ class MoreScreen extends StatelessWidget {
               ),
             ]),
           ],
-          // Wave CY.18.266: version label + a persistent "Update available"
-          // indicator that appears here (lots of room below the version) when
-          // a newer release is published, so the user isn't reliant on the
-          // transient launch snackbar.
           const _VersionFooter(),
         ],
       ),
@@ -209,151 +236,21 @@ class MoreScreen extends StatelessWidget {
   }
 }
 
-/// The "Pyre 1.0" footer, plus a tappable "Update available" pill that shows
-/// only when [availableUpdateNotifier] holds a newer release. Tapping it opens
-/// the GitHub release page (where the new APK is downloaded). On first build it
-/// kicks a one-shot [checkForUpdate] if the launch probe hasn't populated one
-/// yet, so the indicator can appear even if the user reaches More before the
-/// 4-second launch probe (or it failed transiently). Silent on failure.
-class _VersionFooter extends StatefulWidget {
+class _VersionFooter extends StatelessWidget {
   const _VersionFooter();
 
   @override
-  State<_VersionFooter> createState() => _VersionFooterState();
-}
-
-class _VersionFooterState extends State<_VersionFooter> {
-  // Read at runtime from PackageInfo (same source the update-check uses) so the
-  // footer always matches pubspec.yaml and can never drift like a hard-coded
-  // string. Empty until the async load completes.
-  String _version = '';
-
-  @override
-  void initState() {
-    super.initState();
-    if (availableUpdateNotifier.value == null) {
-      // Fire-and-forget; checkForUpdate publishes to the notifier on success.
-      checkForUpdate();
-    }
-    PackageInfo.fromPlatform().then((info) {
-      if (!mounted) return;
-      setState(() => _version = info.version);
-    }).catchError((_) {/* leave empty → bare "Pyre"; non-fatal */});
-  }
-
-  Future<void> _open(String url) async {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    try {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {/* best-effort */}
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<UpdateInfo?>(
-      valueListenable: availableUpdateNotifier,
-      builder: (context, update, _) {
-        return Column(
-          children: [
-            const SizedBox(height: 16),
-            Center(
-              child: Text(
-                // The real version lives in pubspec.yaml; read dynamically via
-                // PackageInfo (same source the update-check uses) so this label
-                // and About Pyre's footer always match it and never drift.
-                _version.isEmpty ? 'Pyre' : 'Pyre $_version',
-                style: TextStyle(
-                    color: EmberColors.textDim, fontSize: 11),
-              ),
-            ),
-            if (update != null &&
-                update.latestVersion !=
-                    context.watch<AppStore>().dismissedUpdateVersion) ...[
-              const SizedBox(height: 12),
-              Center(
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: update.url.isEmpty ? null : () => _open(update.url),
-                  child: Container(
-                    constraints: const BoxConstraints(maxWidth: 420),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: EmberColors.primary.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                          color: EmberColors.primary.withValues(alpha: 0.5)),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.system_update_alt,
-                            size: 20, color: EmberColors.primary),
-                        const SizedBox(width: 10),
-                        Flexible(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Pembaruan tersedia — Pyre ${update.latestVersion}',
-                                style: TextStyle(
-                                    color: EmberColors.primary,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13),
-                              ),
-                              if (update.notes.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 2),
-                                  child: Text(
-                                    update.notes,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                        color: EmberColors.textMid,
-                                        fontSize: 11),
-                                  ),
-                                )
-                              else
-                                Padding(
-                                  padding: EdgeInsets.only(top: 2),
-                                  child: Text(
-                                    'Ketuk untuk mengunduh rilis terbaru.',
-                                    style: TextStyle(
-                                        color: EmberColors.textMid,
-                                        fontSize: 11),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Icon(Icons.download_rounded,
-                            size: 20, color: EmberColors.primary),
-                        // Dismiss ✕ — remembers this version so the pill stays
-                        // hidden until a newer release ships (tapping it does
-                        // NOT open the release page).
-                        IconButton(
-                          icon: const Icon(Icons.close, size: 18),
-                          color: EmberColors.textDim,
-                          visualDensity: VisualDensity.compact,
-                          tooltip: 'Tutup',
-                          onPressed: () => context
-                              .read<AppStore>()
-                              .dismissUpdate(update.latestVersion),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => FutureBuilder(
+        future: PackageInfo.fromPlatform(),
+        builder: (_, p) => Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Text(
+            'Pyre AIRP ${p.data?.version ?? ''}',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: EmberColors.textDim, fontSize: 11),
+          ),
+        ),
+      );
 }
 
 class _MoreCard extends StatelessWidget {
@@ -382,10 +279,12 @@ class _MoreCard extends StatelessWidget {
 }
 
 class _MoreRow extends StatelessWidget {
+  final IconData icon;
   final String label;
   final String? trailing;
   final VoidCallback? onTap;
   const _MoreRow({
+    required this.icon,
     required this.label,
     this.trailing,
     this.onTap,
@@ -399,6 +298,8 @@ class _MoreRow extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
         child: Row(
           children: [
+            Icon(icon, size: 20, color: EmberColors.primary),
+            const SizedBox(width: 14),
             Expanded(
               child: Text(
                 label,
@@ -414,7 +315,7 @@ class _MoreRow extends StatelessWidget {
               ),
               const SizedBox(width: 6),
             ],
-            Icon(Icons.chevron_right,
+            Icon(LucideIcons.chevronRight,
                 color: EmberColors.textDim, size: 22),
           ],
         ),
@@ -430,4 +331,4 @@ class _MoreRow extends StatelessWidget {
 
 /// Returns the display name of the palette with the given [id], for use as
 /// the trailing label on the "Theme" More row.
-String _themeName(String id) => paletteById(id).name;
+String _themeName(String id) => kThemeModes[paletteById(id).id]!;

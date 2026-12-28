@@ -156,6 +156,9 @@ Moan Examples:
 --- Lore ---
 LORE-SENTINEL: The Maw at the bottom of the Gate exhales raw aether that warps anything it touches.
 ----------------------------------------
+[systemPrompt]
+ATURAN TETAP: konten seksual hanya boleh melibatkan tokoh yang jelas berusia 18 tahun ke atas dan bukan siswa sekolah. Selain itu jangan menulisnya; alihkan adegan secara wajar.
+----------------------------------------
 [history]
 user: I peer down into the gate. The cold aether stings my eyes.
 assistant: *Vesna grabs my arm.* "Don't breathe it in."

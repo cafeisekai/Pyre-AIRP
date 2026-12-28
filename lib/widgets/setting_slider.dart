@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme.dart';
 
@@ -207,7 +208,7 @@ class SliderCard extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: 3),
-                              Icon(Icons.edit,
+                              Icon(LucideIcons.pencil,
                                   size: 10, color: EmberColors.textDim),
                             ],
                           ),
@@ -237,7 +238,7 @@ class SliderCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 4),
-                          Icon(Icons.edit,
+                          Icon(LucideIcons.pencil,
                               size: 12, color: EmberColors.textDim),
                         ],
                       ),

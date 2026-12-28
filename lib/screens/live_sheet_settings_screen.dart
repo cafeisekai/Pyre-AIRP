@@ -4,10 +4,10 @@
 // `store.liveSheetSettings` (currently the auto-update cadence). Both
 // entry points open THIS screen so there is no duplicated editor:
 //   • Chat Settings hub  → "Live Sheet"
-//   • The per-chat Live Sheet editor's gear icon (live_sheet_screen.dart)
+//   • The per-chat Live Sheet editor's gear icon (progress_screen.dart)
 //
 // The per-chat enable toggle + entity editing stays on the per-chat
-// LiveSheetScreen — this screen only owns the global settings + a short
+// ProgressScreen — this screen only owns the global settings + a short
 // "How it works" explainer.
 
 import 'package:flutter/material.dart';
@@ -53,86 +53,24 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Live Sheet')),
+      appBar: AppBar(title: const Text('Progres tokoh')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         children: [
-          // ── How it works ──────────────────────────────────────────────
-          // Wave CY.18.206: rich, structured explainer (shared renderer /
-          // styling, collapsed by default). Copy kept accurate to
-          // live_sheet.dart + the LiveSheet model (5 sections: appearance,
-          // clothing, conditions, possessions, facts; locked facts; per-
-          // entity seed; authoritative re-injection every turn).
           const HowItWorksCard(
-            title: 'Cara kerja Live Sheet',
-            subtitle: 'Apa itu, cara melacak, kontrol.',
+            title: 'Cara kerja progres',
+            subtitle: 'Apa yang dicatat dan kapan.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Isi', [
                 HowItWorksBlock.paragraph(
-                    'The Live Sheet is a **per-chat tracker of each '
-                    'character\'s current state** — their appearance, '
-                    'clothing, conditions, possessions, and notable '
-                    'facts.'),
-                HowItWorksBlock.paragraph(
-                    'It\'s re-injected into context every turn, so the '
-                    'model doesn\'t forget details that **drift over a '
-                    'long RP** — an outfit change three scenes ago, a '
-                    'fresh injury, a new possession, a haircut. The sheet '
-                    'is treated as authoritative: where it and the '
-                    'character card disagree, the sheet wins.'),
+                    'Umur, pekerjaan, hubungan, barang, rencana, dan perubahan lain tiap tokoh. Bila berbeda dengan kartu, catatan inilah yang dipakai AI.'),
               ]),
-              HowItWorksSection('How it works', [
+              HowItWorksSection('Pembaruan', [
                 HowItWorksBlock.bullet(
-                    '**Enable it per chat** (from a chat\'s menu → Live '
-                    'Sheet) and pick who gets tracked.'),
+                    'Dicatat bersama checkpoint memori, jadi biasanya tanpa panggilan tambahan.'),
                 HowItWorksBlock.bullet(
-                    '**The AI updates the sheet** every N character turns, '
-                    'reading the conversation since the last update and '
-                    'writing only what actually changed.'),
-                HowItWorksBlock.bullet(
-                    '**You can edit facts by hand** at any time — add, '
-                    'reword, or remove anything.'),
-                HowItWorksBlock.bullet(
-                    '**Locked facts are never overwritten** by the AI. '
-                    'Lock the things that must stay fixed (a permanent '
-                    'scar, a fixed eye colour) and the auto-updater leaves '
-                    'them alone.'),
-                HowItWorksBlock.bullet(
-                    '**The current sheet is injected into context**, so '
-                    'the model always sees the latest state before it '
-                    'writes.'),
-              ]),
-              HowItWorksSection('Settings', [
-                HowItWorksBlock.bullet(
-                    '**Auto-update every N turns** — how often the AI '
-                    'refreshes the sheet from the conversation. Set it to '
-                    '0 to disable auto-update and refresh only manually. '
-                    'This cadence applies to every chat.'),
-              ]),
-              HowItWorksSection('Controls (per chat)', [
-                HowItWorksBlock.bullet(
-                    '**Add / edit / remove** entities and their facts.'),
-                HowItWorksBlock.bullet(
-                    '**Lock a fact** so the AI can\'t change it.'),
-                HowItWorksBlock.bullet(
-                    '**Seed from chat** — let the AI fill in an entity\'s '
-                    'current state from the conversation so far.'),
-                HowItWorksBlock.bullet(
-                    '**Update state now** — force a refresh immediately '
-                    'instead of waiting for the cadence.'),
-              ]),
-              HowItWorksSection('When to use it', [
-                HowItWorksBlock.paragraph(
-                    'Long roleplays where appearance, clothing, or '
-                    'conditions change and you want the model to stay '
-                    'consistent across scenes.'),
-              ]),
-              HowItWorksSection('Honest note', [
-                HowItWorksBlock.paragraph(
-                    'It tracks **significant, durable changes** — not '
-                    'every micro-detail of every reply. If a specific '
-                    'detail must never slip, write it as a fact and lock '
-                    'it.'),
+                    'Buka lewat ikon grafik di atas chat; ketuk isinya untuk mengubah.'),
+                HowItWorksBlock.bullet('Isi yang dikunci tidak diubah AI.'),
               ]),
             ],
           ),
@@ -144,22 +82,22 @@ class _LiveSheetSettingsScreenState extends State<LiveSheetSettingsScreen> {
                 setState(() => _newChatsEnabled = v);
                 _commit();
               },
-              title: const Text('Chat baru mulai dengan Live Sheet aktif'),
+              title: const Text('Aktif di chat baru'),
               subtitle: const Text(
-                  'Saat nonaktif, chat baru dimulai dengan pelacakan status dimatikan. Chat yang sudah ada dan sakelar per-chat tidak terpengaruh; "Perbarui status sekarang" manual selalu berfungsi.'),
+                  'Chat yang sudah ada tidak berubah.'),
             ),
           ),
           // ── Auto-update cadence ───────────────────────────────────────
           SliderCard(
             label: 'Perbarui otomatis tiap',
             subtitle: _autoEvery <= 0
-                ? 'Pembaruan otomatis nonaktif — pakai "Perbarui status sekarang" secara manual.'
-                : 'Pyre memperbarui sheet tiap $_autoEvery giliran karakter. 0 menonaktifkan pembaruan otomatis.',
+                ? 'Hanya diperbarui lewat tombol di layar Progres.'
+                : 'Setiap $_autoEvery balasan karakter. 0 = manual.',
             value: _autoEvery.toDouble(),
             min: 0,
             max: 30,
             divisions: 30,
-            display: _autoEvery <= 0 ? 'off' : '$_autoEvery turns',
+            display: _autoEvery <= 0 ? 'manual' : '$_autoEvery balasan',
             onChanged: (v) {
               setState(() => _autoEvery = v.round());
             },

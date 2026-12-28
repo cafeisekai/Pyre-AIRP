@@ -226,7 +226,7 @@ CharaCard parseCharaCardPng(Uint8List bytes) {
 CharaCard parseCharaCardJson(String text) {
   final parsed = jsonDecode(text);
   if (parsed is! Map<String, dynamic>) {
-    throw const FormatException('Not a JSON object');
+    throw const FormatException('Bukan objek JSON');
   }
   final inner = parsed['data'];
   final card = (inner is Map<String, dynamic>) ? inner : parsed;

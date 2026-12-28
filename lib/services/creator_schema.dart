@@ -109,6 +109,86 @@ class CardField {
   });
 }
 
+/// Judul bagian yang ditulis ke Deskripsi karakter dan persona. Prompt memakai
+/// [CardField.label]; pembaca kartu menerima keduanya, jadi kartu lama yang
+/// berlabel Inggris tetap bisa diubah.
+const Map<String, String> _labelsId = {
+  'fullName': 'Nama Lengkap',
+  'apparentAge': 'Usia, Tinggi & Berat',
+  'race': 'Ras',
+  'bornGender': 'Jenis Kelamin & Ekspresi',
+  'pronouns': 'Kata Ganti',
+  'bodyType': 'Bentuk Tubuh',
+  'attractiveness': 'Daya Tarik',
+  'detailedFeatures': 'Ciri Fisik',
+  'face': 'Wajah',
+  'hair': 'Rambut',
+  'eyes': 'Mata',
+  'eyelashes': 'Bulu Mata',
+  'skin': 'Kulit',
+  'voice': 'Suara',
+  'scent': 'Aroma',
+  'movement': 'Gerak',
+  'clothing': 'Pakaian',
+  'torsoTop': 'Atasan',
+  'legsBottom': 'Bawahan',
+  'armsAccessories': 'Lengan & Aksesori',
+  'footwear': 'Alas Kaki',
+  'notableSymbolicDetails': 'Detail Khusus',
+  'alternativeClothing': 'Pakaian Lain',
+  'intimateDetails': 'Detail Intim',
+  'generalAppearance': 'Kesan Umum',
+  'coreTraits': 'Sifat Utama',
+  'moralAlignment': 'Kecenderungan Moral',
+  'behavioralBias': 'Kecenderungan Perilaku',
+  'responsePattern': 'Pola Menanggapi',
+  'languageStyle': 'Gaya Bahasa',
+  'psychologicalProfile': 'Profil Psikologis',
+  'cognitiveAwareness': 'Kesadaran Diri',
+  'inhibitionLevel': 'Kendali Diri',
+  'routine': 'Rutinitas',
+  'educationLevel': 'Pendidikan',
+  'voiceInnerVoice': 'Suara Luar & Batin',
+  'strengthsWeaknesses': 'Kekuatan & Kelemahan',
+  'likesDislikes': 'Kesukaan & Ketidaksukaan',
+  'interests': 'Minat',
+  'instinctualBehavior': 'Naluri & Keinginan',
+  'temporalMindset': 'Pandangan Waktu',
+  'coreBeliefs': 'Keyakinan',
+  'moralLogic': 'Logika Moral',
+  'hiddenContradictions': 'Kontradiksi Tersembunyi',
+  'personalRituals': 'Kebiasaan Pribadi',
+  'intimateExperience': 'Pengalaman Intim',
+  'relationalDynamics': 'Dinamika Hubungan',
+  'possessiveness': 'Rasa Memiliki & Cemburu',
+  'horninessLevel': 'Gairah',
+  'fetishesKinks': 'Fetis & Kink',
+  'abilities': 'Kemampuan',
+  'powerScale': 'Skala Kekuatan',
+  'combatBehavior': 'Cara Bertarung',
+  'storageItems': 'Barang Bawaan',
+  'specialObject': 'Benda Istimewa',
+  'speciesNotes': 'Catatan Spesies',
+  'vulnerabilities': 'Titik Lemah',
+  'behavioralModes': 'Mode Perilaku',
+  'background': 'Latar Belakang',
+  'innerCircle': 'Orang Terdekat',
+  'knownByRumors': 'Reputasi & Rumor',
+  'livingSpace': 'Tempat Tinggal',
+  'worldFamiliarity': 'Pengetahuan Dunia',
+  'environmentalReactions': 'Reaksi pada Lingkungan',
+  'whatTheyWant': 'Harapan ke Depan',
+  'notes': 'Catatan',
+};
+
+String cardLabel(CardField f) => _labelsId[f.key] ?? f.label;
+
+/// Bagian intim pada template; tidak pernah diminta untuk kartu yang terkunci
+/// oleh aturan usia.
+const Set<String> kIntimateKeys = {
+  'intimateDetails', 'intimateExperience', 'horninessLevel', 'fetishesKinks', //
+};
+
 // ── Reusable child sets for the nestedBullets parents ─────────────────────
 
 const List<CardField> _detailedFeaturesChildren = <CardField>[

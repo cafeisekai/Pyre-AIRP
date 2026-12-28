@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/rendering.dart';
 
 import '../theme.dart';
@@ -62,7 +63,7 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
         title: const Text('Pangkas avatar'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(LucideIcons.refreshCw),
             tooltip: 'Atur ulang',
             onPressed: () => _tx.value = Matrix4.identity(),
           ),
@@ -113,7 +114,7 @@ class _AvatarCropScreenState extends State<AvatarCropScreen> {
                 ),
                 const SizedBox(width: 16),
                 ElevatedButton.icon(
-                  icon: const Icon(Icons.check),
+                  icon: const Icon(LucideIcons.check),
                   label: const Text('Pakai pangkasan ini'),
                   onPressed: _saving ? null : _save,
                 ),

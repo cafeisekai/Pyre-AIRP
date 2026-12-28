@@ -45,12 +45,12 @@ void main() {
   });
 
   group('buildLockedDefaultCreatorPreset', () {
-    test('is locked with a stable id and the Pyre Default name', () {
+    test('is locked with a stable id dan nama bawaan', () {
       final def = buildLockedDefaultCreatorPreset();
       expect(def.locked, isTrue);
       expect(def.id, lockedDefaultCreatorPresetId);
       expect(def.id, 'creatorpreset_default');
-      expect(def.name, 'Pyre Default');
+      expect(def.name, 'Bawaan Pyre');
     });
 
     test('prompts equal the v2 architect consts', () {

@@ -99,6 +99,9 @@ bool _isEmpty(dynamic v) {
 ///                (HTTP streams can't be cancelled mid-way), but no further
 ///                LLM calls are made after it completes.
 Future<Map<String, dynamic>> runStructuredBuild({
+  // Mati untuk perapian kartu: kolom kosong di sana memang berarti kartunya
+  // tidak memuatnya.
+  bool reRequestMissing = true,
   required List<List<String>> batches,
   required Future<String> Function(List<ChatTurn> turns) call,
   required List<ChatTurn> Function(
@@ -144,7 +147,7 @@ Future<Map<String, dynamic>> runStructuredBuild({
       // H2: also check before the missing-key re-request.
       if (cancelToken?.isCancelled ?? false) return fields;
       final missing = batchKeys.where((k) => _isEmpty(fields[k])).toList();
-      if (missing.isNotEmpty) {
+      if (reRequestMissing && missing.isNotEmpty) {
         for (var r = 0; r < _kMissingKeyReRequests; r++) {
           final reTurns = buildTurns(missing, Map<String, dynamic>.from(fields));
           final reParsed = await _runBatch(reTurns, call, retryDelay);

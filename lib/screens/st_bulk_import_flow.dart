@@ -17,6 +17,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../models/models.dart';
 import '../services/attachment_store.dart';
@@ -363,22 +364,14 @@ Future<void> _showBackupSummary(
   required int orphanChats,
   required int parseErrors,
 }) async {
-  String plural(int n, String unit) => '$n $unit${n == 1 ? '' : 's'}';
-
   final lines = <String>[
-    'Imported ${plural(characters, 'character')}, '
-        '${plural(lorebooks, 'lorebook')}, '
-        '${plural(presets, 'preset')}, '
-        '${plural(regexRules, 'regex rule')}, '
-        '${plural(personas, 'persona')}, '
-        'and ${plural(chats, 'chat')}.',
+    'Diimpor: $characters karakter, $lorebooks lorebook, $presets preset, $regexRules aturan regex, $personas persona, dan $chats chat.',
   ];
   if (orphanChats > 0) {
-    lines.add('${plural(orphanChats, 'chat')} skipped (no matching card or '
-        'empty log).');
+    lines.add('$orphanChats chat dilewati (kartunya tidak ada atau isinya kosong).');
   }
   if (parseErrors > 0) {
-    lines.add('${plural(parseErrors, 'file')} could not be parsed.');
+    lines.add('$parseErrors berkas tidak bisa dibaca.');
   }
   lines.add(StBackupPlan.skippedNote);
 
@@ -388,7 +381,7 @@ Future<void> _showBackupSummary(
       backgroundColor: EmberColors.bgPanel,
       title: Row(
         children: [
-          Icon(Icons.download_done, color: EmberColors.primary, size: 22),
+          Icon(LucideIcons.hardDriveDownload, color: EmberColors.primary, size: 22),
           SizedBox(width: 10),
           Expanded(child: Text('Cadangan SillyTavern diimpor')),
         ],
@@ -453,7 +446,7 @@ Future<StRouteResult> _prepareRouted(
         charaCardData: r.cardData!,
       );
     } catch (e) {
-      return _failedCopy(r, 'Failed to save: $e');
+      return _failedCopy(r, 'Gagal menyimpan: $e');
     }
   }
   // 2026-07-13 (audit round 19, ReDoS): probe loose-file regex artifacts here
@@ -494,7 +487,7 @@ StRouteResult _addRouted(AppStore store, StRouteResult r) {
     }
     return r;
   } catch (e) {
-    return _failedCopy(r, 'Failed to save: $e');
+    return _failedCopy(r, 'Gagal menyimpan: $e');
   }
 }
 
@@ -509,7 +502,7 @@ StRouteResult _byteslessResult(String name) => StRouteResult(
       name: name,
       artifact: StArtifact.unknown,
       ok: false,
-      detail: 'Failed: could not read file bytes',
+      detail: 'Gagal: isi berkas tidak bisa dibaca',
     );
 
 /// Bottom-sheet summary: a bold one-line rollup + a scrollable per-file list
@@ -545,7 +538,7 @@ Future<void> _showSummary(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Row(
                   children: [
-                    Icon(Icons.download_done,
+                    Icon(LucideIcons.hardDriveDownload,
                         color: EmberColors.primary, size: 22),
                     const SizedBox(width: 10),
                     Expanded(
@@ -624,7 +617,7 @@ class _ResultRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            ok ? Icons.check_circle : Icons.cancel,
+            ok ? LucideIcons.circleCheckBig : LucideIcons.circleX,
             size: 18,
             color: ok ? EmberColors.success : EmberColors.danger,
           ),

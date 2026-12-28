@@ -16,7 +16,7 @@ import '../theme.dart';
 String _kindLabel(String kind) {
   switch (kind) {
     case 'character':
-      return 'Character';
+      return 'Karakter';
     case 'persona':
       return 'Persona';
     case 'chat':
@@ -59,9 +59,7 @@ Future<bool?> showSyncConflictDialog(
               Text(
                 conflicts.length == 1
                     ? '1 item diubah di perangkat ini dan perangkat lain sejak sinkron terakhir. Pilih salinan mana yang dipertahankan.'
-                    : '${conflicts.length} items were changed on both this '
-                        'device and the other device since the last sync. '
-                        'Choose which copy to keep (applies to all).',
+                    : '${conflicts.length} item diubah di perangkat ini dan perangkat lain sejak sinkron terakhir. Pilih salinan yang dipertahankan (berlaku untuk semua).',
                 style: const TextStyle(fontSize: 13),
               ),
               const SizedBox(height: 12),
@@ -74,10 +72,11 @@ Future<bool?> showSyncConflictDialog(
                     final name = c.remote.name.isNotEmpty
                         ? c.remote.name
                         : (c.local.name.isNotEmpty ? c.local.name : c.id);
-                    final newer = c.newerSideLabel; // "This device"/"Other device"
+                    final newer =
+                        c.remoteIsNewer ? 'Perangkat lain' : 'Perangkat ini';
                     final deletedNote = c.remote.deleted
-                        ? ' · deleted on other device'
-                        : (c.local.deleted ? ' · deleted on this device' : '');
+                        ? ' · dihapus di perangkat lain'
+                        : (c.local.deleted ? ' · dihapus di perangkat ini' : '');
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 3),
                       child: Text(

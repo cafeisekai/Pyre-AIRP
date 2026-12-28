@@ -11,6 +11,7 @@
 //   4. Version footer.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -90,7 +91,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Tentang Pyre')),
+      appBar: AppBar(title: const Text('Tentang aplikasi')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
@@ -111,7 +112,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Icon(
-                          Icons.local_fire_department,
+                          LucideIcons.flame,
                           color: EmberColors.primary,
                           size: 20,
                         ),
@@ -224,7 +225,7 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(Icons.coffee_outlined,
+                  leading: Icon(LucideIcons.coffee,
                       color: EmberColors.primary),
                   title: const Text('Dukung Pyre'),
                   subtitle: Text(
@@ -232,37 +233,37 @@ class _AboutPyreScreenState extends State<AboutPyreScreen> {
                     style: TextStyle(
                         color: EmberColors.textMid, fontSize: 12),
                   ),
-                  trailing: Icon(Icons.open_in_new,
+                  trailing: Icon(LucideIcons.externalLink,
                       size: 18, color: EmberColors.textDim),
                   onTap: () => _open(_koFiUrl),
                 ),
                 Divider(
                     color: EmberColors.stroke, height: 1, indent: 16),
                 ListTile(
-                  leading: Icon(Icons.shield_outlined,
+                  leading: Icon(LucideIcons.shield,
                       color: EmberColors.primary),
                   title: const Text('Kebijakan Privasi'),
-                  trailing: Icon(Icons.open_in_new,
+                  trailing: Icon(LucideIcons.externalLink,
                       size: 18, color: EmberColors.textDim),
                   onTap: () => _open(_privacyPolicyUrl),
                 ),
                 Divider(
                     color: EmberColors.stroke, height: 1, indent: 16),
                 ListTile(
-                  leading: Icon(Icons.description_outlined,
+                  leading: Icon(LucideIcons.fileText,
                       color: EmberColors.primary),
                   title: const Text('Ketentuan Penggunaan'),
-                  trailing: Icon(Icons.open_in_new,
+                  trailing: Icon(LucideIcons.externalLink,
                       size: 18, color: EmberColors.textDim),
                   onTap: () => _open(_termsOfServiceUrl),
                 ),
                 Divider(
                     color: EmberColors.stroke, height: 1, indent: 16),
                 ListTile(
-                  leading: Icon(Icons.help_outline,
+                  leading: Icon(LucideIcons.circleQuestionMark,
                       color: EmberColors.primary),
                   title: const Text('Bantuan & dukungan'),
-                  trailing: Icon(Icons.open_in_new,
+                  trailing: Icon(LucideIcons.externalLink,
                       size: 18, color: EmberColors.textDim),
                   onTap: () => _open(_supportUrl),
                 ),

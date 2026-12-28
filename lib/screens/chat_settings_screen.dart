@@ -19,6 +19,7 @@
 // since Wave 193) — it's a content library, not a chat setting.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme.dart';
 import 'chat_appearance_screen.dart';
@@ -45,74 +46,74 @@ class ChatSettingsScreen extends StatelessWidget {
           // are the same, now grouped so "memory" / "how the model responds" /
           // "how the chat looks" read as distinct intents instead of one flat
           // list. Section labels only — no new screens, no hidden accordions.
-          _sectionLabel('Chat experience'),
+          _sectionLabel('Tampilan chat'),
           _HubCard(rows: [
             _HubRow(
-              icon: Icons.palette_outlined,
+              icon: LucideIcons.palette,
               title: 'Atur Chat',
               subtitle: 'Bubble, latar belakang, dan tampilan penalaran.',
               builder: (_) => const ChatAppearanceScreen(),
             ),
             _HubRow(
-              icon: Icons.tune,
+              icon: LucideIcons.slidersHorizontal,
               title: 'Perilaku',
               subtitle: 'Hapus, persona chat baru, dan streaming.',
               builder: (_) => const ChatBehaviorsScreen(),
             ),
           ]),
           const SizedBox(height: 18),
-          _sectionLabel('Replies & prompting'),
+          _sectionLabel('Balasan dan prompt'),
           _HubCard(rows: [
             _HubRow(
-              icon: Icons.settings_suggest_outlined,
+              icon: LucideIcons.settings2,
               title: 'Preset',
-              subtitle: 'Default sampling dan preset prompt.',
+              subtitle: 'Sampling bawaan dan preset prompt.',
               builder: (_) => const PresetsScreen(),
             ),
             _HubRow(
-              icon: Icons.find_replace,
+              icon: LucideIcons.replace,
               title: 'Regex (cari/ganti)',
               subtitle: 'Menulis ulang teks chat secara langsung (tidak merusak).',
               builder: (_) => const RegexRulesScreen(),
             ),
           ]),
           const SizedBox(height: 18),
-          _sectionLabel('Story continuity'),
+          _sectionLabel('Kesinambungan cerita'),
           _HubCard(rows: [
             _HubRow(
-              icon: Icons.psychology,
+              icon: LucideIcons.brain,
               title: 'Checkpoint',
               subtitle: 'Meringkas pesan lama menjadi rekap secara otomatis.',
               builder: (_) => const LongTermMemoryScreen(),
             ),
             _HubRow(
-              icon: Icons.checklist_rtl,
-              title: 'Live Sheet',
+              icon: LucideIcons.listChecks,
+              title: 'Progres tokoh',
               subtitle: 'Lacak status terkini tiap karakter.',
               builder: (_) => const LiveSheetSettingsScreen(),
             ),
             _HubRow(
-              icon: Icons.map_outlined,
+              icon: LucideIcons.map,
               title: 'Skrip',
               subtitle: 'Tanam alur plot yang dituju cerita.',
               builder: (_) => const ScriptSettingsScreen(),
             ),
           ]),
           const SizedBox(height: 18),
-          _sectionLabel('One-shot tools'),
+          _sectionLabel('Alat sekali pakai'),
           _HubCard(rows: [
             _HubRow(
-              icon: Icons.explore_outlined,
+              icon: LucideIcons.compass,
               title: 'Panduan',
               subtitle:
                   'Arahkan balasan berikutnya, atau susun pesanmu sendiri dari garis besar.',
               builder: (_) => const GuideSettingsScreen(),
             ),
             _HubRow(
-              icon: Icons.smart_toy_outlined,
+              icon: LucideIcons.bot,
               title: 'Catatan sistem',
               subtitle:
-                  'Tampilkan aksi catatan sistem /sys sekali pakai di menu chat (nonaktif secara default).',
+                  'Tampilkan aksi catatan sistem /sys sekali pakai di menu chat (nonaktif secara bawaan).',
               builder: (_) => const SystemNoteSettingsScreen(),
             ),
           ]),
@@ -190,7 +191,7 @@ class _HubRow extends StatelessWidget {
         subtitle,
         style: TextStyle(color: EmberColors.textMid, fontSize: 12),
       ),
-      trailing: Icon(Icons.chevron_right,
+      trailing: Icon(LucideIcons.chevronRight,
           color: EmberColors.textDim, size: 22),
       onTap: () =>
           Navigator.of(context).push(MaterialPageRoute(builder: builder)),

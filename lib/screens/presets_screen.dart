@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +10,7 @@ import '../models/models.dart';
 import '../services/st_preset_import.dart';
 import '../state/app_store.dart';
 import '../theme.dart';
+import 'prompt_center_screen.dart';
 import '../widgets/confirm_dialog.dart';
 import '../widgets/how_it_works_card.dart';
 import '../widgets/menu_sheet.dart';
@@ -33,12 +35,12 @@ class PresetsScreen extends StatelessWidget {
         title: const Text('Preset'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.file_upload_outlined),
+            icon: const Icon(LucideIcons.upload),
             tooltip: 'Impor preset SillyTavern',
             onPressed: () => _importSillyTavern(context),
           ),
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: const Icon(LucideIcons.plus),
             tooltip: 'Preset baru',
             onPressed: () => _editPreset(context, null),
           ),
@@ -70,48 +72,21 @@ class PresetsScreen extends StatelessWidget {
         title: 'Cara kerja preset',
         subtitle: 'Apa itu preset, dan cara berpindah.',
         sections: [
-          HowItWorksSection('What it is', [
+          HowItWorksSection('Apa itu', [
             HowItWorksBlock.paragraph(
-                'A **preset** bundles the prompt structure Pyre sends '
-                'to the model — the main system prompt, an optional '
-                'post-history reminder (the jailbreak / prefill slot), '
-                'and the impersonate & continue nudges — together with '
-                'optional **sampling overrides** (temperature, top-p, '
-                'top-k, penalties).'),
+                '**Preset** berisi susunan prompt untuk model: prompt utama, pengingat setelah riwayat, dorongan untuk meniru dan melanjutkan, serta parameter sampling.'),
             HowItWorksBlock.paragraph(
-                'A sampling field left blank falls back to your global '
-                '**Default generation** values (the card below). Only '
-                'the fields you fill override the default.'),
+                'Kolom sampling yang kosong memakai nilai **Pembuatan bawaan** di bawah.'),
           ]),
-          HowItWorksSection('The default preset', [
-            HowItWorksBlock.bullet(
-                'The built-in **Pyre Default** is locked — it can\'t be '
-                'edited or deleted, so there\'s always a known-good '
-                'fallback.'),
-            HowItWorksBlock.bullet(
-                'To change it, open its menu and pick **Copy '
-                '(editable)** to fork it into a preset you can modify '
-                'freely.'),
+          HowItWorksSection('Berpindah', [
+            HowItWorksBlock.paragraph(
+                'Ketuk preset untuk mengaktifkannya di semua chat. Bisa juga lewat menu di dalam chat.'),
           ]),
-          HowItWorksSection('Building & importing', [
+          HowItWorksSection('Membuat dan mengimpor', [
             HowItWorksBlock.bullet(
-                'Tap **+** to author a preset from scratch, or fork the '
-                'default with Copy.'),
+                'Ketuk **+** untuk membuat dari nol, atau **Salin** preset yang ada.'),
             HowItWorksBlock.bullet(
-                '**Import a SillyTavern preset** with the upload button '
-                '— its prompts are merged and its post-history block is '
-                'captured.'),
-            HowItWorksBlock.bullet(
-                'Each preset can also **View details** or **Export '
-                'JSON** from its menu.'),
-          ]),
-          HowItWorksSection('Switching', [
-            HowItWorksBlock.bullet(
-                'Tap a preset to make it **active** — the active one is '
-                'used for every chat.'),
-            HowItWorksBlock.bullet(
-                'You can also **quick-switch** the active preset from '
-                'the in-chat kebab menu without leaving the chat.'),
+                'Tombol unggah mengimpor preset SillyTavern.'),
           ]),
         ],
       ),
@@ -157,7 +132,7 @@ class _PresetCard extends StatelessWidget {
               ? EmberColors.primary.withValues(alpha: 0.22)
               : EmberColors.bgElevated,
           child: Icon(
-            p.locked ? Icons.lock_outline : Icons.layers_outlined,
+            p.locked ? LucideIcons.sparkles : LucideIcons.layers,
             size: 18,
             color: p.locked
                 ? EmberColors.primary
@@ -176,7 +151,7 @@ class _PresetCard extends StatelessWidget {
             ],
             if (p.locked) ...[
               const SizedBox(width: 6),
-              _Pill(label: 'DEFAULT'),
+              _Pill(label: 'BAWAAN'),
             ],
           ],
         ),
@@ -189,7 +164,7 @@ class _PresetCard extends StatelessWidget {
           style: TextStyle(color: EmberColors.textMid),
         ),
         trailing: IconButton(
-          icon: Icon(Icons.more_vert, color: EmberColors.textMid),
+          icon: Icon(LucideIcons.ellipsisVertical, color: EmberColors.textMid),
           tooltip: 'Aksi preset',
           onPressed: () => _openPresetKebab(context, p),
         ),
@@ -268,7 +243,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SectionLabel('DEFAULT GENERATION'),
+        const _SectionLabel('PEMBUATAN BAWAAN'),
         Padding(
           padding: EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Text(
@@ -294,7 +269,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline,
+                  Icon(LucideIcons.info,
                       size: 18, color: EmberColors.primary),
                   const SizedBox(width: 10),
                   Expanded(
@@ -399,7 +374,7 @@ class _DefaultGenerationCardState extends State<_DefaultGenerationCard> {
 
 String _previewLine(Preset p) {
   final src = p.mainPrompt.trim();
-  if (src.isEmpty) return '(no system prompt)';
+  if (src.isEmpty) return '(tanpa prompt sistem)';
   final flat = src.replaceAll(RegExp(r'\s+'), ' ');
   if (p.source == 'sillytavern') return 'ST preset · $flat';
   return flat;
@@ -464,7 +439,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
     itemsBuilder: (sheet) => [
           _menuSectionLabel('Use'),
           ListTile(
-            leading: Icon(Icons.check_circle_outline,
+            leading: Icon(LucideIcons.circleCheck,
                 color: EmberColors.primary),
             title: const Text('Pilih (aktifkan sekarang)'),
             onTap: () {
@@ -476,7 +451,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.vertical_align_top),
+            leading: const Icon(LucideIcons.arrowUpToLine),
             title: const Text('Pindahkan ke atas'),
             onTap: () {
               Navigator.pop(sheet);
@@ -487,7 +462,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
               store.notifyAndPersist();
             },
           ),
-          _menuSectionLabel('Edit'),
+          _menuSectionLabel('Ubah'),
           // Wave CY.18.10: View / Copy / Export are now available for
           // ALL presets including the Pyre Default. The pre-Play-Store
           // "sealed" treatment is gone — the contents are visible (in
@@ -495,7 +470,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           // as a starting point. Edit and Delete remain locked-only-off
           // so the original default stays intact as a reference point.
           ListTile(
-            leading: const Icon(Icons.visibility_outlined),
+            leading: const Icon(LucideIcons.eye),
             title: const Text('Lihat detail'),
             onTap: () {
               Navigator.pop(sheet);
@@ -503,7 +478,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.copy),
+            leading: const Icon(LucideIcons.copy),
             title: const Text('Salin (bisa diubah)'),
             onTap: () {
               Navigator.pop(sheet);
@@ -550,21 +525,22 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
               );
             },
           ),
-          // Edit and Delete remain hidden for the locked preset so
-          // there's always a known-good fallback the user can copy
-          // from. To "edit" the default, copy it and edit the clone.
-          if (!p.locked)
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: const Text('Ubah'),
+          ListTile(
+              leading: const Icon(LucideIcons.pencil),
+              title: Text(p.locked ? 'Ubah di Pusat Prompt' : 'Ubah'),
               onTap: () {
                 Navigator.pop(sheet);
+                if (p.locked) {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const PromptCenterScreen()));
+                  return;
+                }
                 _editPreset(context, p);
               },
             ),
-          _menuSectionLabel('Export'),
+          _menuSectionLabel('Ekspor'),
           ListTile(
-            leading: const Icon(Icons.file_download_outlined),
+            leading: const Icon(LucideIcons.download),
             title: const Text('Ekspor JSON'),
             onTap: () async {
               Navigator.pop(sheet);
@@ -579,7 +555,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
           if (!p.locked) Divider(color: EmberColors.stroke),
           if (!p.locked)
             ListTile(
-              leading: Icon(Icons.delete_outline,
+              leading: Icon(LucideIcons.trash2,
                   color: EmberColors.danger),
               title: Text('Hapus',
                   style: TextStyle(color: EmberColors.danger)),
@@ -589,7 +565,7 @@ Future<void> _openPresetKebab(BuildContext context, Preset p) async {
                   context,
                   title: 'Hapus "${p.name}"?',
                   message:
-                      'Preset akan dihapus. Chat yang memakainya akan kembali ke preset default.',
+                      'Preset akan dihapus. Chat yang memakainya akan kembali ke preset bawaan.',
                 );
                 if (!ok) return;
                 store.removePreset(p.id);
@@ -725,8 +701,8 @@ class _PresetDetailsScreen extends StatelessWidget {
                     children: [
                       Icon(
                         b.enabled
-                            ? Icons.check_circle
-                            : Icons.radio_button_unchecked,
+                            ? LucideIcons.circleCheckBig
+                            : LucideIcons.circle,
                         size: 16,
                         color: b.enabled
                             ? EmberColors.success
@@ -783,7 +759,7 @@ class _PresetDetailsScreen extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.lock_outline,
+                    Icon(LucideIcons.lock,
                         size: 14, color: EmberColors.primary),
                     SizedBox(width: 4),
                     Text(
@@ -822,7 +798,7 @@ class _PresetDetailsScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    'DEFAULT',
+                    'BAWAAN',
                     style: TextStyle(
                       color: EmberColors.primary,
                       fontSize: 10,
@@ -1022,7 +998,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              sectionHeader('Identity'),
+              sectionHeader('Identitas'),
               TextField(
                 controller: nameCtl,
                 decoration: const InputDecoration(labelText: 'Nama'),
@@ -1034,7 +1010,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 _PromptBlocksSection(blocks: blocks, setLocal: setLocal)
               else ...[
                 sectionHeader('Prompts'),
-                hint('Main prompt — sent BEFORE the chat history.'),
+                hint('Prompt utama, dikirim SEBELUM riwayat chat.'),
                 TextField(
                   controller: mainCtl,
                   maxLines: 8,
@@ -1046,7 +1022,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                 ),
                 const SizedBox(height: 12),
                 hint(
-                    'Post-history — appended AFTER the chat as a final reminder (jailbreak / prefill).'),
+                    'Pengingat akhir, ditambahkan SETELAH riwayat chat.'),
                 TextField(
                   controller: postCtl,
                   maxLines: 5,
@@ -1058,7 +1034,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ],
               const SizedBox(height: 12),
               hint(
-                  'Impersonate prompt — used by the "Impersonate me" action to draft the next user message.'),
+                  'Prompt tiru, dipakai "Tulis sebagai aku" untuk menyusun pesanmu.'),
               TextField(
                 controller: impCtl,
                 maxLines: 3,
@@ -1070,7 +1046,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ),
               const SizedBox(height: 12),
               hint(
-                  'Continue nudge — used by Continue to extend a truncated reply.'),
+                  'Dorongan lanjutkan, dipakai saat menyambung balasan yang terpotong.'),
               TextField(
                 controller: cntCtl,
                 maxLines: 3,
@@ -1082,9 +1058,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ),
               const SizedBox(height: 12),
               hint(
-                  'Start reply with — forces every reply to BEGIN with this '
-                  'text. Great for locking format or cutting refusals '
-                  '(native on Anthropic; most local backends honor it too).'),
+                  'Awali balasan dengan teks ini. Berguna untuk mengunci format. Tidak semua penyedia mendukungnya.'),
               TextField(
                 controller: startCtl,
                 maxLines: 2,
@@ -1095,7 +1069,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
               ),
               sectionHeader('Sampling overrides'),
               hint(
-                  'Each field overrides your global default (set in Default generation above) only when filled. Leave blank to use the global default.'),
+                  'Kolom yang diisi menggantikan nilai bawaan di atas. Kosongkan untuk memakai bawaan.'),
               Row(children: [
                 Expanded(
                     child: numField(tempCtl,
@@ -1140,11 +1114,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                   label: 'Penalti pengulangan', hint: 'umumnya 1.0 – 1.5'),
               sectionHeader('Anti-repetition (DRY) & banned words'),
               hint(
-                  'For local/self-hosted backends (llama.cpp, KoboldCpp, '
-                  'TabbyAPI, vLLM) and some OpenRouter routes — hosted '
-                  'providers that don\'t support these simply ignore them. '
-                  'DRY punishes the model for repeating its own phrasing '
-                  '(the "same sentence every message" fix).'),
+                  'Untuk server sendiri (llama.cpp, KoboldCpp, TabbyAPI, vLLM) dan sebagian rute OpenRouter; penyedia lain mengabaikannya. DRY mencegah model mengulang kalimatnya sendiri.'),
               Row(children: [
                 Expanded(
                     child: numField(dryMultCtl,
@@ -1159,8 +1129,7 @@ Future<void> _editPreset(BuildContext context, Preset? existing) async {
                   label: 'Panjang yang diizinkan DRY', hint: 'int, umumnya 2'),
               const SizedBox(height: 12),
               hint(
-                  'Banned words — the model is blocked from producing these '
-                  '(unlike Regex, which cleans text after the fact).'),
+                  'Kata terlarang: model dicegah menulisnya (berbeda dari regex yang membersihkan belakangan).'),
               TextField(
                 controller: bannedCtl,
                 maxLines: 3,
@@ -1366,14 +1335,14 @@ class _PromptBlocksSection extends StatelessWidget {
             onPressed: () => setLocal(() {
               blocks.add(PromptBlock(
                 id: newId('block'),
-                name: 'New block',
+                name: 'Blok baru',
                 content: '',
                 enabled: true,
                 role: 'system',
                 position: PromptBlockPosition.beforeHistory,
               ));
             }),
-            icon: const Icon(Icons.add, size: 18),
+            icon: const Icon(LucideIcons.plus, size: 18),
             label: const Text('Tambah blok'),
           ),
         ),
@@ -1416,7 +1385,7 @@ class _BlockRow extends StatelessWidget {
             index: index,
             child: Padding(
               padding: EdgeInsets.fromLTRB(8, 12, 4, 12),
-              child: Icon(Icons.drag_indicator,
+              child: Icon(LucideIcons.gripVertical,
                   size: 20, color: EmberColors.textDim),
             ),
           ),
@@ -1448,14 +1417,14 @@ class _BlockRow extends StatelessWidget {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.edit_outlined, size: 18),
+            icon: const Icon(LucideIcons.pencil, size: 18),
             color: EmberColors.textMid,
             tooltip: 'Ubah blok',
             visualDensity: VisualDensity.compact,
             onPressed: onEdit,
           ),
           IconButton(
-            icon: const Icon(Icons.delete_outline, size: 18),
+            icon: const Icon(LucideIcons.trash2, size: 18),
             color: EmberColors.danger,
             tooltip: 'Hapus blok',
             visualDensity: VisualDensity.compact,
@@ -1483,7 +1452,7 @@ List<Widget> _blockMetaChips(PromptBlock b) {
     if (b.depth != null)
       _MetaChip('@depth ${b.depth}')
     else if (b.position == PromptBlockPosition.afterHistory)
-      const _MetaChip('after history'),
+      const _MetaChip('setelah riwayat'),
   ];
 }
 

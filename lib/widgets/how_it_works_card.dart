@@ -26,6 +26,7 @@
 // every "How it works" card across the app is visually consistent.
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../theme.dart';
 
@@ -90,7 +91,7 @@ class HowItWorksCard extends StatelessWidget {
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           title: Row(
             children: [
-              Icon(Icons.help_outline,
+              Icon(LucideIcons.circleQuestionMark,
                   size: 16, color: EmberColors.primary),
               const SizedBox(width: 8),
               Expanded(
@@ -151,7 +152,7 @@ class HowItWorksCard extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(right: 8, top: 6),
-              child: Icon(Icons.circle, size: 4, color: EmberColors.textMid),
+              child: Icon(LucideIcons.circle, size: 4, color: EmberColors.textMid),
             ),
             Expanded(
               child: Text.rich(

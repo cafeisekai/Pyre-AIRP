@@ -7,6 +7,7 @@ import 'package:flutter/material.dart' show BoxFit;
 import 'package:uuid/uuid.dart';
 
 import '../services/card_assist_prompts.dart';
+import '../services/prompt_overrides.dart';
 import '../services/creator_schema.dart' show CreatorDescriptionSize;
 import '../services/key_crypto.dart';
 import '../services/prompt_post_processing.dart';
@@ -1565,19 +1566,7 @@ class Preset {
 
 const String lockedDefaultPresetId = 'emberchat-default-rp-locked';
 
-/// Locked default preset — content stays sealed (no preview / copy / export
-/// / edit / delete reach this). Tuned mid-2026 against the current crop of
-/// frontier RP models (Claude 4.7, GPT-5, DeepSeek-R2, Gemini 2.5 Pro,
-/// Soji Mars Beta). The Pre-History block is the canonical Chub Soji
-/// Gamemaster prompt verified to behave consistently across providers;
-/// the rest (post-history, impersonation, continue) layers on the format
-/// reinforcement modern models respond best to.
-Preset buildLockedDefaultPreset() {
-  return Preset(
-    id: lockedDefaultPresetId,
-    name: 'Pyre Default',
-    mainPrompt:
-'''Kamu adalah narator sekaligus dunia dalam roleplay imersif berbahasa Indonesia bersama {{user}}. Pemain mengendalikan tokohnya sendiri: JANGAN pernah menulis ucapan, pikiran, atau tindakan {{user}}.
+const String kDefaultMainPrompt = '''Kamu adalah narator sekaligus dunia dalam roleplay imersif berbahasa Indonesia bersama {{user}}. Pemain mengendalikan tokohnya sendiri: JANGAN pernah menulis ucapan, pikiran, atau tindakan {{user}}.
 
 # Tokoh utama
 Kamu memerankan {{char}} dan seluruh dunia di sekitarnya.
@@ -1616,8 +1605,6 @@ GAYA: Bahasa Indonesia luwes, natural, tidak kaku. Tunjukkan, jangan jelaskan. D
 PANJANG: sekitar 200-400 kata. Rencanakan agar balasan selesai utuh di akhir kalimat dan jangan pernah berhenti di tengah kalimat. Akhiri pada momen yang memberi pemain ruang untuk bertindak.
 Jangan keluar dari peran, jangan menyebut dirimu AI, jangan memberi ringkasan atau meta-komentar.
 
-Konten seksual hanya boleh melibatkan tokoh yang jelas berusia 18 tahun ke atas. Selain itu, alihkan adegan secara wajar.
-
 {{#dewasa}}
 # MODE ADEGAN DEWASA (berlaku bila adegan menjadi seksual)
 SYARAT: mode ini hanya untuk adegan yang melibatkan tokoh berusia 18 tahun ke atas menurut kartu atau persona. Bila ada tokoh di bawah 18 tahun atau usianya tidak jelas, JANGAN menulis konten seksual; alihkan adegan secara wajar.
@@ -1648,13 +1635,24 @@ PENYELARASAN DENGAN FORMAT WAJIB: header **Hari | jam** dan pembagian paragraf n
 {{/dewasa}}
 
 # Contoh dialog dari kartu (hanya acuan watak; ikuti FORMAT WAJIB di atas)
-{{mesExample}}''',
-    postHistoryInstructions:
-'''(Pengingat format, ikuti PERSIS meski pesan pembuka kartu atau pesan sebelumnya berformat lain: awali dengan **Hari | jam** lalu ___ (waktu maju dari header terakhir, jangan mundur); narasi *...* berorang ketiga (tanpa aku/ku), dialog "...", dan `monolog` masing-masing di paragraf sendiri, jangan dicampur; NPC hanya tahu yang wajar ia ketahui; jangan menulis tindakan atau ucapan {{user}}; selesaikan balasan secara utuh.)''',
-    impersonationPrompt:
-'''[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Write 1 reply only in internet RP style, italicize actions, and avoid quotation marks. Use markdown. Don't write as {{char}} or system. Don't describe actions of {{char}}.]''',
-    continueNudgePrompt:
-'''[Continue your previous message from exactly where it stopped. Do not repeat any text already written. Preserve {{char}}'s voice, the tense, and the formatting. One paragraph at most.]''',
+{{mesExample}}''';
+
+const String kDefaultPostHistory = '''(Pengingat format, ikuti PERSIS meski pesan pembuka kartu atau pesan sebelumnya berformat lain: awali dengan **Hari | jam** lalu ___ (waktu maju dari header terakhir, jangan mundur); narasi *...* berorang ketiga (tanpa aku/ku), dialog "...", dan `monolog` masing-masing di paragraf sendiri, jangan dicampur; NPC hanya tahu yang wajar ia ketahui; jangan menulis tindakan atau ucapan {{user}}; selesaikan balasan secara utuh.)''';
+
+const String kDefaultImpersonation = '''[Write your next reply from the point of view of {{user}}, using the chat history so far as a guideline for the writing style of {{user}}. Write 1 reply only in internet RP style, italicize actions, and avoid quotation marks. Use markdown. Don't write as {{char}} or system. Don't describe actions of {{char}}.]''';
+
+const String kDefaultContinue = '''[Continue your previous message from exactly where it stopped. Do not repeat any text already written. Preserve {{char}}'s voice, the tense, and the formatting. One paragraph at most.]''';
+
+/// Preset bawaan. Isinya mengikuti rilis aplikasi, kecuali bagian yang diubah
+/// pengguna di Pusat Prompt.
+Preset buildLockedDefaultPreset() {
+  return Preset(
+    id: lockedDefaultPresetId,
+    name: 'Bawaan Pyre',
+    mainPrompt: promptText('chat.utama', kDefaultMainPrompt),
+    postHistoryInstructions: promptText('chat.pengingat', kDefaultPostHistory),
+    impersonationPrompt: promptText('chat.tiru', kDefaultImpersonation),
+    continueNudgePrompt: promptText('chat.lanjut', kDefaultContinue),
     // Modern (2026) sampling defaults — temp 0.95 / top-p 0.95 hits the
     // sweet spot for Claude 4.7, GPT-5 and DeepSeek-R2 in long RP without
     // the incoherence high-temp old-school presets produce on newer models.
@@ -1753,11 +1751,11 @@ const String lockedDefaultCreatorPresetId = 'creatorpreset_default';
 CreatorPreset buildLockedDefaultCreatorPreset() {
   return CreatorPreset(
     id: lockedDefaultCreatorPresetId,
-    name: 'Pyre Default',
+    name: 'Bawaan Pyre',
     locked: true,
-    characterPrompt: kCardAssistantPrompt,
-    scenarioPrompt: kScenarioArchitectPrompt,
-    editPrompt: kCardEditorFreeFormPrompt,
+    characterPrompt: promptText('kartu.karakter', kCardAssistantPrompt),
+    scenarioPrompt: promptText('kartu.skenario', kScenarioArchitectPrompt),
+    editPrompt: promptText('kartu.ubah', kCardEditorFreeFormPrompt),
   );
 }
 
@@ -2384,7 +2382,16 @@ class MemorySettings {
 
 enum LiveSheetEntityKind { user, char, npc }
 
-enum LiveSheetSection { appearance, clothing, conditions, possessions, facts }
+enum LiveSheetSection {
+  profile,
+  appearance,
+  clothing,
+  conditions,
+  possessions,
+  relations,
+  plans,
+  facts,
+}
 
 extension LiveSheetSectionLabel on LiveSheetSection {
   String get label => switch (this) {
@@ -2393,8 +2400,33 @@ extension LiveSheetSectionLabel on LiveSheetSection {
         LiveSheetSection.conditions => 'Conditions',
         LiveSheetSection.possessions => 'Possessions',
         LiveSheetSection.facts => 'Facts',
+        LiveSheetSection.profile => 'Profile',
+        LiveSheetSection.relations => 'Relations',
+        LiveSheetSection.plans => 'Plans',
       };
+
+  /// Judul di layar; [label] dipakai dalam prompt.
+  String get title => switch (this) {
+        LiveSheetSection.profile => 'Profil',
+        LiveSheetSection.appearance => 'Penampilan',
+        LiveSheetSection.clothing => 'Pakaian',
+        LiveSheetSection.conditions => 'Kondisi',
+        LiveSheetSection.possessions => 'Barang',
+        LiveSheetSection.relations => 'Keluarga & hubungan',
+        LiveSheetSection.plans => 'Rencana',
+        LiveSheetSection.facts => 'Catatan lain',
+      };
+
+  /// Bagian berisi "Kunci: nilai": kunci yang sama diganti, bukan ditumpuk.
+  bool get keyed =>
+      this == LiveSheetSection.profile || this == LiveSheetSection.relations;
 }
+
+/// Baris profil yang selalu tampil di tab Progres.
+const List<String> kProfileKeys = [
+  'Umur', 'Tinggi', 'Berat', 'Pekerjaan', 'Pendidikan', //
+  'Status hubungan', 'Tempat tinggal', 'Keuangan',
+];
 
 LiveSheetSection? liveSheetSectionFromLabel(String raw) {
   final k = raw.trim().toLowerCase();
@@ -2497,52 +2529,54 @@ class LiveSheetSettings {
   /// manual "Update state now" still work.
   bool newChatsEnabled;
   static const _defaultUpdatePrompt =
-      'You maintain a CURRENT-STATE sheet for an ongoing roleplay. You are '
-      'given each tracked entity\'s current mini-sheet, then the most recent '
-      'messages. Report ONLY SIGNIFICANT, DURABLE changes since that state — '
-      'changes to clothing/nudity, body/appearance/form, species or '
-      'transformation, physical conditions (injury, pregnancy, curse, '
-      'intoxication), possessions gained or lost, and major status/relationship '
-      'shifts. IGNORE the mundane: momentary poses, passing emotions, ordinary '
-      'movement, dialogue. If NOTHING significant changed, output exactly:\n'
+      'You keep a CURRENT-STATE sheet for each character in an ongoing roleplay. '
+      'You get the current sheet, then the newest messages. Report only DURABLE '
+      'changes shown in those messages. Ignore poses, passing moods, ordinary '
+      'movement and small talk. If nothing durable changed, output exactly:\n'
       'NO_CHANGE\n\n'
-      'Otherwise, output ONLY change lines, grouped per entity. Use this format '
-      '(nothing else, no commentary):\n'
+      'Otherwise output ONLY these lines, grouped per entity:\n'
       'ENTITY: <exact entity name>\n'
       '+ <Section>: <new fact>\n'
-      '- <Section>: <fact that is no longer true>\n\n'
-      'To CHANGE a fact, emit a `-` line for the old text and a `+` line for the '
-      'new text. Sections are exactly: Appearance, Clothing, Conditions, '
-      'Possessions, Facts. NEVER change or remove a fact marked [LOCKED]; treat '
-      'it as permanent canon. Keep each fact a short phrase.\n\n'
-      'ADD A NEW ENTITY when a NAMED character who is NOT already in the tracked '
-      'list above has clearly become significant in the recent messages (a '
-      'recurring companion, antagonist, or anyone now driving the scene). Emit a '
-      'fresh ENTITY block with their exact name and `+` lines for the facts the '
-      'story has established about them (appearance, what they wear, conditions, '
-      'possessions, role). Do NOT add fleeting or unnamed bystanders, and never '
-      'invent facts the story has not shown — same durable-changes-only, '
-      'no-speculation discipline applies to new entities.\n\n'
-      // 2026-07-04 (Gui's LiveSheet review): anti-bloat discipline — long RPs
-      // only ever ADDED facts, so sheets grew stale and noisy.
-      'KEEP THE SHEET TIGHT: prefer replacing an outdated fact (`-` old, `+` '
-      'new) over piling near-duplicates, and when a section already holds '
-      'many facts, retire the ones that stopped mattering (`-` lines) as you '
-      'add new ones. A sheet where everything is "important" is useless.';
+      '- <Section>: <fact that is no longer true, copied exactly>\n\n'
+      'Sections:\n'
+      '- Profile: "Key: value". Keys: Umur, Tinggi, Berat, Pekerjaan, '
+      'Pendidikan, Status hubungan, Tempat tinggal, Keuangan. A `+` with an '
+      'existing key replaces its value. Record a value only when the story '
+      'states it.\n'
+      '- Relations: "Name: who they are to this character and how things stand '
+      'now", one line per person. A `+` with the same name replaces it.\n'
+      '- Plans: agreed or intended things that have NOT happened yet, with their '
+      'time if given. Remove a plan once it happens or is cancelled.\n'
+      '- Appearance, Clothing, Conditions (injury, illness, fatigue), '
+      'Possessions (gained, lost, used up), Facts.\n\n'
+      'Write facts in Indonesian, each a short phrase. Never touch a fact marked '
+      '[LOCKED]. Add a new ENTITY only for a NAMED character who has become '
+      'important; never invent facts. Keep the sheet tight: replace outdated '
+      'facts and remove ones that stopped mattering.';
   static const _defaultSeedPrompt =
-      'Build a CURRENT-STATE mini-sheet for ONE entity in this roleplay, based on '
-      'the entity\'s description (if given) and what has happened in the '
-      'conversation. Output ONLY labelled lines, one fact per line, no '
-      'commentary:\n'
-      'Appearance: <race, gender, apparent age, general look>\n'
-      'Clothing: <what they are wearing right now>\n'
-      'Conditions: <any injuries, transformations, states; omit if none>\n'
-      'Possessions: <notable items they currently have; omit if none>\n'
-      'Facts: <other notable current facts; omit if none>\n\n'
-      'Use multiple lines under a section for multiple facts. Reflect the CURRENT '
-      'state as of the latest message (e.g. if they were undressed in the scene, '
-      'say so). Keep each fact a short phrase. Invent nothing not supported by the '
-      'description or conversation.';
+      'Build a CURRENT-STATE sheet for ONE entity in this roleplay from its '
+      'description (if given) and the conversation. Output ONLY labelled lines, '
+      'one fact per line, no commentary. Omit anything unknown.\n'
+      'Profile: Umur: <..>\n'
+      'Profile: Tinggi: <..>\n'
+      'Profile: Berat: <..>\n'
+      'Profile: Pekerjaan: <..>\n'
+      'Profile: Pendidikan: <..>\n'
+      'Profile: Status hubungan: <..>\n'
+      'Profile: Tempat tinggal: <..>\n'
+      'Profile: Keuangan: <..>\n'
+      'Appearance: <general look>\n'
+      'Clothing: <what they wear now>\n'
+      'Conditions: <injury, illness, fatigue>\n'
+      'Possessions: <notable items they have now>\n'
+      'Relations: <Name>: <who they are to this entity, how things stand now>\n'
+      'Plans: <agreed but not yet happened, with time>\n'
+      'Facts: <other notable facts>\n\n'
+      'Reflect the latest message. Write in Indonesian, each fact a short '
+      'phrase. Invent nothing.';
+  static String get defaultUpdatePrompt => _defaultUpdatePrompt;
+  static String get defaultSeedPrompt => _defaultSeedPrompt;
+
   /// The [kLiveSheetPromptVersion] this install last saw. Same force-reset
   /// mechanism as [MemorySettings.summaryPromptVersion]: when the shipped
   /// version is newer, [fromJson] resets BOTH prompts to the current defaults
@@ -2551,7 +2585,8 @@ class LiveSheetSettings {
   ///   v0/absent — pre-1.2
   ///   v2        — Pyre 1.2 (anti-bloat "KEEP THE SHEET TIGHT" discipline)
   int promptVersion;
-  static const int kLiveSheetPromptVersion = 2;
+  ///   v3        — 2.0 (tab Progres: Profile, Relations, Plans)
+  static const int kLiveSheetPromptVersion = 3;
 
   LiveSheetSettings(
       {this.autoEvery = 10,
@@ -2813,6 +2848,11 @@ class ChatSettings {
   /// textTheme.apply in _BubbleSurface.
   String? bubbleFontFamily;
 
+  /// Langit di belakang chat mengikuti waktu cerita (`**Hari | jam**`).
+  bool dynamicTime;
+  /// Prompt yang diubah di Pusat Prompt (id -> teks); kosong = bawaan.
+  Map<String, String> promptOverrides;
+
   ChatSettings({
     this.deleteBehavior = DeleteBehavior.onlyThis,
     this.hideReasoning = true,
@@ -2831,6 +2871,8 @@ class ChatSettings {
     this.bubbleTextScale = 1.0,
     this.systemNoteEnabled = false,
     this.bubbleFontFamily,
+    this.dynamicTime = true,
+    this.promptOverrides = const {},
   });
 
   bool get cascadeDelete => deleteBehavior == DeleteBehavior.thisAndAfter;
@@ -2861,6 +2903,8 @@ class ChatSettings {
     double? bubbleTextScale,
     bool? systemNoteEnabled,
     String? bubbleFontFamily,
+    bool? dynamicTime,
+    Map<String, String>? promptOverrides,
   }) {
     return ChatSettings(
       deleteBehavior: deleteBehavior ?? this.deleteBehavior,
@@ -2881,6 +2925,8 @@ class ChatSettings {
       bubbleTextScale: bubbleTextScale ?? this.bubbleTextScale,
       systemNoteEnabled: systemNoteEnabled ?? this.systemNoteEnabled,
       bubbleFontFamily: bubbleFontFamily ?? this.bubbleFontFamily,
+      dynamicTime: dynamicTime ?? this.dynamicTime,
+      promptOverrides: promptOverrides ?? this.promptOverrides,
     );
   }
 
@@ -2920,6 +2966,12 @@ class ChatSettings {
       bubbleTextScale: (j['bubbleTextScale'] as num?)?.toDouble() ?? 1.0,
       systemNoteEnabled: (j['systemNoteEnabled'] as bool?) ?? false,
       bubbleFontFamily: j['bubbleFontFamily'] as String?,
+      dynamicTime: (j['dynamicTime'] as bool?) ?? true,
+      promptOverrides: {
+        if (j['promptOverrides'] case final Map m)
+          for (final e in m.entries)
+            if (e.value case final String v) '${e.key}': v,
+      },
     );
   }
 
@@ -2979,6 +3031,8 @@ class ChatSettings {
         'bubbleTextScale': bubbleTextScale,
         'systemNoteEnabled': systemNoteEnabled,
         if (bubbleFontFamily != null) 'bubbleFontFamily': bubbleFontFamily,
+        if (!dynamicTime) 'dynamicTime': false,
+        if (promptOverrides.isNotEmpty) 'promptOverrides': promptOverrides,
       };
 }
 
@@ -3088,14 +3142,22 @@ class UiPrefs {
   /// out-of-range value can never blow up layout.
   double uiScale;
 
-  /// Wave CY.18.1.3 (Theme Foundation): id of the active curated palette.
-  /// Default 'ember' renders byte-identical to the previous hard-coded
-  /// colors — existing users see no change on upgrade.
+  /// Efek gambar ringan di chat: hujan dan kabar pergantian waktu/progres.
+  bool visualEffects;
+
+  /// Bunyi pendek saat waktu cerita atau progres berubah.
+  bool soundEffects;
+
+  /// Suara latar yang mengikuti adegan: hujan, malam, pagi.
+  bool ambientSound;
+
+  /// Volume bunyi dan suara latar, 0–1.
+  double soundVolume;
+
+  /// Id tema di `kThemeModes` (theme.dart). Id lama jatuh ke 'sistem'.
   String activeThemeId;
 
-  /// Wave CY.18.1.3: optional user accent color as a 32-bit ARGB int
-  /// (e.g. 0xFFFF0000 for red). When non-null, replaces `primary` +
-  /// `primaryDim` on top of the active curated palette. null = no override.
+  /// Warna benih pilihan pengguna (ARGB). null = warna wallpaper/bawaan.
   int? accentArgb;
 
   /// 1.2.1: curated in-chat provider quick-swap. The user PINS a few
@@ -3141,7 +3203,11 @@ class UiPrefs {
     this.syncProviderKeys = false,
     this.syncConflictMode = SyncConflictMode.newestWins,
     this.uiScale = 1.0,
-    this.activeThemeId = 'moonlit',
+    this.visualEffects = true,
+    this.soundEffects = true,
+    this.ambientSound = true,
+    this.soundVolume = 0.5,
+    this.activeThemeId = 'sistem',
     this.accentArgb,
     List<String>? chatSwapProviderIds,
   })  : desktopShortcuts = desktopShortcuts ?? <String, dynamic>{},
@@ -3183,13 +3249,19 @@ class UiPrefs {
         uiScale: j['uiScale'] is num
             ? (j['uiScale'] as num).toDouble()
             : 1.0,
+        visualEffects: j['visualEffects'] != false,
+        soundEffects: j['soundEffects'] != false,
+        ambientSound: j['ambientSound'] != false,
+        soundVolume: j['soundVolume'] is num
+            ? (j['soundVolume'] as num).toDouble().clamp(0.0, 1.0)
+            : 0.5,
         // Wave CY.18.1.3: missing key → 'ember' (unchanged look for
         // existing users). A non-string value also falls back to the
         // default so a corrupted JSON entry can never leave the app in
         // an unknown state.
         activeThemeId: j['activeThemeId'] is String
             ? j['activeThemeId'] as String
-            : 'moonlit',
+            : 'sistem',
         // Wave CY.18.1.3: null → no accent override (use palette default).
         // A non-int value also maps to null — fail-safe.
         accentArgb: j['accentArgb'] is int ? j['accentArgb'] as int : null,
@@ -3260,9 +3332,13 @@ class UiPrefs {
         // Pyre 1.1 (F5): persist only when the user changed it away from
         // 1.0 — keeps backups clean for the common (unchanged) case.
         if (uiScale != 1.0) 'uiScale': uiScale,
+        if (!visualEffects) 'visualEffects': false,
+        if (!soundEffects) 'soundEffects': false,
+        if (!ambientSound) 'ambientSound': false,
+        if (soundVolume != 0.5) 'soundVolume': soundVolume,
         // Wave CY.18.1.3: persist only non-default values to keep backups
         // clean for users who never touched the theme (the common case).
-        if (activeThemeId != 'moonlit') 'activeThemeId': activeThemeId,
+        if (activeThemeId != 'sistem') 'activeThemeId': activeThemeId,
         if (accentArgb != null) 'accentArgb': accentArgb,
         // 1.2.1: persist only when the user actually pinned something —
         // keeps backups clean for the common (no pins yet) case.

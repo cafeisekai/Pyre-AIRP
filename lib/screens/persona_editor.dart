@@ -9,6 +9,7 @@ import '../services/attachment_store.dart';
 import '../services/image_pick.dart';
 import '../state/app_store.dart';
 import '../theme.dart';
+import '../widgets/adult_switch.dart';
 import '../widgets/avatar.dart';
 import '../widgets/gallery_editor_section.dart';
 import '../widgets/lorebook_binding_section.dart';
@@ -116,7 +117,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
     final store = context.read<AppStore>();
     final name = _name.text.trim();
     if (name.isEmpty) {
-      setState(() => _nameError = 'Name is required');
+      setState(() => _nameError = 'Nama wajib diisi');
       return;
     }
     Persona persona;
@@ -273,9 +274,7 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               selectedIds: _lorebookIds,
               onChanged: (next) => setState(() => _lorebookIds = next),
               sublabel:
-                  'These books inject in every chat where this persona is '
-                  'active — on top of the chat\'s own attachments and the '
-                  'character\'s books.',
+                  'Lorebook ini aktif di setiap chat yang memakai persona ini, di samping lorebook chat dan karakternya.',
             ),
             const SizedBox(height: 4),
             // Wave CY.18.128: native gallery for personas (parity with
@@ -294,17 +293,14 @@ class _PersonaEditorSheetState extends State<PersonaEditorSheet> {
               },
             ),
             const SizedBox(height: 8),
-            SwitchListTile(
-              title: const Text('Persona ini berusia 18+'),
-              subtitle: const Text(
-                  'Mode adegan dewasa di preset bawaan hanya aktif bila semua tokoh dan persona di chat ditandai 18+.'),
+            AdultSwitch(
+              title: 'Persona ini berusia 18+',
               value: _isAdult,
-              contentPadding: EdgeInsets.zero,
-              dense: true,
+              fields: [_name, _desc, _dialogue],
               onChanged: (v) => setState(() => _isAdult = v),
             ),
             CheckboxListTile(
-              title: const Text('Jadikan persona default'),
+              title: const Text('Jadikan persona bawaan'),
               value: _isDefault,
               activeColor: EmberColors.primary,
               contentPadding: EdgeInsets.zero,

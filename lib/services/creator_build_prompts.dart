@@ -20,14 +20,16 @@
 // chat (architect) is where personality/voice lives; this is the deterministic
 // extraction stage that runs after, and its contract must stay stable.
 
+import 'age_guard.dart';
 import 'chat_api.dart' show ChatTurn;
 import 'creator_schema.dart';
+import 'prompt_overrides.dart';
 
 // ── The carried-forward quality rules (from the architect prompts) ────────
 //
 // Phrased cleanly + provider-neutral (DeepSeek is the target). NO mention of
 // `<<SHEET>>`, blocks, or markers — that machinery is being deleted.
-const String _kQualityRules = '''
+const String kCardQualityRules = '''
 QUALITY RULES (apply to every value you write):
 - Indonesian only: every value MUST be written in natural, fluent Bahasa Indonesia (luwes, tidak kaku), regardless of the language used in the conversation above. Proper names stay as they are.
 - Immersive format for first_mes, alternate_greetings and dialogue examples: start with a header line **Hari | jam** (e.g. **Kamis | 19.30**) followed by a line containing only ___ ; narration is its own paragraph wrapped in *single asterisks* (omniscient THIRD-PERSON narrator: refer to characters by name or ia/dia, never aku/ku in narration; first person only inside dialogue and monolog); spoken dialogue is its own paragraph wrapped in "double quotes" with NO asterisks; an NPC's inner thought (monolog) is its own paragraph wrapped in `backticks`. One paragraph holds exactly ONE of these types - never mix dialogue into narration. Never write {{user}}'s words, thoughts or actions.
@@ -180,7 +182,8 @@ List<ChatTurn> buildBatchTurns({
   final schema = schemaFor(mode);
 
   final turns = <ChatTurn>[
-    ChatTurn('system', '$_kSystemPreamble\n\n$_kQualityRules\n\n${_craftFor(mode)}'),
+    ChatTurn('system', withCardAgeGuard('$_kSystemPreamble\n\n'
+        '${promptText('kartu.aturan', kCardQualityRules)}\n\n${_craftFor(mode)}')),
   ];
 
   // Carry the Phase-1 conversation as context so the model knows who we are
@@ -290,7 +293,7 @@ String _buildBatchRequest(
     final guidance = field?.guidance ?? '';
     final guidanceSuffix = guidance.isEmpty ? '' : ' $guidance';
     buf.writeln('"$key" — $label:$guidanceSuffix');
-    buf.writeln('   JSON shape: ${_shapeHint(field, mode)}');
+    buf.writeln('   JSON shape: ${cardFieldShape(field, mode)}');
   }
 
   // FIX G — CONTINUITY (create-consistency): the facts decided in earlier
@@ -399,7 +402,7 @@ String _stringifyExisting(dynamic value) {
 /// nestedBullets parent with canonical children, the hint ENUMERATES those
 /// sub-labels so the model produces the full, consistent breakdown (Ren-depth)
 /// instead of one or two generic bullets.
-String _shapeHint(CardField? field, [CreatorMode? mode]) {
+String cardFieldShape(CardField? field, [CreatorMode? mode]) {
   switch (field?.kind) {
     case CardFieldKind.nestedBullets:
       // An array of label/value objects, ideally covering the schema's
@@ -411,7 +414,7 @@ String _shapeHint(CardField? field, [CreatorMode? mode]) {
           ? ''
           : ' Cover at least these sub-points (label = the sub-point, '
               'value = its description): '
-              '${children.map((c) => c.label).join(', ')}. Add more if relevant.';
+              '${children.map(cardLabel).join(', ')}. Add more if relevant.';
       return 'a JSON array of objects [{"label":"…","value":"…"}, …], one '
           'object per sub-point.$subLabels';
     case CardFieldKind.bulletList:
@@ -521,7 +524,8 @@ List<ChatTurn> buildSurgicalDescriptionEditTurns({
   required List<ChatTurn> transcript,
 }) {
   return <ChatTurn>[
-    ChatTurn('system', kSurgicalDescriptionEditSystem),
+    ChatTurn('system', withCardAgeGuard(
+        promptText('kartu.sunting', kSurgicalDescriptionEditSystem))),
     ...transcript,
     ChatTurn(
       'user',

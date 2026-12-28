@@ -22,6 +22,7 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:provider/provider.dart';
 
@@ -218,12 +219,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
           Text(
             _headlessHub == true
                 ? 'Cara kerjanya:\nBrowser ini membaca dan menulis karakter, chat, persona, dan lorebook yang sama dengan server yang kamu hubungi. Server (self-host / hub Docker) selalu menyala — atur penyedia AI-nya di Lainnya → Koneksi API.'
-                : 'How this works:\n'
-                    'Pyre LAN sync lets your phone + browser tabs read and write '
-                    'the same characters, chats, personas, and lorebooks as your '
-                    'PC. Everything stays on your Wi-Fi — no cloud, no relay. The '
-                    'PC must have the server turned on (More → Network → Run Pyre '
-                    'LAN server) before you pair.',
+                : 'Cara kerjanya:\nPonsel dan browser membaca serta menulis karakter, chat, persona, dan lorebook yang sama dengan PC. Semuanya lewat Wi-Fi rumah, tanpa cloud. Nyalakan dulu servernya di PC: Lainnya → Jaringan.',
             style: TextStyle(
               color: EmberColors.textMid,
               fontSize: 12,
@@ -247,7 +243,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       if (_supportsCameraScan)
         Card(
           child: ListTile(
-            leading: const Icon(Icons.qr_code_scanner),
+            leading: const Icon(LucideIcons.scanQrCode),
             title: const Text('Pindai QR dari PC'),
             subtitle: const Text(
                 'Buka Jaringan → Pasangkan perangkat baru di desktop → arahkan kameramu ke QR.'),
@@ -257,7 +253,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
       const SizedBox(height: 8),
       Card(
         child: ListTile(
-          leading: const Icon(Icons.keyboard_alt_outlined),
+          leading: const Icon(LucideIcons.keyboard),
           title: const Text('Masukkan manual'),
           subtitle: const Text(
               'Ketik host / port / token yang tampil di bawah QR di PC.'),
@@ -321,18 +317,16 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     String text;
     final last = eng.lastSuccessAt;
     if (last != null) {
-      text = 'Last synced: ${relativeSyncTime(DateTime.now(), last)} '
-          '(${_clockLabel(last)})';
+      text = 'Terakhir sinkron: ${relativeSyncTime(DateTime.now(), last)} (${_clockLabel(last)})';
       // Only mention counts once we have a real tick to describe. "0 · 0" is a
       // perfectly normal steady state (nothing changed) and worth showing so
       // the user sees sync is alive even when idle.
-      text += '\nLast tick: pulled ${eng.lastPulledCount} · '
-          'pushed ${eng.lastPushedCount}';
+      text += '\nPutaran terakhir: diterima ${eng.lastPulledCount} · dikirim ${eng.lastPushedCount}';
     } else if (eng.status == SyncStatus.offline ||
         eng.status == SyncStatus.warning) {
-      text = 'Not synced yet — ${eng.lastError ?? 'the PC is unreachable'}.';
+      text = 'Belum sinkron: ${eng.lastError ?? 'PC tidak terjangkau'}.';
     } else {
-      text = 'Waiting for the first sync…';
+      text = 'Menunggu sinkron pertama…';
     }
     return Text(
       text,
@@ -363,7 +357,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
             children: [
               Row(
                 children: [
-                  Icon(Icons.link, color: EmberColors.primary),
+                  Icon(LucideIcons.link, color: EmberColors.primary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -403,7 +397,7 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   TextButton.icon(
-                    icon: const Icon(Icons.sync, size: 16),
+                    icon: const Icon(LucideIcons.refreshCw, size: 16),
                     label: const Text('Paksa sinkron sekarang'),
                     onPressed: () async {
                       // Wave CY.18.70: trigger SyncEngine immediately
@@ -430,12 +424,12 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                             height: 14,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Icon(Icons.fact_check_outlined, size: 16),
+                        : const Icon(LucideIcons.clipboardCheck, size: 16),
                     label: const Text('Periksa sinkron'),
                     onPressed: _checking ? null : _checkSync,
                   ),
                   TextButton.icon(
-                    icon: const Icon(Icons.link_off,
+                    icon: const Icon(LucideIcons.unlink,
                         size: 16, color: Colors.redAccent),
                     label: const Text('Putuskan',
                         style: TextStyle(color: Colors.redAccent)),
@@ -488,9 +482,9 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
                 final eng = SyncEngine.instance;
                 _snack(
                   eng.status == SyncStatus.success
-                      ? 'Providers & keys synced.'
+                      ? 'Penyedia dan kunci sudah disinkronkan.'
                       : (eng.lastError ??
-                          'Sync attempted — make sure the PC has this turned ON too.'),
+                          'Sinkron dicoba; pastikan PC juga menyalakan opsi ini.'),
                 );
               },
               title: const Text('Sinkronkan penyedia & kunci API'),
@@ -516,13 +510,13 @@ class _LanConnectScreenState extends State<LanConnectScreen> {
     String label(SyncConflictMode m) {
       switch (m) {
         case SyncConflictMode.newestWins:
-          return 'Newest wins (default)';
+          return 'Yang terbaru menang (bawaan)';
         case SyncConflictMode.preferThisDevice:
-          return 'Always keep this device';
+          return 'Selalu pakai perangkat ini';
         case SyncConflictMode.preferOtherDevice:
-          return 'Always take the other device';
+          return 'Selalu pakai perangkat lain';
         case SyncConflictMode.ask:
-          return 'Ask me each time';
+          return 'Tanya setiap kali';
       }
     }
 
@@ -660,7 +654,7 @@ class _ScannerPageState extends State<_ScannerPage>
         title: const Text('Pindai QR Pyre'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.flash_on),
+            icon: const Icon(LucideIcons.zap),
             tooltip: 'Senter',
             onPressed: () => _ctl.toggleTorch(),
           ),
@@ -698,7 +692,7 @@ class _ScannerPageState extends State<_ScannerPage>
                       const SizedBox(height: 16),
                       ElevatedButton.icon(
                         onPressed: () => _start(restart: true),
-                        icon: const Icon(Icons.refresh),
+                        icon: const Icon(LucideIcons.refreshCw),
                         label: const Text('Coba lagi'),
                       ),
                     ],
@@ -783,11 +777,11 @@ class _ManualEntryDialogState extends State<_ManualEntryDialog> {
       return;
     }
     if (port == null || port < 1 || port > 65535) {
-      setState(() => _error = 'Port must be 1–65535');
+      setState(() => _error = 'Port harus 1–65535');
       return;
     }
     if (token.isEmpty) {
-      setState(() => _error = 'Token required');
+      setState(() => _error = 'Token wajib diisi');
       return;
     }
     Navigator.of(context).pop(_ManualEntryResult(host, port, token));
@@ -867,7 +861,7 @@ class _SyncCheckDialog extends StatelessWidget {
   static String _label(String key) {
     switch (key) {
       case 'characters':
-        return 'Characters';
+        return 'Karakter';
       case 'personas':
         return 'Personas';
       case 'chats':
@@ -885,7 +879,7 @@ class _SyncCheckDialog extends StatelessWidget {
       case 'providers':
         return 'AI providers';
       case 'settings':
-        return 'Settings';
+        return 'Pengaturan';
       default:
         return key;
     }
@@ -898,7 +892,7 @@ class _SyncCheckDialog extends StatelessWidget {
       title: Row(
         children: [
           Icon(
-            allMatch ? Icons.check_circle : Icons.sync_problem,
+            allMatch ? LucideIcons.circleCheckBig : LucideIcons.refreshCwOff,
             color: allMatch ? Colors.green : Colors.orangeAccent,
             size: 22,
           ),
@@ -953,7 +947,7 @@ class _SyncCheckDialog extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            c.inSync ? Icons.check : Icons.close,
+            c.inSync ? LucideIcons.check : LucideIcons.x,
             size: 16,
             color: c.inSync ? Colors.green : Colors.orangeAccent,
           ),

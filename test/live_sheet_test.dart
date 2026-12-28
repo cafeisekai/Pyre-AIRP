@@ -92,7 +92,7 @@ void main() {
 
     test('the shipped default carries the anti-bloat discipline', () {
       expect(LiveSheetSettings().updatePrompt,
-          contains('KEEP THE SHEET TIGHT'));
+          contains('Keep the sheet tight'));
     });
   });
   group('Chat live sheet fields', () {
@@ -1049,10 +1049,10 @@ void main() {
     });
 
     test(
-        'an auto-update (chat_screen) and a manual update (live_sheet_screen) '
+        'an auto-update (chat_screen) and a manual update (progress_screen) '
         'share the SAME lock — this is exactly the bug LS-2 fixes', () {
       // Before the fix, chat_screen._liveSheetUpdating and
-      // live_sheet_screen._updating were two independent widget-local bools
+      // progress_screen._updating were two independent widget-local bools
       // that could not see each other. The service-level lock is the single
       // source of truth both call sites now consult.
       expect(isLiveSheetInFlight('chat-shared'), isFalse);

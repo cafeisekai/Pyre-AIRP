@@ -24,6 +24,7 @@
 // about me textarea, featured picker).
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../models/models.dart';
@@ -224,7 +225,7 @@ class _BotbooruProfileScreenState extends State<BotbooruProfileScreen> {
         actions: [
           TextButton.icon(
             icon: Icon(
-              _editMode ? Icons.check : Icons.edit_outlined,
+              _editMode ? LucideIcons.check : LucideIcons.pencil,
               size: 16,
             ),
             label: Text(_editMode ? 'Selesai' : 'Ubah'),
@@ -359,7 +360,7 @@ class _ProfileHeader extends StatelessWidget {
     final hasAvatar = avatar != null && avatar!.isNotEmpty;
     final display = username.trim().isNotEmpty
         ? username.trim()
-        : (editMode ? 'No username set' : 'Anonymous creator');
+        : (editMode ? 'Belum ada nama pengguna' : 'Anonymous creator');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -383,23 +384,23 @@ class _ProfileHeader extends StatelessWidget {
             children: [
               if (!hasAvatar)
                 _MiniAction(
-                  icon: Icons.add_a_photo_outlined,
+                  icon: LucideIcons.camera,
                   label: 'Tambah foto profil',
                   onTap: onTapAvatarPicker,
                 ),
               if (hasAvatar) ...[
                 _MiniAction(
-                  icon: Icons.swap_horiz,
+                  icon: LucideIcons.arrowLeftRight,
                   label: 'Ganti',
                   onTap: onTapAvatarPicker,
                 ),
                 _MiniAction(
-                  icon: Icons.crop,
+                  icon: LucideIcons.crop,
                   label: 'Pangkas ulang',
                   onTap: onRecrop,
                 ),
                 _MiniAction(
-                  icon: Icons.delete_outline,
+                  icon: LucideIcons.trash2,
                   label: 'Hapus',
                   onTap: onRemove,
                   danger: true,
@@ -517,7 +518,7 @@ class _MiniAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = danger ? Color(0xFFE57373) : EmberColors.primary;
+    final color = danger ? EmberColors.danger : EmberColors.primary;
     return TextButton.icon(
       icon: Icon(icon, size: 14, color: color),
       label: Text(label, style: TextStyle(color: color, fontSize: 12)),
@@ -634,7 +635,7 @@ class _IdentityEditCard extends StatelessWidget {
             onChanged: onTitleChanged,
             maxLength: 60,
             decoration: _dec(
-                    'e.g. "Slow-burn enthusiast", "Just here for the chaos"')
+                    'mis. "penyuka cerita pelan", "cuma mau ramai"')
                 .copyWith(counterText: ''),
             style: TextStyle(
               color: EmberColors.textHigh,
@@ -1061,7 +1062,7 @@ class _FeaturedCharacterCard extends StatelessWidget {
               ),
               if (editMode)
                 TextButton.icon(
-                  icon: const Icon(Icons.swap_horiz, size: 14),
+                  icon: const Icon(LucideIcons.arrowLeftRight, size: 14),
                   label: Text(character == null ? 'Pilih' : 'Ganti'),
                   style: TextButton.styleFrom(
                     foregroundColor: EmberColors.primary,
@@ -1081,15 +1082,14 @@ class _FeaturedCharacterCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.star_border,
+                Icon(LucideIcons.star,
                     color: EmberColors.textDim, size: 32),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     editMode
                         ? 'Sematkan salah satu karakter sebagai sorotan unggulanmu. Murni pilihan tampilan — tidak berpengaruh fungsi, hanya cara memamerkan yang kamu banggakan.'
-                        : 'No character pinned yet. Tap Edit to '
-                            'pick one to spotlight here.',
+                        : 'Belum ada karakter yang disematkan. Ketuk Ubah untuk memilih satu.',
                     style: TextStyle(
                       color: EmberColors.textDim,
                       fontSize: 12,
@@ -1225,7 +1225,7 @@ class _FeaturedPickerSheet extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close, size: 18),
+                    icon: const Icon(LucideIcons.x, size: 18),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -1252,7 +1252,7 @@ class _FeaturedPickerSheet extends StatelessWidget {
                     if (i == 0) {
                       // First row: clear the pin.
                       return ListTile(
-                        leading: Icon(Icons.star_outline,
+                        leading: Icon(LucideIcons.star,
                             color: EmberColors.textMid),
                         title: const Text('Hapus unggulan'),
                         subtitle: const Text(
@@ -1279,7 +1279,7 @@ class _FeaturedPickerSheet extends StatelessWidget {
                             )
                           : null,
                       trailing: selected
-                          ? Icon(Icons.check_circle,
+                          ? Icon(LucideIcons.circleCheckBig,
                               color: EmberColors.primary, size: 18)
                           : null,
                       onTap: () => Navigator.of(context).pop(c.id),

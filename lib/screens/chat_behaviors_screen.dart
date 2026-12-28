@@ -57,28 +57,15 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
             title: 'Cara kerja perilaku',
             subtitle: 'Fungsi tiap sakelar.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'These settings control how a chat **behaves** during '
-                    'use — what deleting a message does, whether new chats '
-                    'ask for a persona, and how replies are displayed as '
-                    'they generate.'),
-                HowItWorksBlock.paragraph(
-                    'They\'re **global** — they apply to every chat, not '
-                    'just the one you came from.'),
+                    'Pengaturan ini berlaku untuk semua chat.'),
               ]),
-              HowItWorksSection('The toggles', [
+              HowItWorksSection('Sakelar', [
                 HowItWorksBlock.bullet(
-                    '**Delete behavior** — choose whether deleting a '
-                    'message removes only that one, or that message and '
-                    'everything after it.'),
+                    '**Perilaku hapus**: hanya pesan itu, atau pesan itu beserta semua setelahnya.'),
                 HowItWorksBlock.bullet(
-                    '**Ask persona on new chat** — when on, starting a new '
-                    'chat opens the persona picker first; when off, it uses '
-                    'your default persona automatically.'),
-                // Audit B4(b): the Streaming bullet left with its toggle —
-                // replies always stream; describing a removed switch here
-                // would be stale help text.
+                    '**Tanya persona di chat baru**: pilih persona tiap memulai chat, atau pakai persona bawaan.'),
               ]),
             ],
           ),
@@ -126,7 +113,7 @@ class _ChatBehaviorsScreenState extends State<ChatBehaviorsScreen> {
                       foregroundColor:
                           WidgetStateProperty.resolveWith((states) {
                         return states.contains(WidgetState.selected)
-                            ? Colors.white
+                            ? EmberColors.onPrimary
                             : EmberColors.textMid;
                       }),
                     ),

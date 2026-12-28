@@ -222,7 +222,7 @@ void main() {
   group('appearance rides the settings unit', () {
     test('theme + accent + uiScale round-trip and re-apply the palette', () {
       final source = AppStore(storage: _NoopBackend());
-      source.setActiveTheme('moonlit');
+      source.setActiveTheme('gelap');
       source.setAccentColor(0xFFD46A9E);
       source.setUiScale(1.15);
       final payload = source.syncedSettingsToJson();
@@ -230,18 +230,19 @@ void main() {
       final dest = AppStore(storage: _NoopBackend());
       dest.applySyncedSettings(payload);
 
-      expect(dest.uiPrefs.activeThemeId, 'moonlit');
+      expect(dest.uiPrefs.activeThemeId, 'gelap');
       expect(dest.uiPrefs.accentArgb, 0xFFD46A9E);
       expect(dest.uiPrefs.uiScale, 1.15);
       // The palette must be LIVE on the receiver, not restart-pending.
-      expect(EmberColors.primary, const Color(0xFFD46A9E));
+      expect(EmberColors.primary,
+          paletteById('gelap', seed: const Color(0xFFD46A9E)).primary);
     });
 
     test('appearance setters stamp the settings watermark (so they ship)',
         () {
       final store = AppStore(storage: _NoopBackend());
       expect(store.settingsMtime, 0);
-      store.setActiveTheme('hearth');
+      store.setActiveTheme('oled');
       expect(store.settingsMtime, greaterThan(0),
           reason: 'without the stamp the change never rides a sync');
     });
@@ -249,19 +250,19 @@ void main() {
     test('a payload without appearance (older peer) keeps local appearance',
         () {
       final dest = AppStore(storage: _NoopBackend());
-      dest.setActiveTheme('moonlit');
+      dest.setActiveTheme('gelap');
       final localMtime = dest.settingsMtime;
 
       dest.applySyncedSettings({
         'mtime': localMtime + 1,
         'modelSettings': ModelSettings(temperature: 0.5).toJson(),
       });
-      expect(dest.uiPrefs.activeThemeId, 'moonlit');
+      expect(dest.uiPrefs.activeThemeId, 'gelap');
     });
 
     test('an explicit null accent (key present) clears the override', () {
       final source = AppStore(storage: _NoopBackend());
-      source.setActiveTheme('ember');
+      source.setActiveTheme('terang');
       source.setAccentColor(null);
       final payload = source.syncedSettingsToJson();
 
@@ -271,7 +272,7 @@ void main() {
 
       dest.applySyncedSettings(payload);
       expect(dest.uiPrefs.accentArgb, isNull);
-      expect(EmberColors.primary, paletteById('ember').primary);
+      expect(EmberColors.primary, paletteById('terang').primary);
     });
   });
 }

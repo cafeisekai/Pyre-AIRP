@@ -54,65 +54,27 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
             title: 'Cara kerja Panduan',
             subtitle: 'Arahkan satu balasan, atau susun pesanmu sendiri.',
             sections: [
-              HowItWorksSection('What it is', [
+              HowItWorksSection('Apa itu', [
                 HowItWorksBlock.paragraph(
-                    'Guide lets you **steer a single reply on the fly** — a '
-                    'one-shot instruction for the very next generation. It is '
-                    '**ephemeral**: it is never saved to the chat, never shows '
-                    'up in history, and never syncs. It nudges one reply, then '
-                    'it\'s gone.'),
+                    '**Panduan** mengarahkan satu balasan saja. Tidak disimpan di chat dan tidak berlaku untuk balasan berikutnya.'),
+              ]),
+              HowItWorksSection('Tiga tindakan', [
+                HowItWorksBlock.bullet(
+                    '**Pandu balasan**: beri instruksi singkat untuk balasan berikutnya.'),
+                HowItWorksBlock.bullet(
+                    '**Buat ulang dengan panduan**: buat varian baru dari balasan ini dengan arahan.'),
+                HowItWorksBlock.bullet(
+                    '**Pandu pesanku**: tulis garis besar, Pyre menyusunnya dengan gaya personamu. Hasilnya masuk ke kotak input untuk kamu periksa.'),
+              ]),
+              HowItWorksSection('Pengaturan', [
+                HowItWorksBlock.bullet(
+                    '**Letak panduan**: di akhir prompt, atau tepat sebelum pesan terakhirmu.'),
+                HowItWorksBlock.bullet(
+                    '**Sudut pandang bawaan** dipakai oleh "Pandu pesanku".'),
+              ]),
+              HowItWorksSection('Di mana', [
                 HowItWorksBlock.paragraph(
-                    'This is different from an OOC message (which is a real, '
-                    'saved message) and from the Script (which plants '
-                    'persistent beats). A guide leaves no trace.'),
-              ]),
-              HowItWorksSection('The three actions', [
-                HowItWorksBlock.bullet(
-                    '**Guide the reply** — type a quick instruction for how '
-                    'the next reply should go (a tone, a beat, a detail). It '
-                    'steers ONLY that reply and is then discarded — it never '
-                    'becomes part of the conversation.'),
-                HowItWorksBlock.bullet(
-                    '**Regenerate with a guide** — re-roll the current reply '
-                    'into a new variant with a guide applied, when a swipe '
-                    'just needs a little direction.'),
-                HowItWorksBlock.bullet(
-                    '**Guide my message** — give a short outline or rough '
-                    'draft and Pyre expands it into a full message in your '
-                    'persona\'s voice. The result lands in the input box for '
-                    'you to review and edit before sending.'),
-              ]),
-              HowItWorksSection('Settings', [
-                HowItWorksBlock.bullet(
-                    '**Enable Guide** — turns the in-chat Guide actions on or '
-                    'off. When on, they live in the input menu and the message '
-                    'menu; when off, they\'re hidden.'),
-                HowItWorksBlock.bullet(
-                    '**Where the guide goes** — whether the one-shot note is '
-                    'placed as a system note at the end of the prompt, or just '
-                    'before your last message. End-of-prompt keeps it closest '
-                    'to what the model writes next; before-your-message lets '
-                    'the model read the guidance then the message it answers.'),
-                HowItWorksBlock.bullet(
-                    '**Default perspective** — the point of view "Guide my '
-                    'message" writes in (first, second, or third person). Most '
-                    'roleplay is second person ("you"). You can still override '
-                    'it per message.'),
-              ]),
-              HowItWorksSection('Honest note', [
-                HowItWorksBlock.paragraph(
-                    'A guide is **soft, one-shot direction** — it steers the '
-                    'next generation but the model still writes the reply. '
-                    'Because it\'s never saved, its effect doesn\'t carry over '
-                    'to later turns on its own.'),
-              ]),
-              HowItWorksSection('Where to find them', [
-                HowItWorksBlock.paragraph(
-                    'With Guide enabled below, the actions live in the chat: '
-                    'long-press a reply to **steer the next reply** or '
-                    '**regenerate with a guide**, and use **Guide my message** '
-                    'from the input bar to draft your own next message. These '
-                    'settings tune how they behave.'),
+                    'Tekan lama sebuah balasan, atau buka menu di kotak input.'),
               ]),
             ],
           ),
@@ -183,7 +145,7 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Sudut pandang default',
+                  const Text('Sudut pandang bawaan',
                       style: TextStyle(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 2),
                   Text(
@@ -233,7 +195,7 @@ class _GuideSettingsScreenState extends State<GuideSettingsScreen> {
         }),
         foregroundColor: WidgetStateProperty.resolveWith((states) {
           return states.contains(WidgetState.selected)
-              ? Colors.white
+              ? EmberColors.onPrimary
               : EmberColors.textMid;
         }),
       );

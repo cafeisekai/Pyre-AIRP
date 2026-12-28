@@ -97,7 +97,7 @@ void main() {
         ],
         messages: [
           // message[0] is covered by the checkpoint (anchor 0).
-          userMsg('m0', 'covered by recap, should NOT replay'),
+          userMsg('m0', 'covered by recap, still in the overlap'),
           // message[1] mentions "aether" → fires world lorebook entry 1.
           userMsg('m1', 'Do you feel the aether here too?'),
           charMsg('m2', 'Vesna nods, ears flat.'),
@@ -143,22 +143,19 @@ void main() {
       // Live Sheet block.
       expect(sys, contains('a fresh cut on her left forearm'));
 
-      // History: message[0] is recap-covered (skipped); [1] user, [2] char.
       final history =
           result.turns.where((t) => t != result.turns.first).toList();
       // last turn is the Script (system) since beats are present.
       expect(history.last.role, 'system');
       expect(history.last.content, contains('second Gate by nightfall'));
-      // The two replayed messages:
+      // The replayed messages:
       final replayed = history.sublist(0, history.length - 1);
-      expect(replayed.length, 2);
-      expect(replayed[0].role, 'user');
-      expect(replayed[0].content, 'Do you feel the aether here too?');
-      expect(replayed[1].role, 'assistant');
-      expect(replayed[1].content, 'Vesna nods, ears flat.');
-      // The recap-covered message[0] is NOT replayed.
-      expect(result.turns.any((t) => t.content.contains('should NOT replay')),
-          isFalse);
+      // message[0] sudah dirangkum, tetapi masih dalam kRecapOverlapMessages.
+      expect([for (final t in replayed) '${t.role}|${t.content}'], [
+        'user|covered by recap, still in the overlap',
+        'user|Do you feel the aether here too?',
+        'assistant|Vesna nods, ears flat.',
+      ]);
 
       // ── segment kinds in order ──
       final kinds = result.segments.map((s) => s.kind).toList();
@@ -166,6 +163,7 @@ void main() {
         PromptSegmentKind.character,
         PromptSegmentKind.persona,
         PromptSegmentKind.lorebookBefore,
+        PromptSegmentKind.systemPrompt, // aturan usia, selalu ada
         PromptSegmentKind.ltmRecap,
         PromptSegmentKind.liveSheet,
         // no groupRoster (single char)

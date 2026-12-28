@@ -22,48 +22,48 @@ void main() {
   }
 
   group('relativeSyncTime', () {
-    test('< 10s → "just now"', () {
-      expect(relativeSyncTime(now, ago(seconds: 0)), 'just now');
-      expect(relativeSyncTime(now, ago(seconds: 9)), 'just now');
+    test('< 10s → "baru saja"', () {
+      expect(relativeSyncTime(now, ago(seconds: 0)), 'baru saja');
+      expect(relativeSyncTime(now, ago(seconds: 9)), 'baru saja');
     });
 
-    test('a future timestamp (clock skew) clamps to "just now"', () {
+    test('a future timestamp (clock skew) clamps to "baru saja"', () {
       expect(
         relativeSyncTime(now, now.add(const Duration(seconds: 5))),
-        'just now',
+        'baru saja',
       );
     });
 
     test('10–59s → "Ns ago"', () {
-      expect(relativeSyncTime(now, ago(seconds: 10)), '10s ago');
-      expect(relativeSyncTime(now, ago(seconds: 42)), '42s ago');
-      expect(relativeSyncTime(now, ago(seconds: 59)), '59s ago');
+      expect(relativeSyncTime(now, ago(seconds: 10)), '10 dtk lalu');
+      expect(relativeSyncTime(now, ago(seconds: 42)), '42 dtk lalu');
+      expect(relativeSyncTime(now, ago(seconds: 59)), '59 dtk lalu');
     });
 
     test('1–59m → "Nm ago"', () {
-      expect(relativeSyncTime(now, ago(minutes: 1)), '1m ago');
-      expect(relativeSyncTime(now, ago(minutes: 2)), '2m ago');
-      expect(relativeSyncTime(now, ago(minutes: 59)), '59m ago');
+      expect(relativeSyncTime(now, ago(minutes: 1)), '1 mnt lalu');
+      expect(relativeSyncTime(now, ago(minutes: 2)), '2 mnt lalu');
+      expect(relativeSyncTime(now, ago(minutes: 59)), '59 mnt lalu');
     });
 
     test('60s boundary rolls into minutes', () {
-      expect(relativeSyncTime(now, ago(seconds: 60)), '1m ago');
+      expect(relativeSyncTime(now, ago(seconds: 60)), '1 mnt lalu');
     });
 
     test('1–23h → "Nh ago"', () {
-      expect(relativeSyncTime(now, ago(hours: 1)), '1h ago');
-      expect(relativeSyncTime(now, ago(hours: 5)), '5h ago');
-      expect(relativeSyncTime(now, ago(hours: 23)), '23h ago');
+      expect(relativeSyncTime(now, ago(hours: 1)), '1 jam lalu');
+      expect(relativeSyncTime(now, ago(hours: 5)), '5 jam lalu');
+      expect(relativeSyncTime(now, ago(hours: 23)), '23 jam lalu');
     });
 
     test('60m boundary rolls into hours', () {
-      expect(relativeSyncTime(now, ago(minutes: 60)), '1h ago');
+      expect(relativeSyncTime(now, ago(minutes: 60)), '1 jam lalu');
     });
 
     test('>= 24h → "Nd ago"', () {
-      expect(relativeSyncTime(now, ago(hours: 24)), '1d ago');
-      expect(relativeSyncTime(now, ago(days: 2)), '2d ago');
-      expect(relativeSyncTime(now, ago(days: 10)), '10d ago');
+      expect(relativeSyncTime(now, ago(hours: 24)), '1 hari lalu');
+      expect(relativeSyncTime(now, ago(days: 2)), '2 hari lalu');
+      expect(relativeSyncTime(now, ago(days: 10)), '10 hari lalu');
     });
   });
 }

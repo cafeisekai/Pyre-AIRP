@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
 import '../state/app_store.dart';
@@ -52,7 +53,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
-                  Icons.local_fire_department,
+                  LucideIcons.flame,
                   color: EmberColors.primary,
                   size: 30,
                 ),
@@ -77,46 +78,34 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: ListView(
                   children: [
                     _bulletRow(
-                      Icons.vpn_key_outlined,
-                      'Bring your own key',
-                      'Pyre talks directly to the AI provider you choose. '
-                          'No middle-man server.',
+                      LucideIcons.keyRound,
+                      'Pakai kuncimu sendiri',
+                      'Aplikasi berbicara langsung ke penyedia AI pilihanmu, tanpa perantara.',
                     ),
                     _bulletRow(
-                      Icons.shield_outlined,
-                      'Your data stays on this device',
-                      'Characters, chats, API keys — all local. We don\'t '
-                          'have a backend that sees them.',
+                      LucideIcons.shield,
+                      'Data tetap di perangkat ini',
+                      'Karakter, chat, dan kunci API semuanya lokal.',
                     ),
                     _bulletRow(
-                      Icons.tune_outlined,
-                      'Built for roleplay',
-                      'SillyTavern card import, group chats, presets, '
-                          'lorebooks, branching variants.',
+                      LucideIcons.slidersHorizontal,
+                      'Dibuat untuk roleplay',
+                      'Impor kartu SillyTavern, chat grup, preset, lorebook, dan varian bercabang.',
                     ),
                     _bulletRow(
-                      Icons.explore_outlined,
-                      'Discover marketplace',
-                      'Browse botbooru.com inside the app and import '
-                          'characters in one tap.',
+                      LucideIcons.compass,
+                      'Jelajahi kartu',
+                      'Buka botbooru.com di dalam aplikasi dan impor karakter sekali ketuk.',
                     ),
                     _bulletRow(
-                      Icons.auto_awesome,
-                      'Power tools',
-                      'AI Character Creator for characters, scenarios & '
-                          'personas, branch-aware Checkpoints, Live '
-                          'Sheet state tracking, Script story-direction, and '
-                          'scene-aware dynamic backgrounds.',
+                      LucideIcons.sparkles,
+                      'Alat lengkap',
+                      'Creator berbantuan AI, checkpoint yang mengikuti cabang, progres tokoh, Skrip, dan waktu dinamis.',
                     ),
                     _bulletRow(
-                      Icons.check_circle_outline,
-                      'Set up once, you\'re good',
-                      'Add an API provider in More → API Connections, '
-                          'grab a card (or build one), maybe make a persona '
-                          '— that\'s it. Pyre ships with best-practice '
-                          'prompts tuned for roleplay, so you don\'t need '
-                          'to fiddle with nerd settings to get a good '
-                          'experience out of the box.',
+                      LucideIcons.circleCheck,
+                      'Atur sekali saja',
+                      'Tambahkan penyedia di Lainnya → Koneksi API, ambil atau buat satu kartu, lalu mulai. Prompt bawaannya sudah disetel.',
                     ),
                   ],
                 ),
