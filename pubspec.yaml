@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.2.3+17
+version: 2.0.0+17
 
 environment:
   sdk: ^3.12.0
@@ -120,7 +120,7 @@ dependencies:
 
   # Wave CY.18.45: read the running app version (CFBundleShortVersion
   # on iOS, versionName on Android, etc.) so the startup update-check
-  # can compare against `latest.json` hosted on GitHub. Used only by
+  # can compare against the newest GitHub release. Used only by
   # services/update_check.dart — nothing else needs the version
   # string at runtime.
   package_info_plus: ^8.1.0
@@ -258,6 +258,8 @@ flutter:
   assets:
     - assets/examples/
     - assets/scene_bg/manifest.json
+    # Dibuat oleh tool/suara.py.
+    - assets/suara/
     # Wave CY.18.208: bundled .ico for the Windows system tray. tray_manager
     # on Windows needs a real .ico (PNG renders blank). This is the same
     # Pyre-brand icon the taskbar/.exe use (windows/runner/resources/app_icon.ico).

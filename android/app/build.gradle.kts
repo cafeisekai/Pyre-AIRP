@@ -25,7 +25,7 @@ android {
     // Code namespace — the Kotlin/Java package that R.java/BuildConfig
     // live under. Tied to the directory layout in src/main/kotlin/.
     // Leave alone unless you also move MainActivity.kt.
-    namespace = "com.example.emberchat"
+    namespace = "io.github.cafeisekai.pyreairp"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -35,20 +35,9 @@ android {
     }
 
     defaultConfig {
-        // PUBLIC application id — this is what Play Store / sideloaded
-        // installers key off, and what survives in user telemetry forever.
-        // Once shipped publicly this value is essentially permanent;
-        // changing it means losing the install base on next update.
-        //
-        // TODO(before-first-release): pick a reverse-DNS prefix that
-        // identifies the publisher. Examples:
-        //   - `app.<name>`         (e.g. `app.ember`)
-        //   - `<tld>.<name>.app`   (e.g. `xyz.ember.app`)
-        //   - `io.github.<user>.<name>`  (if you ever make a repo)
-        // The TLD doesn't have to resolve to a real website. Just pick
-        // something unique enough that it won't collide with another
-        // publisher's app on the Play Store.
-        applicationId = "app.pyre.airp"
+        // Identitas aplikasi bagi Android: jangan diubah lagi, karena ID baru
+        // berarti aplikasi terpisah tanpa data yang lama.
+        applicationId = "io.github.cafeisekai.pyreairp"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -57,8 +46,7 @@ android {
         // Wave 1.1 "Pyre Dev" channel: when built with the PYRE_DEV env var
         // set, the app installs SIDE-BY-SIDE with production (distinct
         // applicationId suffix + label). With NO env var (production + CI),
-        // this is inert — applicationId stays `app.pyre.client` and the label
-        // stays "Pyre", byte-identical to before. Paired with the
+        // this is inert — applicationId and label stay as declared here. Paired with the
         // `--dart-define=PYRE_DEV=true` that flips the Dart-side data dir.
         manifestPlaceholders["appLabel"] = "Pyre AIRP"
         if (System.getenv("PYRE_DEV") == "true") {
@@ -113,4 +101,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // FileProvider untuk menyerahkan APK pembaruan ke pemasang sistem.
+    implementation("androidx.core:core:1.13.1")
 }

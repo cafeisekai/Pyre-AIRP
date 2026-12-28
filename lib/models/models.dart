@@ -3142,6 +3142,18 @@ class UiPrefs {
   /// out-of-range value can never blow up layout.
   double uiScale;
 
+  /// Efek gambar ringan di chat: hujan dan kabar pergantian waktu/progres.
+  bool visualEffects;
+
+  /// Bunyi pendek saat waktu cerita atau progres berubah.
+  bool soundEffects;
+
+  /// Suara latar yang mengikuti adegan: hujan, malam, pagi.
+  bool ambientSound;
+
+  /// Volume bunyi dan suara latar, 0–1.
+  double soundVolume;
+
   /// Id tema di `kThemeModes` (theme.dart). Id lama jatuh ke 'sistem'.
   String activeThemeId;
 
@@ -3191,6 +3203,10 @@ class UiPrefs {
     this.syncProviderKeys = false,
     this.syncConflictMode = SyncConflictMode.newestWins,
     this.uiScale = 1.0,
+    this.visualEffects = true,
+    this.soundEffects = true,
+    this.ambientSound = true,
+    this.soundVolume = 0.5,
     this.activeThemeId = 'sistem',
     this.accentArgb,
     List<String>? chatSwapProviderIds,
@@ -3233,6 +3249,12 @@ class UiPrefs {
         uiScale: j['uiScale'] is num
             ? (j['uiScale'] as num).toDouble()
             : 1.0,
+        visualEffects: j['visualEffects'] != false,
+        soundEffects: j['soundEffects'] != false,
+        ambientSound: j['ambientSound'] != false,
+        soundVolume: j['soundVolume'] is num
+            ? (j['soundVolume'] as num).toDouble().clamp(0.0, 1.0)
+            : 0.5,
         // Wave CY.18.1.3: missing key → 'ember' (unchanged look for
         // existing users). A non-string value also falls back to the
         // default so a corrupted JSON entry can never leave the app in
@@ -3310,6 +3332,10 @@ class UiPrefs {
         // Pyre 1.1 (F5): persist only when the user changed it away from
         // 1.0 — keeps backups clean for the common (unchanged) case.
         if (uiScale != 1.0) 'uiScale': uiScale,
+        if (!visualEffects) 'visualEffects': false,
+        if (!soundEffects) 'soundEffects': false,
+        if (!ambientSound) 'ambientSound': false,
+        if (soundVolume != 0.5) 'soundVolume': soundVolume,
         // Wave CY.18.1.3: persist only non-default values to keep backups
         // clean for users who never touched the theme (the common case).
         if (activeThemeId != 'sistem') 'activeThemeId': activeThemeId,

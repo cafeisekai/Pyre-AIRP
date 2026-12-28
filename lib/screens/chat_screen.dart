@@ -37,6 +37,8 @@ import '../services/token_estimate.dart';
 import '../state/app_store.dart';
 import '../services/story_time.dart';
 import '../theme.dart';
+import '../services/sounds.dart' show isRaining;
+import '../widgets/story_effects.dart';
 import '../widgets/story_sky.dart';
 import '../widgets/avatar.dart';
 import '../widgets/gallery_strip.dart' show showImageSwipeViewer;
@@ -440,6 +442,8 @@ class _ChatScreenState extends State<ChatScreen> {
   // `kMaxContextTrims`, a stop condition independent of the window floor.
   int? _contextTrimWindow;
   int _contextTrimAttempts = 0;
+
+  final _effects = GlobalKey<StoryEffectsState>();
 
   /// Wave CY.18.5: stable GlobalKey per message id so we can scroll
   /// to a specific bubble (used when the user picks a node in the
@@ -2062,7 +2066,9 @@ class _ChatScreenState extends State<ChatScreen> {
                       anchorIdx: c.anchorMessageIdx,
                       pathHash: c.pathHash,
                       contentHash: c.contentHash);
-                  if (snap != null) lsheet.appendLiveSheetSnapshot(chat, snap);
+                  if (snap == null) return;
+                  lsheet.appendLiveSheetSnapshot(chat, snap);
+                  _effects.currentState?.announceProgress(chat);
                 },
               ),
       );
@@ -2183,6 +2189,7 @@ class _ChatScreenState extends State<ChatScreen> {
       _liveSheetFailureShown = false;
       lsheet.appendLiveSheetSnapshot(chat, snap);
       store.touchChat(chat); // F1: bump mtime so the snapshot syncs
+      _effects.currentState?.announceProgress(chat);
     } finally {
       _liveSheetUpdating = false;
     }
@@ -5018,6 +5025,7 @@ class _ChatScreenState extends State<ChatScreen> {
     // and input bar lift above the keyboard cleanly.
     final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     final storyTime = StoryTime.of(chat);
+    final raining = isRaining(chat);
     final backdrop =
         _resolveBackdrop(character, persona, store.chatSettings, chat);
 
@@ -5203,6 +5211,10 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ],
+          if (raining &&
+              store.uiPrefs.visualEffects &&
+              !MediaQuery.disableAnimationsOf(context))
+            const Positioned.fill(child: RainLayer()),
           // Wave CY.18.33: wrap the foreground Column in a Padding
           // that consumes the keyboard height as bottom padding. The
           // backdrop layer above sits OUTSIDE this padding (full
@@ -5524,6 +5536,17 @@ class _ChatScreenState extends State<ChatScreen> {
                 store.guideSettings.enabled ? _guideMyMessage : null,
           ),
         ],
+            ),
+          ),
+          Positioned.fill(
+            child: StoryEffects(
+              key: _effects,
+              time: storyTime,
+              raining: raining,
+              prefs: store.uiPrefs,
+              onOpenProgress: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                      builder: (_) => ProgressScreen(chatId: chat.id))),
             ),
           ),
         ],

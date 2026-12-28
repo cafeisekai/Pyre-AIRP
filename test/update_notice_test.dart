@@ -18,7 +18,7 @@ class _NoopBackend implements StoreBackend {
 
 void main() {
   group('shouldShowUpdateNotice', () {
-    const u = UpdateInfo(latestVersion: '1.2.0', url: 'x', notes: '');
+    const u = UpdateInfo(build: 2, latestVersion: '1.2.0');
 
     test('no update → never shows', () {
       expect(shouldShowUpdateNotice(null, null), isFalse);
@@ -52,11 +52,5 @@ void main() {
       s.dismissUpdate('1.3.0');
       expect(s.dismissedUpdateVersion, '1.3.0');
     });
-  });
-
-  test('pemeriksaan pembaruan tidak menunjuk ke Pyre asli', () async {
-    expect(kLatestJsonUrl.toLowerCase(), isNot(contains('gdorneles')));
-    expect(kLatestJsonUrl, isEmpty);
-    expect(await checkForUpdate(), isNull);
   });
 }

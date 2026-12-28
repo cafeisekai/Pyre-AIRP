@@ -98,6 +98,10 @@ class ThemeSettingsScreen extends StatelessWidget {
           _SectionLabel(label: 'Ukuran teks'),
           const SizedBox(height: 8),
           const AppTextSizeCard(),
+          const SizedBox(height: 20),
+          _SectionLabel(label: 'Suasana'),
+          const SizedBox(height: 8),
+          const _EffectsCard(),
           // ── Section: Layout (desktop + web only) ─────────────────────────
           if (isDesktopLikePlatform) ...[
             const SizedBox(height: 20),
@@ -105,6 +109,56 @@ class ThemeSettingsScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const WideLayoutCard(),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _EffectsCard extends StatelessWidget {
+  const _EffectsCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final store = context.watch<AppStore>();
+    final p = store.uiPrefs;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Column(
+        children: [
+          SwitchListTile(
+            title: const Text('Efek visual'),
+            subtitle: const Text('Hujan, pergantian waktu, dan kabar progres.'),
+            value: p.visualEffects,
+            onChanged: (v) => store.setEffects(visual: v),
+          ),
+          SwitchListTile(
+            title: const Text('Efek suara'),
+            subtitle: const Text('Bunyi pendek saat waktu atau progres berubah.'),
+            value: p.soundEffects,
+            onChanged: (v) => store.setEffects(sound: v),
+          ),
+          SwitchListTile(
+            title: const Text('Suara latar'),
+            subtitle: const Text('Hujan, malam, dan pagi. Diam di mode senyap.'),
+            value: p.ambientSound,
+            onChanged: (v) => store.setEffects(ambient: v),
+          ),
+          if (p.soundEffects || p.ambientSound)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 8, 8),
+              child: Row(
+                children: [
+                  const Text('Volume'),
+                  Expanded(
+                    child: Slider(
+                      value: p.soundVolume,
+                      onChanged: (v) => store.setEffects(volume: v),
+                    ),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

@@ -10,7 +10,6 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'package:tray_manager/tray_manager.dart' as tray;
-import 'package:url_launcher/url_launcher.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'services/android_system.dart';
@@ -31,6 +30,7 @@ import 'services/resolvers.dart';
 import 'services/single_instance.dart';
 import 'services/sync_engine.dart';
 import 'services/store_backend.dart';
+import 'screens/update_screen.dart';
 import 'services/update_check.dart';
 import 'models/models.dart' show UiPrefs;
 import 'state/app_store.dart';
@@ -266,12 +266,7 @@ Future<void> main() async {
   if (kIsWeb) {
     _maybeHandleImportParam(store);
   }
-  // Wave CY.18.45: scheduled non-blocking update probe. Fires once per
-  // app start AFTER runApp so it never holds the first frame back. The
-  // probe itself is silent on failure — if there's no network, no
-  // repo, no latest.json, the user sees nothing. When a newer version
-  // IS published, the user gets a one-line snackbar with a "View"
-  // action that opens the release page in their browser.
+  // Cek pembaruan setelah bingkai pertama; diam bila gagal.
   _scheduleUpdateCheck(store);
   runApp(PyreApp(store: store));
 }
@@ -306,28 +301,21 @@ Future<void> _scheduleUpdateCheck(AppStore store) async {
   final controller = messenger.showSnackBar(
     SnackBar(
       content: Text(
-        'Pyre ${info.latestVersion} telah rilis${info.notes.isNotEmpty ? " — ${info.notes}" : ""}',
+        'Versi ${info.latestVersion} tersedia.',
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
       duration: const Duration(seconds: 10),
       behavior: SnackBarBehavior.floating,
-      // An explicit ✕ so the user can dismiss WITHOUT being sent to GitHub.
       showCloseIcon: true,
-      action: info.url.isEmpty
-          ? null
-          : SnackBarAction(
-              label: 'Lihat',
-              onPressed: () async {
-                store.dismissUpdate(info.latestVersion);
-                final uri = Uri.tryParse(info.url);
-                if (uri == null) return;
-                try {
-                  await launchUrl(uri,
-                      mode: LaunchMode.externalApplication);
-                } catch (_) {/* best-effort */}
-              },
-            ),
+      action: SnackBarAction(
+        label: 'Lihat',
+        onPressed: () {
+          if (!ctx.mounted) return;
+          Navigator.of(ctx).push(
+              MaterialPageRoute(builder: (_) => const UpdateScreen()));
+        },
+      ),
     ),
   );
   // Remember an ACTIVE dismissal (View tap, the ✕, or a swipe-away) so the

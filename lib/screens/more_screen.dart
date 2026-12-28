@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../state/app_store.dart';
 import '../theme.dart';
 import '../services/lan_client.dart';
 import '../services/update_check.dart';
+import 'update_screen.dart';
 import 'api_connections_screen.dart';
 import 'lan_connect_screen.dart';
 import 'network_settings_screen.dart';
@@ -144,6 +144,17 @@ class MoreScreen extends StatelessWidget {
             ),
             // WS-J: "Import from SillyTavern" moved INTO the Backup & Restore
             // screen (backup + import belong together). Reachable there now.
+            if (AppUpdate.supported)
+              _MoreRow(
+                icon: LucideIcons.packageOpen,
+                label: 'Pembaruan aplikasi',
+                trailing: AppUpdate.instance.info == null
+                    ? null
+                    : '${AppUpdate.instance.info!.latestVersion} tersedia',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const UpdateScreen()),
+                ),
+              ),
             // Privacy + About merged into a single full screen. The
             // screen handles the brand summary, the privacy statement,
             // and the legal links — covers everything a user looking
@@ -218,10 +229,6 @@ class MoreScreen extends StatelessWidget {
               ),
             ]),
           ],
-          // Wave CY.18.266: version label + a persistent "Update available"
-          // indicator that appears here (lots of room below the version) when
-          // a newer release is published, so the user isn't reliant on the
-          // transient launch snackbar.
           const _VersionFooter(),
         ],
       ),
@@ -229,151 +236,21 @@ class MoreScreen extends StatelessWidget {
   }
 }
 
-/// The "Pyre 1.0" footer, plus a tappable "Update available" pill that shows
-/// only when [availableUpdateNotifier] holds a newer release. Tapping it opens
-/// the GitHub release page (where the new APK is downloaded). On first build it
-/// kicks a one-shot [checkForUpdate] if the launch probe hasn't populated one
-/// yet, so the indicator can appear even if the user reaches More before the
-/// 4-second launch probe (or it failed transiently). Silent on failure.
-class _VersionFooter extends StatefulWidget {
+class _VersionFooter extends StatelessWidget {
   const _VersionFooter();
 
   @override
-  State<_VersionFooter> createState() => _VersionFooterState();
-}
-
-class _VersionFooterState extends State<_VersionFooter> {
-  // Read at runtime from PackageInfo (same source the update-check uses) so the
-  // footer always matches pubspec.yaml and can never drift like a hard-coded
-  // string. Empty until the async load completes.
-  String _version = '';
-
-  @override
-  void initState() {
-    super.initState();
-    if (availableUpdateNotifier.value == null) {
-      // Fire-and-forget; checkForUpdate publishes to the notifier on success.
-      checkForUpdate();
-    }
-    PackageInfo.fromPlatform().then((info) {
-      if (!mounted) return;
-      setState(() => _version = info.version);
-    }).catchError((_) {/* leave empty → bare "Pyre"; non-fatal */});
-  }
-
-  Future<void> _open(String url) async {
-    final uri = Uri.tryParse(url);
-    if (uri == null) return;
-    try {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    } catch (_) {/* best-effort */}
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<UpdateInfo?>(
-      valueListenable: availableUpdateNotifier,
-      builder: (context, update, _) {
-        return Column(
-          children: [
-            const SizedBox(height: 16),
-            Center(
-              child: Text(
-                // The real version lives in pubspec.yaml; read dynamically via
-                // PackageInfo (same source the update-check uses) so this label
-                // and About Pyre's footer always match it and never drift.
-                _version.isEmpty ? 'Pyre' : 'Pyre $_version',
-                style: TextStyle(
-                    color: EmberColors.textDim, fontSize: 11),
-              ),
-            ),
-            if (update != null &&
-                update.latestVersion !=
-                    context.watch<AppStore>().dismissedUpdateVersion) ...[
-              const SizedBox(height: 12),
-              Center(
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: update.url.isEmpty ? null : () => _open(update.url),
-                  child: Container(
-                    constraints: const BoxConstraints(maxWidth: 420),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: EmberColors.primary.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                          color: EmberColors.primary.withValues(alpha: 0.5)),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(LucideIcons.download,
-                            size: 20, color: EmberColors.primary),
-                        const SizedBox(width: 10),
-                        Flexible(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Pembaruan tersedia — Pyre ${update.latestVersion}',
-                                style: TextStyle(
-                                    color: EmberColors.primary,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 13),
-                              ),
-                              if (update.notes.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 2),
-                                  child: Text(
-                                    update.notes,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                        color: EmberColors.textMid,
-                                        fontSize: 11),
-                                  ),
-                                )
-                              else
-                                Padding(
-                                  padding: EdgeInsets.only(top: 2),
-                                  child: Text(
-                                    'Ketuk untuk mengunduh rilis terbaru.',
-                                    style: TextStyle(
-                                        color: EmberColors.textMid,
-                                        fontSize: 11),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Icon(LucideIcons.download,
-                            size: 20, color: EmberColors.primary),
-                        // Dismiss ✕ — remembers this version so the pill stays
-                        // hidden until a newer release ships (tapping it does
-                        // NOT open the release page).
-                        IconButton(
-                          icon: const Icon(LucideIcons.x, size: 18),
-                          color: EmberColors.textDim,
-                          visualDensity: VisualDensity.compact,
-                          tooltip: 'Tutup',
-                          onPressed: () => context
-                              .read<AppStore>()
-                              .dismissUpdate(update.latestVersion),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => FutureBuilder(
+        future: PackageInfo.fromPlatform(),
+        builder: (_, p) => Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Text(
+            'Pyre AIRP ${p.data?.version ?? ''}',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: EmberColors.textDim, fontSize: 11),
+          ),
+        ),
+      );
 }
 
 class _MoreCard extends StatelessWidget {

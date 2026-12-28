@@ -2025,6 +2025,15 @@ class AppStore extends ChangeNotifier {
     _bump();
   }
 
+  void setEffects({bool? visual, bool? sound, bool? ambient, double? volume}) {
+    uiPrefs
+      ..visualEffects = visual ?? uiPrefs.visualEffects
+      ..soundEffects = sound ?? uiPrefs.soundEffects
+      ..ambientSound = ambient ?? uiPrefs.ambientSound
+      ..soundVolume = volume ?? uiPrefs.soundVolume;
+    _bump();
+  }
+
   /// Toggle background generation (chat streams ride the quiet foreground
   /// service so Android can't kill them off-focus). Mirrors into the
   /// keepalive layer immediately — mid-flight streams stay balanced via its
