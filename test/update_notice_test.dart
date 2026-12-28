@@ -53,4 +53,10 @@ void main() {
       expect(s.dismissedUpdateVersion, '1.3.0');
     });
   });
+
+  test('pemeriksaan pembaruan tidak menunjuk ke Pyre asli', () async {
+    expect(kLatestJsonUrl.toLowerCase(), isNot(contains('gdorneles')));
+    expect(kLatestJsonUrl, isEmpty);
+    expect(await checkForUpdate(), isNull);
+  });
 }
