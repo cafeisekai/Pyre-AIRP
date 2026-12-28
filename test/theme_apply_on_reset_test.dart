@@ -1,6 +1,6 @@
 // 2026-07-03 review (H2): factoryReset replaced uiPrefs but never re-applied
 // the palette — the OLD theme/accent stayed live until an app restart while
-// the prefs claimed 'ember'. (H1 is the same bug on backup restore; the
+// the prefs claimed the default. (H1 is the same bug on backup restore; the
 // restore site is screen-private, so this store-level reset is the
 // unit-testable guard for the shared rule: "whenever uiPrefs is replaced
 // wholesale, re-apply the palette".)
@@ -32,8 +32,8 @@ void main() {
     await store.factoryReset();
 
     expect(store.uiPrefs.accentArgb, isNull);
-    expect(store.uiPrefs.activeThemeId, 'ember');
-    expect(EmberColors.primary, paletteById('ember').primary,
+    expect(store.uiPrefs.activeThemeId, 'moonlit');
+    expect(EmberColors.primary, paletteById('moonlit').primary,
         reason: 'the palette must reset with the prefs, not on next restart');
   });
 }

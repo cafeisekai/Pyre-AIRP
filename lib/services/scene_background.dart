@@ -104,6 +104,11 @@ class SceneManifest {
   }
 }
 
+/// APK ini tidak membawa gambar adegan (manifest-nya kosong), jadi latar
+/// dinamis disembunyikan dari menu. Ubah ke true bila gambarnya dikembalikan;
+/// test memastikan nilai ini cocok dengan manifest.
+const bool kSceneBackgroundsBundled = false;
+
 /// Loads + caches the bundled manifest. Returns null if it can't be read
 /// or parsed (feature then stays silently inert). Mirrors the LiveSheet
 /// discipline: never throws out to the caller.
@@ -642,6 +647,8 @@ Future<SceneVerdict?> classifyScene({
   String currentSetting = '',
 }) async {
   if (provider.baseUrl.isEmpty) return null;
+  // Tanpa kategori, jawaban apa pun pasti ditolak: jangan buang token.
+  if (manifest.categories.isEmpty) return null;
   final sys = kSceneClassifierPrompt
       .replaceAll('{{LOCATION_CATALOG}}', sceneCatalog(manifest))
       .replaceAll('{{VALID_SETTINGS}}', manifest.aesthetics.join(', '))

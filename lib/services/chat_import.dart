@@ -294,7 +294,7 @@ ChatImportResult _importJsonl(
       knownCharacterIds.contains(candidateCharacterId);
   final characterIds = <String>[];
   if (bound) {
-    characterIds.add(candidateCharacterId!);
+    characterIds.add(candidateCharacterId);
   } else {
     for (final m in messages) {
       m.characterId = null;
@@ -311,7 +311,7 @@ ChatImportResult _importJsonl(
 
   // Id: reuse pyre_chat_id when present and non-colliding, else a fresh id.
   var chatId = newId('chat');
-  if (pyreOrigin && meta is Map) {
+  if (pyreOrigin) {
     final savedId = meta['pyre_chat_id'];
     if (savedId is String && savedId.isNotEmpty) {
       if (existingChatIds.contains(savedId)) {

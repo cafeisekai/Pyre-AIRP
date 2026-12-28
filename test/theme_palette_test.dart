@@ -30,14 +30,14 @@ void main() {
       expect(p.id, 'hearth');
     });
 
-    test('unknown id falls back to Ember', () {
+    test('unknown id falls back to Moonlit', () {
       final p = paletteById('does-not-exist');
-      expect(p.id, 'ember');
+      expect(p.id, 'moonlit');
     });
 
-    test('empty string falls back to Ember', () {
+    test('empty string falls back to Moonlit', () {
       final p = paletteById('');
-      expect(p.id, 'ember');
+      expect(p.id, 'moonlit');
     });
   });
 
@@ -92,9 +92,9 @@ void main() {
       expect(EmberColors.bgDeep.toARGB32(), 0xFF100C0A);
     });
 
-    test('unknown themeId falls back to Ember', () {
+    test('unknown themeId falls back to Moonlit', () {
       EmberColors.applyTheme(themeId: 'nope');
-      expect(EmberColors.primary.toARGB32(), 0xFFFF6A3D);
+      expect(EmberColors.primary.toARGB32(), 0xFF8FA8FF);
     });
 
     test('accent override replaces primary when accentArgb != null', () {
@@ -137,9 +137,9 @@ void main() {
   // ─── UiPrefs fromJson / toJson round-trip ────────────────────────────────
 
   group('UiPrefs theme fields — fromJson/toJson', () {
-    test('defaults: activeThemeId="ember", accentArgb=null', () {
+    test('defaults: activeThemeId="moonlit", accentArgb=null', () {
       final prefs = UiPrefs.fromJson(const <String, dynamic>{});
-      expect(prefs.activeThemeId, 'ember');
+      expect(prefs.activeThemeId, 'moonlit');
       expect(prefs.accentArgb, isNull);
     });
 
@@ -150,8 +150,8 @@ void main() {
       expect(restored.activeThemeId, 'moonlit');
     });
 
-    test('toJson omits activeThemeId when it is the default "ember"', () {
-      final prefs = UiPrefs(activeThemeId: 'ember');
+    test('toJson omits activeThemeId when it is the default "moonlit"', () {
+      final prefs = UiPrefs(activeThemeId: 'moonlit');
       final json = prefs.toJson();
       // Keep backups clean: no key for the default.
       expect(json.containsKey('activeThemeId'), isFalse);
@@ -176,7 +176,7 @@ void main() {
 
     test('fromJson tolerates bad activeThemeId type (non-string → default)', () {
       final prefs = UiPrefs.fromJson({'activeThemeId': 42});
-      expect(prefs.activeThemeId, 'ember');
+      expect(prefs.activeThemeId, 'moonlit');
     });
 
     test('fromJson tolerates bad accentArgb type (non-int → null)', () {

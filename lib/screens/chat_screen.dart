@@ -1098,7 +1098,7 @@ class _ChatScreenState extends State<ChatScreen> {
             // Radio value: a provider id when this chat is pinned, else '' =
             // "use the global default" (the sentinel — provider ids are never
             // empty).
-            final selectedValue = overrideValid ? overrideId! : '';
+            final selectedValue = overrideValid ? overrideId : '';
 
             void switchTo(String? id) {
               // '' / null clears the override so the chat inherits the global.
@@ -2156,7 +2156,7 @@ class _ChatScreenState extends State<ChatScreen> {
     if (effectiveSource != ChatBackgroundSource.dynamic) return;
 
     final manifest = await scenebg.loadSceneManifest();
-    if (manifest == null) return;
+    if (manifest == null || manifest.categories.isEmpty) return;
     if (!mounted) return;
 
     final recentText = _sceneRecentText(chat);
@@ -4362,7 +4362,15 @@ class _ChatScreenState extends State<ChatScreen> {
                       final activePreset = store.activePreset;
                       final presetMain = activePreset == null
                           ? ''
-                          : assemblePreset(activePreset).systemPrompt;
+                          : resolveAdultSections(
+                              assemblePreset(activePreset).systemPrompt,
+                              adult: isAdultChat(
+                                chat: chat,
+                                persona: persona,
+                                personaParty: fillPersonaParty,
+                                lookupCharacter: store.characterById,
+                              ),
+                            );
                       final sys = buildFillInOpenerPrompt(
                         responder: responder,
                         persona: persona,

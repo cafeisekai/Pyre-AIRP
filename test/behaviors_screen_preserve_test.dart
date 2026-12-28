@@ -65,7 +65,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Toggle the delete behavior via the segmented button.
-    await tester.tap(find.text('This message and after'));
+    await tester.tap(find.text('Pesan ini dan sesudahnya'));
     await tester.pumpAndSettle();
 
     final cs = store.chatSettings;

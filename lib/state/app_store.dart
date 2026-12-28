@@ -4573,6 +4573,7 @@ Persona buildPersonaFromCharacter(Character c, {bool swap = true}) {
     // byte dup) so the persona keeps the full image too (chat background /
     // view-whole). Null when the source was never recropped.
     avatarOriginal: c.avatarOriginal,
+    isAdult: c.isAdult,
     // Wave CB: carry over the character's bound lorebooks so the
     // converted persona keeps the same world context (especially
     // important for cards like Gine that ship with a lorebook —

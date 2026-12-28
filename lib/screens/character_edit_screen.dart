@@ -78,6 +78,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
 
   /// Per-character chat-bubble tint (null = the global AI bubble color).
   int? _bubbleColor;
+  bool _isAdult = false;
   /// Wave CC: bound lorebook ids (a mutable copy of the source
   /// character's list). Edited inline via the LorebookBindingSection
   /// chip UI; flushed back into the Character on _save.
@@ -135,6 +136,7 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
     _avatarOriginal = c.avatarOriginal;
     // Customization audit follow-up (2026-07-15): per-character bubble tint.
     _bubbleColor = c.bubbleColor;
+    _isAdult = c.isAdult;
     // Wave CC: local copy of bound lorebook ids, mutated by the
     // LorebookBindingSection's onChanged and flushed back into the
     // character on _save → _composeFromForm.
@@ -267,7 +269,8 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
       // tracked value (which those paths clear → null).
       ..avatarOriginal = _avatarOriginal
       // Per-character bubble tint (2026-07-15).
-      ..bubbleColor = _bubbleColor;
+      ..bubbleColor = _bubbleColor
+      ..isAdult = _isAdult;
     // Wave CC: flush the locally-edited binding list — EXCEPT in "this chat
     // only" override mode. 1.2.1 audit fix #1: the injection engine reads
     // lorebook BINDINGS live-first from the library character
@@ -580,6 +583,20 @@ class _CharacterEditScreenState extends State<CharacterEditScreen> {
           // the same field flow they just lived through.
           _sectionHeader('Identity'),
           _LabeledField(label: 'Nama', controller: name),
+          // Usia dibaca dari kartu pustaka, jadi tak bisa diubah per chat.
+          if (!isOverride)
+            SwitchListTile(
+              title: const Text('Tokoh ini berusia 18+'),
+              subtitle: const Text(
+                  'Mode adegan dewasa di preset bawaan hanya aktif bila semua tokoh dan persona di chat ditandai 18+.'),
+              value: _isAdult,
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              onChanged: (v) {
+                setState(() => _isAdult = v);
+                _scheduleDraftSave();
+              },
+            ),
 
           // ---- Description & World ----
           _sectionHeader('Description & World'),

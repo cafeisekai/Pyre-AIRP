@@ -405,7 +405,7 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
       ChatBackgroundSource.characterAvatar,
       ChatBackgroundSource.personaAvatar,
       ChatBackgroundSource.custom,
-      ChatBackgroundSource.dynamic,
+      if (scenebg.kSceneBackgroundsBundled) ChatBackgroundSource.dynamic,
       ChatBackgroundSource.none,
     ];
 
@@ -500,7 +500,8 @@ class _ChatBackgroundSectionState extends State<_ChatBackgroundSection> {
         ],
         // Wave CY.18.185: manual classify button for dynamic mode.
         // Wave CY.18.197: + an editable AI-tracked "Current location" field.
-        if (effectiveSource == ChatBackgroundSource.dynamic) ...[
+        if (scenebg.kSceneBackgroundsBundled &&
+            effectiveSource == ChatBackgroundSource.dynamic) ...[
           const SizedBox(height: 8),
           const Text(
             'Lokasi saat ini',

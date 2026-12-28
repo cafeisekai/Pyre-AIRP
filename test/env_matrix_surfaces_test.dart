@@ -118,10 +118,10 @@ void main() {
           ),
         );
 
-        await tester.tap(find.widgetWithText(ElevatedButton, 'Create'));
+        await tester.tap(find.widgetWithText(ElevatedButton, 'Buat'));
         await tester.pumpAndSettle();
 
-        final lastTile = find.widgetWithText(ListTile, 'From file');
+        final lastTile = find.widgetWithText(ListTile, 'Dari file');
         await tester.ensureVisible(lastTile);
         await tester.pumpAndSettle();
         // The file picker plugin has no test-harness implementation, but
@@ -174,16 +174,16 @@ void main() {
             ),
           );
 
-          await tester.tap(find.widgetWithText(ElevatedButton, 'Create'));
+          await tester.tap(find.widgetWithText(ElevatedButton, 'Buat'));
           await tester.pumpAndSettle();
           await tester
-              .tap(find.widgetWithText(ListTile, 'Create from scratch'));
+              .tap(find.widgetWithText(ListTile, 'Buat dari nol'));
           await tester.pumpAndSettle();
 
           // (b) "Start fresh" is reachable and its bottom edge stays above
           // the fake gesture-nav inset — the exact property issue #2
           // violated (bottom items landing under the gesture-nav strip).
-          final startFresh = find.widgetWithText(ListTile, 'Start fresh');
+          final startFresh = find.widgetWithText(ListTile, 'Mulai baru');
           await tester.ensureVisible(startFresh);
           await tester.pumpAndSettle();
 
@@ -202,7 +202,7 @@ void main() {
           // visible panel's top edge — instead anchor on the
           // `ConstrainedBox` that actually carries the `* 0.85` cap, found
           // via its known content (the sheet's title, its first child).
-          final sheetTitle = find.text('Resume a draft or start fresh');
+          final sheetTitle = find.text('Lanjutkan draf atau mulai baru');
           final cappedBox = find.ancestor(
             of: sheetTitle,
             matching: find.byType(ConstrainedBox),
@@ -255,7 +255,7 @@ void main() {
           await tester.tap(find.text('Open chat info'));
           await tester.pumpAndSettle();
 
-          expect(find.text('Chat info'), findsOneWidget);
+          expect(find.text('Info chat'), findsOneWidget);
           expect(tester.takeException(), isNull);
         },
       );
@@ -290,8 +290,8 @@ void main() {
           ),
         );
 
-        expect(find.text('Change avatar'), findsOneWidget);
-        expect(find.text('Recrop'), findsOneWidget);
+        expect(find.text('Ganti avatar'), findsOneWidget);
+        expect(find.text('Pangkas ulang'), findsOneWidget);
         expect(tester.takeException(), isNull);
 
         // Flush AppStore's 600ms debounced persist timer (armed by

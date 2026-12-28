@@ -1194,16 +1194,23 @@ String buildRecapBlock(Chat chat) {
     alwaysWholeNewest: _kRecapAlwaysWholeNewest,
   );
   final ledger = newestKnowledgeLedger(valid);
-  final base = ledger.isEmpty
+  return ledger.isEmpty
       ? story
       : '$story\n\n--- Siapa Tahu Apa (pengetahuan tiap tokoh; patuhi) ---\n'
           '$ledger';
-  // Patch 8: setelah checkpoint, riwayat yang tersisa bisa tak memuat header
-  // jam; tanpa ini model menebak waktu sendiri (mis. mundur dari Minggu 00.12
-  // ke Sabtu 22.40). Ambil jam terakhir langsung dari chat.
+}
+
+/// PURE. Catatan jam cerita terakhir, atau '' bila belum ada header jam.
+///
+/// Setelah checkpoint, riwayat yang tersisa bisa tak memuat header jam; tanpa
+/// ini model menebak waktu sendiri (mis. mundur dari Minggu 00.12 ke Sabtu
+/// 22.40). Nilainya berubah hampir tiap balasan, jadi SENGAJA tidak ikut
+/// [buildRecapBlock]: di depan riwayat ia membatalkan cache prefix provider
+/// untuk seluruh chat. `buildChatPrompt` menaruhnya SETELAH riwayat.
+String buildStoryTimeNote(Chat chat) {
   final t = lastStoryTime(chat);
-  if (t == null) return base;
-  return '$base\n\n--- Waktu cerita terakhir (lanjutkan dari sini, '
+  if (t == null) return '';
+  return '--- Waktu cerita terakhir (lanjutkan dari sini, '
       'jangan mundur): $t ---';
 }
 

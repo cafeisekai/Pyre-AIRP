@@ -36,6 +36,8 @@ import 'chat_prompt_builder.dart' show PromptSegmentKind;
 ///    replayed chat history (modular preset role-split `beforeTurns`).
 ///  - [PlanSlot.historyTurn]: one replayed chat-history message (or a
 ///    depth-injected preset turn spliced into that history).
+///  - [PlanSlot.storyTimeTurn]: the last known in-story time, placed after
+///    history so its per-reply changes don't break the provider's prefix cache.
 ///  - [PlanSlot.roadmapTurn]: the story-roadmap system turn, placed after
 ///    history.
 ///  - [PlanSlot.postHistoryTurn]: the preset's post-history instructions
@@ -50,6 +52,7 @@ enum PlanSlot {
   leadingSystem,
   beforeHistoryTurn,
   historyTurn,
+  storyTimeTurn,
   roadmapTurn,
   postHistoryTurn,
   afterHistoryTurn,

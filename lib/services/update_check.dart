@@ -32,21 +32,13 @@ import 'package:flutter/foundation.dart' show debugPrint, ValueNotifier;
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
-/// Where to check for the latest release JSON.
+/// Alamat `latest.json`, atau kosong = pemeriksaan pembaruan dimatikan.
 ///
-/// Wave CY.18.45: placeholder until the GitHub repo exists. The path
-/// reflects the eventual real layout — `raw.githubusercontent.com/USER/
-/// pyre/main/latest.json` — but the USER segment is your handle to
-/// fill in when the repo is up. Until then this URL 404s and the
-/// startup probe silently no-ops, which is the intended fail-safe.
-///
-/// Points at the real org (`devemberteam-ops/pyre`). It goes live the moment
-/// that public repo exists with a `latest.json` at its root; until then the
-/// probe 404s and silently no-ops (the intended fail-safe). Release flow:
-///   1. Push `latest.json` to the root of the repo (see docs/RELEASE.md)
-///   2. Each new release bumps `latest` → every install starts comparing
-const String kLatestJsonUrl =
-    'https://raw.githubusercontent.com/devemberteam-ops/pyre/main/latest.json';
+/// Sengaja kosong: repo Pyre-AIRP privat, jadi aplikasi tak bisa membacanya
+/// tanpa kredensial, dan `latest.json` Pyre asli menawarkan APK dengan ID
+/// berbeda yang terpasang sebagai aplikasi lain tanpa data pengguna. Isi bila
+/// nanti ada alamat publik milik Pyre-AIRP sendiri.
+const String kLatestJsonUrl = '';
 
 class UpdateInfo {
   final String latestVersion;
@@ -86,6 +78,7 @@ bool shouldShowUpdateNotice(UpdateInfo? update, String? dismissedVersion) =>
 /// state. The fixed URL is hit once per app start (in main.dart's
 /// post-`runApp` block).
 Future<UpdateInfo?> checkForUpdate() async {
+  if (kLatestJsonUrl.isEmpty) return null;
   try {
     final info = await PackageInfo.fromPlatform();
     final current = info.version; // e.g. "1.0.0" from pubspec.yaml
